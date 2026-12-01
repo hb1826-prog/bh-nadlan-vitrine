@@ -1,0 +1,411 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8">
+<!--bh-shabbat--><style>
+.bhs-voile{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;
+ justify-content:center;padding:24px 16px;overflow:auto;color:#F5EFE2;text-align:center;
+ background:radial-gradient(ellipse at 50% 30%,#22304F 0%,#0F172A 62%,#070B16 100%);
+ font:16px/1.55 Rubik,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;animation:bhsVenir .8s ease-out}
+.bhs-carte{max-width:520px;width:100%}
+.bhs-bougies{display:flex;justify-content:center;gap:56px;height:150px;align-items:flex-end;margin-bottom:-6px}
+.bhs-bougie{position:relative;width:22px;height:96px;border-radius:4px 4px 2px 2px;
+ background:linear-gradient(90deg,#E9E2D2,#FFFDF6 45%,#D8CFBC)}
+.bhs-bougie:before{content:"";position:absolute;left:50%;top:-9px;width:2px;height:10px;margin-left:-1px;background:#2A2118;border-radius:1px}
+.bhs-flamme{position:absolute;left:50%;bottom:100%;width:16px;height:30px;margin:0 0 6px -8px;
+ border-radius:50% 50% 50% 50%/60% 60% 40% 40%;transform-origin:50% 90%;
+ background:radial-gradient(ellipse at 50% 75%,#fff 0 18%,#FFE38A 32%,#FFA73A 62%,rgba(255,120,30,0) 72%);
+ animation:bhsVacille 1.6s ease-in-out infinite alternate}
+.bhs-bougie+.bhs-bougie .bhs-flamme{animation-duration:1.9s;animation-delay:-.7s}
+.bhs-halo{position:absolute;left:50%;bottom:100%;width:120px;height:120px;margin:0 0 -40px -60px;border-radius:50%;
+ background:radial-gradient(circle,rgba(255,196,90,.30),rgba(255,196,90,0) 65%);animation:bhsHalo 2.4s ease-in-out infinite alternate;pointer-events:none}
+.bhs-pied{width:150px;height:10px;margin:0 auto 18px;border-radius:5px;background:linear-gradient(#C9A227,#8C6D14)}
+.bhs-challah{width:200px;max-width:70%;height:auto;display:block;margin:0 auto 14px}
+.bhs-hebreu{font:600 clamp(40px,11vw,60px)/1.15 "Frank Ruhl Libre","David","Times New Roman",serif;
+ color:#C9A227;margin:6px 0 4px;letter-spacing:.5px;text-shadow:0 0 24px rgba(201,162,39,.35)}
+.bhs-latin{font-size:14px;letter-spacing:3px;text-transform:uppercase;color:#CFC6B2;margin:0 0 20px}
+.bhs-txt{font-size:18px;margin:0 0 8px}
+.bhs-quand{font-size:17px;margin:0 0 8px;color:#fff}
+.bhs-quand b{color:#C9A227;font-weight:600}
+.bhs-merci{font-size:15px;color:#CFC6B2;margin:14px 0 0}
+.bhs-tov{position:fixed;left:16px;right:16px;bottom:16px;z-index:2147483646;max-width:460px;margin:0 auto;
+ background:#0F172A;color:#F5EFE2;border-radius:14px;padding:16px 18px;box-shadow:0 10px 30px rgba(0,0,0,.35);
+ font:15px/1.5 Rubik,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;animation:bhsMonter .5s ease-out}
+.bhs-tov h3{margin:0 34px 4px 0;font-size:18px;color:#C9A227}
+.bhs-tov[dir=rtl] h3{margin:0 0 4px 34px}
+.bhs-tov p{margin:0 0 12px}
+.bhs-tov button{font:inherit;cursor:pointer;border:0;border-radius:10px}
+.bhs-tov .bhs-ecrire{background:#0B6BD6;color:#fff;padding:10px 16px;font-weight:600}
+.bhs-tov .bhs-x{position:absolute;top:8px;right:8px;width:32px;height:32px;background:none;color:#CFC6B2;font-size:22px;line-height:1}
+.bhs-tov[dir=rtl] .bhs-x{right:auto;left:8px}
+@keyframes bhsVacille{0%{transform:scale(1,1) rotate(-2deg)}50%{transform:scale(.92,1.08) rotate(2deg)}100%{transform:scale(1.04,.95) rotate(-1deg)}}
+@keyframes bhsHalo{from{opacity:.7;transform:scale(.95)}to{opacity:1;transform:scale(1.06)}}
+@keyframes bhsVenir{from{opacity:0}to{opacity:1}}
+@keyframes bhsMonter{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.bhs-flamme,.bhs-halo,.bhs-voile,.bhs-tov{animation:none}}
+</style><script>(function(){
+var BASE="https://espace.bh-nadlan.com",T={"fr": {"locale": "fr-FR", "shabbat": "Le site ne fonctionne pas pendant Shabbat.", "fete": "Le site ne fonctionne pas pendant la fête.", "revenir": "Merci de revenir à partir de {quand} (heure de chez vous).", "merci": "Nous vous remercions pour votre compréhension.", "tov": "Shavoua tov !", "tov_fete": "Bonne semaine !", "fini": "Shabbat est terminé. Dites-nous ce que vous vouliez, nous vous répondons avec plaisir.", "fini_fete": "La fête est terminée. Dites-nous ce que vous vouliez, nous vous répondons avec plaisir.", "ecrire": "Nous écrire", "fermer": "Fermer"}, "en": {"locale": "en-GB", "shabbat": "This website is closed during Shabbat.", "fete": "This website is closed during the holiday.", "revenir": "Please come back from {quand} (your local time).", "merci": "Thank you for your understanding.", "tov": "Shavua tov!", "tov_fete": "Have a good week!", "fini": "Shabbat is over. Tell us what you were looking for, we will be happy to help.", "fini_fete": "The holiday is over. Tell us what you were looking for, we will be happy to help.", "ecrire": "Write to us", "fermer": "Close"}, "he": {"locale": "he-IL", "shabbat": "האתר אינו פעיל בשבת.", "fete": "האתר אינו פעיל בחג.", "revenir": "נשמח לראותכם שוב החל מ{quand} (לפי השעה אצלכם).", "merci": "תודה על ההבנה.", "tov": "שבוע טוב!", "tov_fete": "שבוע טוב!", "fini": "השבת יצאה. ספרו לנו מה חיפשתם, נשמח לעזור.", "fini_fete": "החג הסתיים. ספרו לנו מה חיפשתם, נשמח לעזור.", "ecrire": "כתבו לנו", "fermer": "סגירה"}, "es": {"locale": "es-ES", "shabbat": "El sitio no funciona durante Shabat.", "fete": "El sitio no funciona durante la fiesta.", "revenir": "Vuelva a partir del {quand} (hora local).", "merci": "Le agradecemos su comprensión.", "tov": "¡Shavúa tov!", "tov_fete": "¡Buena semana!", "fini": "Shabat ha terminado. Díganos qué buscaba, le responderemos con gusto.", "fini_fete": "La fiesta ha terminado. Díganos qué buscaba, le responderemos con gusto.", "ecrire": "Escribirnos", "fermer": "Cerrar"}, "pt": {"locale": "pt-PT", "shabbat": "O site não funciona durante o Shabat.", "fete": "O site não funciona durante a festa.", "revenir": "Volte a partir de {quand} (hora local).", "merci": "Agradecemos a sua compreensão.", "tov": "Shavua tov!", "tov_fete": "Boa semana!", "fini": "O Shabat terminou. Diga-nos o que procurava, teremos todo o gosto em ajudar.", "fini_fete": "A festa terminou. Diga-nos o que procurava, teremos todo o gosto em ajudar.", "ecrire": "Escrever-nos", "fermer": "Fechar"}, "ru": {"locale": "ru-RU", "shabbat": "Сайт не работает в Шаббат.", "fete": "Сайт не работает во время праздника.", "revenir": "Пожалуйста, возвращайтесь после {quand} (по вашему времени).", "merci": "Благодарим за понимание.", "tov": "Шавуа тов!", "tov_fete": "Хорошей недели!", "fini": "Шаббат закончился. Расскажите, что вы искали, — мы с радостью ответим.", "fini_fete": "Праздник закончился. Расскажите, что вы искали, — мы с радостью ответим.", "ecrire": "Написать нам", "fermer": "Закрыть"}},CHALLAH="<svg class=bhs-challah viewBox=\"0 0 220 90\" aria-hidden=true><defs><radialGradient id=bhsPain cx=.4 cy=.3 r=.8><stop offset=0 stop-color=#F6CF8A /><stop offset=.55 stop-color=#CC8433 /><stop offset=1 stop-color=#8A4E1C /></radialGradient></defs><ellipse cx=108 cy=80 rx=96 ry=7 fill=#000 opacity=.35 /><g fill=url(#bhsPain) stroke=#7A4316 stroke-width=1.1><ellipse cx=30 cy=44 rx=15 ry=11 transform=\"rotate(-32 30 44)\" /><ellipse cx=30 cy=56 rx=15 ry=11 transform=\"rotate(32 30 56)\" /><ellipse cx=52 cy=44 rx=19 ry=14 transform=\"rotate(32 52 44)\" /><ellipse cx=52 cy=56 rx=19 ry=14 transform=\"rotate(-32 52 56)\" /><ellipse cx=74 cy=44 rx=22 ry=16 transform=\"rotate(-32 74 44)\" /><ellipse cx=74 cy=56 rx=22 ry=16 transform=\"rotate(32 74 56)\" /><ellipse cx=96 cy=44 rx=24 ry=18 transform=\"rotate(32 96 44)\" /><ellipse cx=96 cy=56 rx=24 ry=18 transform=\"rotate(-32 96 56)\" /><ellipse cx=118 cy=44 rx=24 ry=18 transform=\"rotate(-32 118 44)\" /><ellipse cx=118 cy=56 rx=24 ry=18 transform=\"rotate(32 118 56)\" /><ellipse cx=140 cy=44 rx=22 ry=16 transform=\"rotate(32 140 44)\" /><ellipse cx=140 cy=56 rx=22 ry=16 transform=\"rotate(-32 140 56)\" /><ellipse cx=162 cy=44 rx=19 ry=14 transform=\"rotate(-32 162 44)\" /><ellipse cx=162 cy=56 rx=19 ry=14 transform=\"rotate(32 162 56)\" /><ellipse cx=184 cy=44 rx=15 ry=11 transform=\"rotate(32 184 44)\" /><ellipse cx=184 cy=56 rx=15 ry=11 transform=\"rotate(-32 184 56)\" /></g><g fill=#FFF4DC opacity=.9><ellipse cx=122 cy=36 rx=1.6 ry=1 transform=\"rotate(-33 122 36)\" /><ellipse cx=141 cy=33 rx=1.6 ry=1 transform=\"rotate(39 141 33)\" /><ellipse cx=58 cy=49 rx=1.6 ry=1 transform=\"rotate(-14 58 49)\" /><ellipse cx=64 cy=43 rx=1.6 ry=1 transform=\"rotate(23 64 43)\" /><ellipse cx=54 cy=48 rx=1.6 ry=1 transform=\"rotate(28 54 48)\" /><ellipse cx=94 cy=33 rx=1.6 ry=1 transform=\"rotate(14 94 33)\" /><ellipse cx=62 cy=45 rx=1.6 ry=1 transform=\"rotate(0 62 45)\" /><ellipse cx=147 cy=34 rx=1.6 ry=1 transform=\"rotate(19 147 34)\" /><ellipse cx=101 cy=34 rx=1.6 ry=1 transform=\"rotate(34 101 34)\" /><ellipse cx=148 cy=33 rx=1.6 ry=1 transform=\"rotate(18 148 33)\" /><ellipse cx=71 cy=39 rx=1.6 ry=1 transform=\"rotate(6 71 39)\" /><ellipse cx=55 cy=50 rx=1.6 ry=1 transform=\"rotate(-2 55 50)\" /><ellipse cx=141 cy=33 rx=1.6 ry=1 transform=\"rotate(-9 141 33)\" /><ellipse cx=96 cy=33 rx=1.6 ry=1 transform=\"rotate(-17 96 33)\" /><ellipse cx=74 cy=41 rx=1.6 ry=1 transform=\"rotate(-9 74 41)\" /><ellipse cx=147 cy=36 rx=1.6 ry=1 transform=\"rotate(-30 147 36)\" /><ellipse cx=178 cy=35 rx=1.6 ry=1 transform=\"rotate(33 178 35)\" /><ellipse cx=118 cy=49 rx=1.6 ry=1 transform=\"rotate(-2 118 49)\" /><ellipse cx=86 cy=35 rx=1.6 ry=1 transform=\"rotate(27 86 35)\" /><ellipse cx=88 cy=43 rx=1.6 ry=1 transform=\"rotate(23 88 43)\" /><ellipse cx=64 cy=49 rx=1.6 ry=1 transform=\"rotate(3 64 49)\" /><ellipse cx=56 cy=50 rx=1.6 ry=1 transform=\"rotate(17 56 50)\" /></g></svg>",CLE='bh-shabbat-reprise';
+var L=(document.documentElement.getAttribute('lang')||'fr').slice(0,2).toLowerCase();if(!T[L])L='fr';
+var t=T[L],voile=null,minuterie=null,signale=false;
+function lire(){try{return JSON.parse(localStorage.getItem(CLE)||'null');}catch(e){return null;}}
+function garder(v){try{if(v)localStorage.setItem(CLE,JSON.stringify(v));else localStorage.removeItem(CLE);}catch(e){}}
+function quand(ms){try{return new Intl.DateTimeFormat(t.locale,{weekday:'long',hour:'2-digit',minute:'2-digit'}).format(new Date(ms));}
+ catch(e){return new Date(ms).toLocaleString();}}
+function corps(f){if(document.body)f();else document.addEventListener('DOMContentLoaded',f);}
+function figer(oui){var e=document.body.children;for(var i=0;i<e.length;i++){if(e[i]===voile)continue;
+ if(oui)e[i].setAttribute('inert','');else e[i].removeAttribute('inert');}
+ document.documentElement.style.overflow=oui?'hidden':'';}
+function fermer(d){corps(function(){
+ var fete=d.raison==='fete';
+ if(!voile){voile=document.createElement('div');voile.className='bhs-voile';
+  voile.setAttribute('role','dialog');voile.setAttribute('aria-modal','true');
+  voile.setAttribute('dir',L==='he'?'rtl':'ltr');voile.setAttribute('lang',L);
+  voile.innerHTML='<div class=bhs-carte><div class=bhs-bougies>'+
+   '<div class=bhs-bougie><span class=bhs-halo></span><span class=bhs-flamme></span></div>'+
+   '<div class=bhs-bougie><span class=bhs-halo></span><span class=bhs-flamme></span></div></div>'+
+   '<div class=bhs-pied></div>'+CHALLAH+'<p class=bhs-hebreu lang=he dir=rtl></p><p class=bhs-latin></p>'+
+   '<p class=bhs-txt></p><p class=bhs-quand></p><p class=bhs-merci></p></div>';
+  document.body.appendChild(voile);}
+ voile.querySelector('.bhs-hebreu').textContent=fete?'חַג שָׂמֵחַ':'שַׁבָּת שָׁלוֹם';
+ voile.querySelector('.bhs-latin').textContent=fete?"Hag Saméa'h":'Shabbat Shalom';
+ voile.querySelector('.bhs-txt').textContent=fete?t.fete:t.shabbat;
+ var parts=t.revenir.split('{quand}'),q=voile.querySelector('.bhs-quand'),b=document.createElement('b');
+ q.textContent='';q.appendChild(document.createTextNode(parts[0]));b.textContent=quand(d.reprise);
+ q.appendChild(b);q.appendChild(document.createTextNode(parts[1]||''));
+ voile.querySelector('.bhs-merci').textContent=t.merci;
+ figer(true);garder({reprise:d.reprise,raison:d.raison});
+ if(!signale&&window.fbq){signale=true;try{fbq('trackCustom','VisiteShabbat',{raison:d.raison});}catch(e){}}
+ clearTimeout(minuterie);
+ minuterie=setTimeout(verifier,Math.min(Math.max(d.reprise-Date.now()+5000,5000),6*3600*1000));
+});}
+function bienvenue(fete){corps(function(){
+ var c=document.createElement('div');c.className='bhs-tov';c.setAttribute('role','status');
+ c.setAttribute('dir',L==='he'?'rtl':'ltr');
+ c.innerHTML='<button type=button class=bhs-x></button><h3></h3><p></p><button type=button class=bhs-ecrire></button>';
+ c.querySelector('h3').textContent=fete?t.tov_fete:t.tov;
+ c.querySelector('p').textContent=fete?t.fini_fete:t.fini;
+ var x=c.querySelector('.bhs-x');x.textContent='×';x.setAttribute('aria-label',t.fermer);
+ x.onclick=function(){c.remove();};
+ var e=c.querySelector('.bhs-ecrire');e.textContent=t.ecrire;
+ e.onclick=function(){c.remove();if(window.eliOuvrir){window.eliOuvrir(true);}
+  else{location.href='/'+(L==='fr'?'':L+'/')+'#/eli';}};
+ document.body.appendChild(c);});}
+function ouvrir(){
+ if(voile){figer(false);voile.remove();voile=null;}
+ var vu=lire();if(!vu)return;garder(null);
+ var depuis=Date.now()-vu.reprise;
+ if(depuis>=0&&depuis<3*864e5)bienvenue(vu.raison==='fete');}
+function verifier(){var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}
+ fetch(BASE+'/site/shabbat?tz='+encodeURIComponent(tz),{cache:'no-store'})
+ .then(function(r){return r.json();}).then(function(d){if(d&&d.ferme)fermer(d);else ouvrir();})
+ .catch(function(){});}
+verifier();setInterval(verifier,10*60*1000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)verifier();});
+})();</script><!--/bh-shabbat-->
+
+<link rel=icon href="../favicon.ico?v=c8366042" sizes="any">
+<link rel=icon type="image/png" sizes="32x32" href="../favicon-32.png?v=c8366042">
+<link rel=apple-touch-icon sizes="180x180" href="../icone-180.png?v=c8366042">
+
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>BH Nadlan · שיווק פרויקטים לקהל הדובר צרפתית</title>
+<style>
+@font-face{font-family:Rubik;src:url(Rubik.woff2) format("woff2");font-display:swap}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+html,body{overflow-x:hidden}
+body{background:#FAF7F1;font-family:'Rubik', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;color:#0F172A}
+/* La présentation, reprise de 2026-12-01-pitch-promoteurs.html */
+.deck{position:relative;height:100vh;height:100svh;overflow:hidden;background:#0F172A}
+.deck .s{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;padding:6vh 8vw 12vh;background:#FAF7F1;color:#0F172A;cursor:pointer}
+.deck .s.on{display:flex}
+.deck .s.dark{background:#0F172A;color:#FAF7F1}
+.deck .logo{position:absolute;top:4vh;left:4vw;height:9vh}
+.deck .n{position:absolute;bottom:3vh;left:4vw;color:#6A7284;font-size:1.6vh}
+.deck .k{color:#7A6013;font-weight:700;font-size:2.4vh;letter-spacing:.05em;margin-bottom:2vh}
+.deck .dark .k{color:#DFBF52}
+.deck h1{font-size:7vh;line-height:1.15;margin-bottom:3vh}
+.deck h2{font-size:5.2vh;line-height:1.2;margin-bottom:4vh}
+.deck p{font-size:3vh;line-height:1.5;color:#333B4D}
+.deck .dark p{color:#E7E2D8}
+.deck .or{color:#C9A227}
+.deck ul{list-style:none;padding:0;display:grid;gap:2.4vh}
+.deck li{font-size:3vh;line-height:1.4;padding-right:4.5vh;position:relative}
+.deck li:before{content:"";position:absolute;right:0;top:1.1vh;width:2.2vh;height:2.2vh;border-radius:50%;background:#C9A227}
+.deck .g{display:grid;grid-template-columns:repeat(3,1fr);gap:3vw;margin:2vh 0 4vh}
+.deck .c{background:#fff;border:1px solid #E7E2D8;border-radius:2vh;padding:3.5vh 2vw;text-align:center}
+.deck .big{font-size:9vh;font-weight:700;color:#0B6BD6;line-height:1}
+.deck .c span{display:block;font-size:2.4vh;color:#5A6172;margin-top:1.5vh;line-height:1.4}
+.deck .box{background:#1e2a44;border:2px solid #C9A227;border-radius:2vh;padding:3vh 3vw;margin-top:2vh}
+.deck .box li{font-size:2.8vh}
+.deck .dark .logo{background:#FAF7F1;border-radius:.6vh}
+.deck .cta{margin-top:4vh;font-size:3.2vh;font-weight:700;color:#DFBF52}
+.nav{position:absolute;bottom:2.4vh;right:50%;transform:translateX(50%);display:flex;gap:10px;align-items:center;z-index:5}
+.nav button,.aller{font:inherit;font-weight:700;border:0;border-radius:999px;cursor:pointer}
+.nav button{background:#fff;color:#0F172A;box-shadow:0 2px 10px rgba(15,23,42,.18);padding:10px 18px;font-size:15px}
+.nav button:disabled{opacity:.35;cursor:default}
+.nav .compte{color:#6A7284;font-size:14px;min-width:44px;text-align:center}
+.deck .n,.nav .compte{direction:ltr;unicode-bidi:isolate}
+.aller{position:absolute;top:4vh;right:4vw;z-index:5;background:#0B6BD6;color:#fff;padding:12px 20px;font-size:16px;text-decoration:none}
+.aller:hover,.aller:focus{background:#0A57AE}
+@media (max-width:760px),(orientation:portrait){
+  .deck{height:auto;overflow:visible}
+  .deck .s{position:relative;display:flex;min-height:auto;padding:84px 22px 52px;cursor:default;border-bottom:1px solid #E7E2D8}
+  .deck .logo{top:18px;left:18px;height:46px}
+  .deck .n{bottom:16px;left:22px;font-size:12px}
+  .deck .k{font-size:14px;margin-bottom:10px}
+  .deck h1{font-size:clamp(22px,7.4vw,31px);margin-bottom:16px}
+  .deck h2{font-size:clamp(20px,6vw,25px);margin-bottom:18px}
+  .deck p{font-size:clamp(15px,4.4vw,17px)}
+  .deck .s *{max-width:100%;overflow-wrap:break-word}
+  .deck ul{gap:12px}
+  .deck li,.deck .box li{font-size:17px;padding-right:26px}
+  .deck li:before{top:6px;width:13px;height:13px}
+  .deck .g{grid-template-columns:1fr;gap:12px;margin:8px 0 18px}
+  .deck .c{padding:18px;border-radius:14px}
+  .deck .big{font-size:clamp(34px,11vw,44px)}
+  .deck .c span{font-size:14px;margin-top:6px}
+  .deck .box{padding:18px;border-radius:14px}
+  .deck .cta{font-size:clamp(16px,4.6vw,18px);margin-top:20px}
+  .nav{display:none}
+  .aller{position:fixed;top:auto;bottom:14px;right:50%;transform:translateX(50%);box-shadow:0 4px 18px rgba(15,23,42,.3);white-space:nowrap}
+  body.au-form .aller{display:none}
+}
+/* L'envoi du projet */
+.envoi{max-width:760px;margin:0 auto;padding:48px 18px 90px}
+.envoi h2{font-size:30px;margin-bottom:6px}
+.envoi .sous{color:#333B4D;margin-bottom:24px;font-size:17px;line-height:1.5}
+.carte{background:#fff;border:1px solid #E7E2D8;border-radius:16px;padding:22px;margin-bottom:18px}
+.carte h3{font-size:19px;margin-bottom:12px}
+.grille{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grille .plein{grid-column:1/-1}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+label .et{color:#B4321F}
+input[type=text],input[type=tel],input[type=email],input[type=url],textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid #E7E2D8;border-radius:10px;background:#FFFDF8;color:#0F172A}
+input:focus,textarea:focus{outline:none;border-color:#0B6BD6;box-shadow:0 0 0 3px #EAF3FE}
+textarea{min-height:96px;resize:vertical}
+.docs{margin:0;padding-right:20px;line-height:1.9;color:#333B4D}
+.choix{display:flex;flex-wrap:wrap;gap:10px}
+.choix label{display:flex;align-items:center;gap:8px;margin:0;font-weight:500;border:1.5px solid #BBD9F8;background:#EAF3FE;border-radius:999px;padding:10px 16px;cursor:pointer}
+.choix input{accent-color:#0B6BD6;width:18px;height:18px}
+.choix label:has(input:checked){border-color:#0B6BD6;background:#fff;box-shadow:0 0 0 2px #0B6BD6 inset}
+.voie{border-top:1px solid #F1EDE4;padding-top:16px;margin-top:16px}
+.voie:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.aide{color:#5A6172;font-size:14px;margin-top:6px}
+.wa{display:inline-flex;align-items:center;gap:10px;background:#1F8F4E;color:#fff;font-weight:700;text-decoration:none;border-radius:10px;padding:12px 18px}
+.zone{border:2px dashed #BBD9F8;border-radius:12px;padding:20px;text-align:center;background:#EAF3FE}
+.zone.survol{border-color:#0B6BD6}
+.zone button{font:inherit;font-weight:700;background:#0B6BD6;color:#fff;border:0;border-radius:10px;padding:11px 18px;cursor:pointer}
+.liste{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px}
+.liste li{display:flex;justify-content:space-between;gap:10px;background:#F4F0E7;border-radius:8px;padding:8px 12px;font-size:14px}
+.liste li b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.liste li button{border:0;background:none;color:#B4321F;font:inherit;cursor:pointer}
+.liste li.fait{background:#E9F7F0}
+.liste li.rate{background:#FDF0ED}
+.envoyer{width:100%;font:inherit;font-size:18px;font-weight:700;background:#0B6BD6;color:#fff;border:0;border-radius:12px;padding:16px;cursor:pointer}
+.envoyer:disabled{opacity:.6;cursor:default}
+.erreur{color:#B4321F;font-weight:600;margin-top:10px;min-height:1em}
+.barre{height:12px;background:#F4F0E7;border-radius:999px;overflow:hidden;margin-top:12px}
+.barre i{display:block;height:100%;width:0;background:#0B6BD6;transition:width .2s}
+.prog{margin-top:14px}
+.prog p{font-size:15px;color:#333B4D}
+.merci{background:#E9F7F0;border:1px solid #B7E3CD;border-radius:16px;padding:24px;font-size:18px;line-height:1.6}
+.merci b.ref{direction:ltr;unicode-bidi:embed}
+.pot{position:absolute;right:-9999px;width:1px;height:1px;overflow:hidden}
+@media (max-width:600px){.grille{grid-template-columns:1fr}.envoi h2{font-size:25px}}
+</style></head><body>
+<main>
+<div class="deck" id="deck">
+<section class="s on"><img class="logo" src="logo.png" alt="BH Nadlan">
+<div class="k">BH Nadlan · הלל ביג'אוי</div>
+<h1>משווק הפרויקט שלכם<br><span class="or">לקהל הדובר צרפתית</span></h1>
+<ul>
+<li><b>משווק, לא סוכנות תיווך.</b> הלקוח קונה ישירות מהיזם.</li>
+<li><b>אך ורק קהל דובר צרפתית,</b> בישראל ובצרפת.</li>
+<li><b>אפס דמי תיווך ללקוחות שלי.</b> הלקוח חוסך כסף, וההחלטה לקנות קלה ומהירה יותר.</li>
+</ul><div class="n">1 / 4</div></section>
+<section class="s"><img class="logo" src="logo.png" alt="BH Nadlan">
+<div class="k">למה הלקוחות קונים דרכי</div>
+<h2>הם סומכים עליי, ואני מדבר את השפה שלהם</h2>
+<ul>
+<li>לקוחות שמכירים אותי ורגילים לעבוד איתי, מהרשת האישית שלי.</li>
+<li>תקציב פרסום קבוע שאני משקיע בכל חודש כדי להביא לקוחות חדשים.</li>
+<li>הלקוחות רוצים לדבר איתי: ליווי מלא בצרפתית, מהשיחה הראשונה ועד המפתח.</li>
+<li>מערכת CRM מותאמת: כל פנייה מטופלת ומתועדת.</li>
+</ul><div class="n">2 / 4</div></section>
+<section class="s"><img class="logo" src="logo.png" alt="BH Nadlan">
+<div class="k">המספרים</div>
+<h2>ביקוש אמיתי, עסקאות אמיתיות</h2>
+<div class="g">
+<div class="c"><div class="big">926</div><span>פניות באוקטובר</span></div>
+<div class="c"><div class="big">820</div><span>פניות בנובמבר<br>(לא כולל תערוכת ICUBE)</span></div>
+<div class="c"><div class="big">12</div><span>עסקאות: 7 באוקטובר, 5 בנובמבר<br>חתומות, בהזמנה או בתהליך</span></div>
+</div>
+<p>הקהל הצרפתי מחפש עכשיו, ואני זה שהוא מתקשר אליו.</p>
+<div class="n">3 / 4</div></section>
+<section class="s dark"><img class="logo" src="logo.png" alt="BH Nadlan">
+<div class="k">הצעה מיוחדת עד סוף דצמבר</div>
+<h2>מה אתם מקבלים</h2>
+<div class="box"><ul>
+<li>הצגה בולטת של הפרויקט באתר שלנו</li>
+<li>קמפיין פרסום ייעודי לפרויקט במשך 3 ימים, בכל הרשתות החברתיות שלנו</li>
+<li>שילוב במנוע גיוס הלידים שלנו</li>
+<li>כל ליד מטופל ב-CRM המותאם שלנו</li>
+</ul></div>
+<div class="cta">תשלום רק על עסקה שנסגרה: עמלה קבועה של 1% כולל מע״מ ממחיר הדירה כולל מע״מ.</div><p style="margin-top:1.5vh">אין שום תשלום מראש. כל מה שמופיע למעלה כלול.</p>
+<div class="n">4 / 4</div></section>
+<a class="aller" href="#envoi">שלחו לנו את הפרויקט</a>
+<div class="nav" aria-label="ניווט"><button type="button" id="prec">הקודם</button>
+<span class="compte" id="compte">1 / 4</span>
+<button type="button" id="suiv">הבא</button></div>
+</div>
+
+<section class="envoi" id="envoi">
+<h2>שלחו לנו את הפרויקט</h2>
+<p class="sous">ממלאים כמה פרטים, מצרפים את החומרים, ואנחנו מטפלים בכל השאר.</p>
+<form id="form" novalidate>
+<div class="carte"><div class="grille">
+<div><label for="programme">שם הפרויקט <span class="et">*</span></label><input type="text" id="programme" maxlength="120" required></div>
+<div><label for="ville">עיר <span class="et">*</span></label><input type="text" id="ville" maxlength="80" required></div>
+<div><label for="entreprise">שם החברה <span class="et">*</span></label><input type="text" id="entreprise" maxlength="90" autocomplete="organization" required></div>
+<div><label for="contact">שם איש הקשר <span class="et">*</span></label><input type="text" id="contact" maxlength="120" autocomplete="name" required></div>
+<div><label for="tel">טלפון נייד <span class="et">*</span></label><input type="tel" id="tel" maxlength="40" autocomplete="tel" dir="ltr" required></div>
+<div><label for="mail">דוא״ל <span class="et">*</span></label><input type="email" id="mail" maxlength="120" autocomplete="email" dir="ltr" required></div>
+</div>
+<div class="pot" aria-hidden="true"><input type="text" id="c-pot" tabindex="-1" autocomplete="off"></div>
+</div>
+
+<div class="carte"><h3>המסמכים שאנחנו צריכים</h3><ul class="docs"><li>מצגת הפרויקט בקובץ PDF</li><li>תוכניות של כל דירה</li><li>מחירון, או לפחות מחיר "החל מ-" לכל סוג דירה</li><li>מועד מסירה</li></ul></div>
+
+<div class="carte"><div class="grille">
+<div class="plein"><label for="livraison">מועד מסירה</label><input type="text" id="livraison" maxlength="120" placeholder="לדוגמה: רבעון 4 2028"></div>
+<div class="plein"><label for="conditions_livraison">תנאי מסירה</label><textarea id="conditions_livraison" maxlength="1500"></textarea></div>
+<div class="plein"><label for="paiement">תנאי תשלום</label><textarea id="paiement" maxlength="1500"></textarea></div>
+<div class="plein"><label>הצמדה</label><div class="choix">
+<label><input type="radio" name="indexation" value="avec"> עם הצמדה</label>
+<label><input type="radio" name="indexation" value="sans"> בלי הצמדה</label></div></div>
+<div class="plein"><label>הלוואת קבלן</label><div class="choix">
+<label><input type="radio" name="pret_kablan" value="avec"> עם</label>
+<label><input type="radio" name="pret_kablan" value="sans"> בלי</label></div>
+<label for="pret_kablan_conditions" style="margin-top:10px">תנאי הלוואת הקבלן</label><input type="text" id="pret_kablan_conditions" maxlength="1000"></div>
+<div class="plein"><label>תנאי פרה-סייל</label><div class="choix">
+<label><input type="radio" name="presale" value="oui"> יש</label>
+<label><input type="radio" name="presale" value="non"> אין</label></div>
+<label for="presale_conditions" style="margin-top:10px">תיאור תנאי הפרה-סייל המתוכננים</label><textarea id="presale_conditions" maxlength="1500"></textarea></div>
+<div class="plein"><label for="remarques">מידע נוסף על הפרויקט</label><textarea id="remarques" maxlength="1500"></textarea></div>
+</div></div>
+
+<div class="carte"><h3>איך שולחים את הקבצים</h3><p class="aide" style="margin:-6px 0 14px">אפשר לבחור דרך אחת או כמה.</p>
+<div class="voie"><label for="lien_drive">קישור לתיקייה ב-Google Drive או ב-Dropbox</label><input type="url" id="lien_drive" maxlength="500" dir="ltr" placeholder="https://"></div>
+<div class="voie"><label>העלאת קבצים מהמחשב או מהטלפון</label>
+<div class="zone" id="zone"><button type="button" id="choisir">בחירת קבצים</button>
+<p class="aide">או גוררים אותם לכאן</p><p class="aide">PDF, תמונות, Word, Excel, ZIP, DWG. גם קבצים כבדים, עד 1 ג׳יגה לקובץ.</p>
+<input type="file" id="fichiers" multiple hidden></div>
+<ul class="liste" id="liste"></ul></div>
+<div class="voie"><a class="wa" id="wa" href="#" target="_blank" rel="noopener">שליחה בוואטסאפ</a><p class="aide">פותח שיחה עם הלל, עם שם הפרויקט כבר כתוב.</p></div>
+</div>
+
+<button type="submit" class="envoyer" id="envoyer">שליחת הפרויקט</button>
+<p class="erreur" id="erreur" role="alert"></p>
+<div class="prog" id="prog" hidden><p id="prog-texte">מעלה קבצים</p><div class="barre"><i id="barre"></i></div></div>
+<div id="relance" hidden><p class="erreur">חלק מהקבצים לא נשלחו. לחצו כדי לנסות שוב:</p><button type="button" class="envoyer" id="relancer">לנסות שוב את הקבצים</button></div>
+</form>
+<div class="merci" id="merci" hidden></div>
+</section>
+</main>
+<script>
+(function(){
+var C={"guichet": "https://62-238-114-208.sslip.io/lead", "source": "pres-promoteur", "wa": "972585678926", "ext": [".csv", ".doc", ".docx", ".dwg", ".dxf", ".gif", ".heic", ".jpeg", ".jpg", ".pdf", ".png", ".ppt", ".pptx", ".txt", ".webp", ".xls", ".xlsx", ".zip"], "max_fichier": 1073741824, "morceau": 16777216, "t": {"titre": "שלחו לנו את הפרויקט", "sous_titre": "ממלאים כמה פרטים, מצרפים את החומרים, ואנחנו מטפלים בכל השאר.", "programme": "שם הפרויקט", "ville": "עיר", "societe": "שם החברה", "contact": "שם איש הקשר", "tel": "טלפון נייד", "mail": "דוא״ל", "docs_titre": "המסמכים שאנחנו צריכים", "livraison": "מועד מסירה", "livraison_ph": "לדוגמה: רבעון 4 2028", "cond_livraison": "תנאי מסירה", "paiement": "תנאי תשלום", "indexation": "הצמדה", "avec": "עם הצמדה", "sans": "בלי הצמדה", "avec_court": "עם", "sans_court": "בלי", "pret": "הלוואת קבלן", "pret_cond": "תנאי הלוואת הקבלן", "presale": "תנאי פרה-סייל", "yesh": "יש", "ein": "אין", "presale_cond": "תיאור תנאי הפרה-סייל המתוכננים", "remarques": "מידע נוסף על הפרויקט", "fichiers_titre": "איך שולחים את הקבצים", "fichiers_sous": "אפשר לבחור דרך אחת או כמה.", "lien": "קישור לתיקייה ב-Google Drive או ב-Dropbox", "lien_ph": "https://", "wa": "שליחה בוואטסאפ", "wa_aide": "פותח שיחה עם הלל, עם שם הפרויקט כבר כתוב.", "upload": "העלאת קבצים מהמחשב או מהטלפון", "upload_aide": "PDF, תמונות, Word, Excel, ZIP, DWG. גם קבצים כבדים, עד 1 ג׳יגה לקובץ.", "choisir": "בחירת קבצים", "glisser": "או גוררים אותם לכאן", "envoyer": "שליחת הפרויקט", "envoi": "שולח...", "manque": "חסרים פרטים: שם הפרויקט, עיר, שם החברה, איש קשר, טלפון ודוא״ל.", "reessayer": "השליחה לא הצליחה. נסו שוב בעוד רגע.", "fichiers_rates": "חלק מהקבצים לא נשלחו. לחצו כדי לנסות שוב:", "relancer": "לנסות שוב את הקבצים", "progression": "מעלה קבצים", "trop_gros": "הקובץ גדול מדי (עד 1 ג׳יגה):", "format": "סוג קובץ שלא נתמך:", "merci": "תודה! הפרויקט התקבל.", "merci_ref": "מספר התיק:", "merci_suite": "הלל יחזור אליכם בהקדם. אפשר להשלים חומרים בכל רגע בוואטסאפ, עם מספר התיק.", "merci_retenu": "תודה! הפרויקט התקבל. נחזור אליכם במוצאי השבת.", "wa_texte": "שלום הלל, מצרף את החומרים של הפרויקט {programme}.", "wa_texte_ref": "שלום הלל, מצרף את החומרים של הפרויקט {programme}. תיק {ref}.", "precedent": "הקודם", "suivant": "הבא", "aller": "שלחו לנו את הפרויקט"}}, T=C.t;
+/* -- la présentation : clavier (comme l'original), clic, boutons */
+var S=document.querySelectorAll(".deck .s"), i=0, compte=document.getElementById("compte"),
+    prec=document.getElementById("prec"), suiv=document.getElementById("suiv");
+function mobile(){return matchMedia("(max-width:760px),(orientation:portrait)").matches;}
+function go(d){S[i].classList.remove("on");i=Math.max(0,Math.min(S.length-1,i+d));S[i].classList.add("on");
+  compte.textContent=(i+1)+" / "+S.length;prec.disabled=i===0;suiv.disabled=i===S.length-1;}
+prec.onclick=function(){go(-1);}; suiv.onclick=function(){go(1);}; go(0);
+S.forEach(function(s){s.addEventListener("click",function(){if(!mobile())go(1);});});
+addEventListener("keydown",function(e){var t=e.target.tagName;if(t==="INPUT"||t==="TEXTAREA"||mobile())return;
+  if(document.getElementById("deck").getBoundingClientRect().bottom<=0)return;
+  if(["ArrowLeft","PageDown"," "].indexOf(e.key)>=0){e.preventDefault();go(1);}
+  if(["ArrowRight","PageUp"].indexOf(e.key)>=0){e.preventDefault();go(-1);}});
+var envoiZone=document.getElementById("envoi");
+if(window.IntersectionObserver)new IntersectionObserver(function(x){document.body.classList.toggle("au-form",x[0].isIntersecting);}).observe(envoiZone);
+
+/* -- l'envoi */
+var $=function(id){return document.getElementById(id);}, v=function(id){return $(id).value.trim();};
+var debut=Date.now(), choisis=[], envoi=null, ref="";
+function waLien(){var p=v("programme")||"";
+  var txt=ref?T.wa_texte_ref.replace("{programme}",p).replace("{ref}",ref):T.wa_texte.replace("{programme}",p);
+  return "https://wa.me/"+C.wa+"?text="+encodeURIComponent(txt.replace(/\s+/g," ").replace(" .","."));}
+$("wa").addEventListener("click",function(){this.href=waLien();});
+function taille(n){return n>=1073741824?(n/1073741824).toFixed(1)+" GB":n>=1048576?(n/1048576).toFixed(1)+" MB":Math.max(1,Math.round(n/1024))+" KB";}
+function genre(nom){var n=nom.toLowerCase();if(/plan|תוכנ|תכנ|דירה/.test(n))return "plans";if(/prix|price|tarif|מחיר/.test(n))return "prix";
+  if(/\.pdf$/.test(n)&&!choisis.some(function(f){return f.type==="plaquette";}))return "plaquette";return "autre";}
+function dessiner(){var ul=$("liste");ul.innerHTML="";choisis.forEach(function(f,k){var li=document.createElement("li");
+  li.className=f.etat||"";var b=document.createElement("b");b.textContent=f.file.name;var s=document.createElement("span");
+  s.textContent=taille(f.file.size)+(f.etat==="fait"?" ✓":"");li.appendChild(b);li.appendChild(s);
+  if(!envoi){var x=document.createElement("button");x.type="button";x.textContent="✕";x.onclick=function(){choisis.splice(k,1);dessiner();};li.appendChild(x);}
+  ul.appendChild(li);});}
+function ajouter(liste){var err=[];Array.prototype.forEach.call(liste,function(file){
+  var ext=(file.name.match(/\.[^.]+$/)||[""])[0].toLowerCase();
+  if(C.ext.indexOf(ext)<0){err.push(T.format+" "+file.name);return;}
+  if(file.size>C.max_fichier){err.push(T.trop_gros+" "+file.name);return;}
+  choisis.push({file:file,type:genre(file.name),id:Math.random().toString(36).slice(2)+Date.now().toString(36)});});
+  $("erreur").textContent=err.join(" · ");dessiner();}
+$("choisir").onclick=function(){$("fichiers").click();};
+$("fichiers").onchange=function(){ajouter(this.files);this.value="";};
+var zone=$("zone");["dragenter","dragover"].forEach(function(t){zone.addEventListener(t,function(e){e.preventDefault();zone.classList.add("survol");});});
+["dragleave","drop"].forEach(function(t){zone.addEventListener(t,function(e){e.preventDefault();zone.classList.remove("survol");});});
+zone.addEventListener("drop",function(e){if(e.dataTransfer)ajouter(e.dataTransfer.files);});
+
+function poster(url,corps,type){return new Promise(function(ok,ko){var x=new XMLHttpRequest();x.open("POST",url);
+  if(type)x.setRequestHeader("Content-Type",type);x.timeout=30000;
+  x.onload=function(){var r={};try{r=JSON.parse(x.responseText||"{}");}catch(e){}x.status>=200&&x.status<300?ok(r):ko({code:x.status,r:r});};
+  x.onerror=x.ontimeout=function(){ko({code:0});};x.send(corps);});}
+function morceau(f,debutM,suivi){return new Promise(function(ok,ko){var fin=Math.min(f.file.size,debutM+C.morceau);
+  var url=envoi+"/morceau?id="+f.id+"&debut="+debutM+"&total="+f.file.size+"&type="+f.type+"&nom="+encodeURIComponent(f.file.name);
+  var x=new XMLHttpRequest();x.open("POST",url);x.timeout=300000;
+  x.upload.onprogress=function(e){suivi(debutM+e.loaded);};
+  x.onload=function(){var r={};try{r=JSON.parse(x.responseText||"{}");}catch(e){}
+    if(x.status===200)return ok(r.recu);if(x.status===409&&typeof r.recu==="number")return ok(r.recu);ko({code:x.status,r:r});};
+  x.onerror=x.ontimeout=function(){ko({code:0});};x.send(f.file.slice(debutM,fin));});}
+function attendre(ms){return new Promise(function(r){setTimeout(r,ms);});}
+async function televerser(f,suivi){var recu=f.recu||0,essais=0;
+  while(recu<f.file.size){try{recu=await morceau(f,recu,suivi);f.recu=recu;essais=0;suivi(recu);}
+    catch(e){if(e.code&&e.code!==429&&e.code<500&&e.code!==409)throw e;if(++essais>6)throw e;await attendre(Math.min(30000,1500*Math.pow(2,essais)));}}}
+async function fichiers(){var reste=choisis.filter(function(f){return f.etat!=="fait";});if(!reste.length)return true;
+  var total=reste.reduce(function(s,f){return s+f.file.size;},0),faits=0,rates=0;$("prog").hidden=false;
+  for(var k=0;k<reste.length;k++){var f=reste[k];
+    try{await televerser(f,function(n){var p=Math.min(100,Math.round(100*(faits+n)/total));$("barre").style.width=p+"%";
+      $("prog-texte").textContent=T.progression+" · "+p+"% · "+f.file.name;});f.etat="fait";}
+    catch(e){f.etat="rate";rates++;}
+    faits+=f.file.size;dessiner();}
+  $("prog").hidden=rates>0?false:true;return rates===0;}
+function merci(retenu){var m=$("merci");m.innerHTML="";var p=document.createElement("p");p.style.fontWeight="700";
+  p.textContent=retenu?T.merci_retenu:T.merci;m.appendChild(p);
+  if(ref){var q=document.createElement("p");q.textContent=T.merci_ref+" ";var b=document.createElement("b");b.className="ref";b.textContent=ref;q.appendChild(b);m.appendChild(q);}
+  var s=document.createElement("p");s.textContent=T.merci_suite;m.appendChild(s);
+  var a=document.createElement("a");a.className="wa";a.style.marginTop="14px";a.target="_blank";a.rel="noopener";a.textContent=T.wa;a.href=waLien();m.appendChild(a);
+  $("form").hidden=true;m.hidden=false;m.scrollIntoView({behavior:"smooth",block:"center"});}
+var retenu=false;
+async function finir(){$("relance").hidden=true;var ok=await fichiers();
+  if(ok)return merci(retenu);$("relance").hidden=false;$("envoyer").hidden=true;}
+$("relancer").onclick=function(){finir();};
+$("form").addEventListener("submit",async function(ev){ev.preventDefault();var bouton=$("envoyer");
+  if(!v("programme")||!v("ville")||!v("entreprise")||!v("contact")||!v("tel")||!v("mail")){$("erreur").textContent=T.manque;return;}
+  $("erreur").textContent="";bouton.disabled=true;bouton.textContent=T.envoi;
+  var radio=function(n){var r=document.querySelector("input[name="+n+"]:checked");return r?r.value:"";};
+  try{
+    if(!envoi){var rep=await poster(C.guichet,JSON.stringify({page:C.source,langue:"he",programme:v("programme"),ville:v("ville"),
+      entreprise:v("entreprise"),contact:v("contact"),tel:v("tel"),mail:v("mail"),societe:v("c-pot"),t:Date.now()-debut,
+      test:/[?&]test=1/.test(location.search)?1:0}),"application/json");
+      if(!rep||!rep.ok)throw {code:0};envoi=rep.envoi||null;ref=rep.ref||"";retenu=!!rep.retenu;dessiner();
+      if(!envoi)return merci(retenu);}
+    await poster(envoi+"/donnees",JSON.stringify({programme:v("programme"),ville:v("ville"),promoteur:v("entreprise"),
+      livraison:v("livraison"),conditions_livraison:v("conditions_livraison"),paiement:v("paiement"),
+      indexation:radio("indexation"),pret_kablan:radio("pret_kablan"),pret_kablan_conditions:v("pret_kablan_conditions"),
+      presale:radio("presale"),presale_conditions:v("presale_conditions"),remarques:v("remarques"),lien_drive:v("lien_drive")}),"text/plain");
+    await finir();
+  }catch(e){if(!envoi){bouton.disabled=false;bouton.textContent=T.envoyer;$("erreur").textContent=T.reessayer;}else{await finir();}}
+});
+})();
+</script>
+</body></html>
