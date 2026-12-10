@@ -1,0 +1,15 @@
+{
+ "name": "Yohan Aouzi · Programmes neufs en Israël",
+ "short_name": "Yohan Aouzi",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#414A5C",
+ "lang": "fr",
+ "icons": [
+  {
+   "src": "logo.png"
+  }
+ ]
+}
