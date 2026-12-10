@@ -5702,7 +5702,7 @@ async function ficheSurDemande(p) {
           <button class="b-or" type="button" onclick="versContact(this)">${T('Recevoir les prix')}</button>
           <div class="offre-duo">
             <a class="b-wa" href="https://wa.me/${DONNEES.wa}?text=${bonjour}">WhatsApp</a>
-            <a class="b-ghost" href="mailto:${DONNEES.mail}?subject=${sujetMail}&body=${bonjour}">${T('Par mail')}</a>
+            ${DONNEES.mail ? `<a class="b-ghost" href="mailto:${DONNEES.mail}?subject=${sujetMail}&body=${bonjour}">${T('Par mail')}</a>` : ''}
           </div>
         </div>
         <p class="offre-note">${T('Ces programmes viennent d’être lancés et leur promoteur ne publie pas encore ses prix. Laissez vos coordonnées : nous les obtenons pour vous.')}</p>
@@ -6240,7 +6240,7 @@ function offre(p) {
       <div class="offre-duo">
         <a class="b-wa" href="https://wa.me/${DONNEES.wa}?text=${bonjour}"
            >WhatsApp</a>
-        <a class="b-ghost" href="mailto:${DONNEES.mail}?subject=${sujetMail}&body=${corpsMail}">${T('Par mail')}</a>
+        ${DONNEES.mail ? `<a class="b-ghost" href="mailto:${DONNEES.mail}?subject=${sujetMail}&body=${corpsMail}">${T('Par mail')}</a>` : ''}
       </div>
     </div>
     <p class="offre-note">${p.revente
@@ -9408,7 +9408,7 @@ function etapeConfirmation(zone, canal, prixMax) {
         <a href="https://wa.me/${DONNEES.wa}?text=${encodeURIComponent(
           T('Bonjour, je viens de faire une simulation sur votre site.'))}"
           target="_blank" rel="noopener">${T('Écrivez sur WhatsApp')}</a>
-        ${T('ou par mail à')} <a href="mailto:${DONNEES.mail}">${DONNEES.mail}</a>.</p>
+        ${DONNEES.mail ? `${T('ou par mail à')} <a href="mailto:${DONNEES.mail}">${DONNEES.mail}</a>` : ''}.</p>
     </div>${portee}`;
   // Meme regle que sur la fiche d'un bien : la confirmation se voit tout de
   // suite, sans remonter l'ecran (Hillel, 07/10/2026).
@@ -11018,7 +11018,7 @@ function merci(p, I, quand) {
           ? T('Bonjour, je viens de vous laisser mes coordonnées au sujet de {nom}.').replace('{nom}', p.nom)
           : T('Bonjour, je viens de vous laisser mes coordonnées sur votre site.'))}"
           target="_blank" rel="noopener">${T('Écrivez sur WhatsApp')}</a>
-        ${T('ou par mail à')} <a href="mailto:${DONNEES.mail}">${DONNEES.mail}</a>.</p>
+        ${DONNEES.mail ? `${T('ou par mail à')} <a href="mailto:${DONNEES.mail}">${DONNEES.mail}</a>` : ''}.</p>
     </div></div>`;
 }
 
