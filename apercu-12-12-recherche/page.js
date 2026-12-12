@@ -1,0 +1,299 @@
+/* BH Match · Chasseur de biens : calculateur et demande en 3 étapes (maquette).
+
+   Aucun taux ni barème n'est écrit ici. Tout vient de `bareme.js`, fabriqué par
+   fabriquer.py à partir de fiscalite.py, credit.py, change.py et loyers_moyens.py :
+   - les frais et la taxe sont donnés PRIX PAR PRIX sur une grille qui contient
+     toutes les bornes de tranches ; entre deux points, la fonction est affine,
+     donc l'interpolation est exacte (même méthode que le simulateur du site) ;
+   - le courtage et la mensualité sont proportionnels au montant emprunté : on
+     reçoit ce qu'ils valent pour 1 shekel emprunté.
+   Le formulaire n'est relié à rien : « Maquette ». */
+(function () {
+  'use strict';
+  var B = window.BAREME, TX = window.TEXTES;
+  var langue = 'fr';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  function t(cle, vars) {
+    var s = (TX[langue] && TX[langue][cle]) || TX.fr[cle] || '';
+    if (vars) Object.keys(vars).forEach(function (k) { s = s.split('{' + k + '}').join(vars[k]); });
+    return s;
+  }
+
+  /* --- nombres : le point entre les milliers (règle d'Hillel, identite.milliers) --- */
+  function milliers(n) {
+    var s = String(Math.round(Math.abs(n)));
+    var sortie = s.replace(/\B(?=(\d{3})+(?!\d))/g, langue === 'en' ? ',' : '.');
+    return (n < 0 ? '-' : '') + sortie;
+  }
+  function shek(n) { return langue === 'en' ? '₪' + milliers(n) : milliers(n) + ' ₪'; }
+  function eur(n) { var v = n / B.change.eur; return langue === 'en' ? '€' + milliers(v) : milliers(v) + ' €'; }
+  function deux(n) { return shek(n) + ' (' + eur(n) + ')'; }
+  function lireMontant(el) {
+    var v = String(el.value || '').replace(/[^\d]/g, '');
+    return v ? parseInt(v, 10) : 0;
+  }
+  function formaterChamp(el) {
+    var n = lireMontant(el);
+    el.value = n ? milliers(n) : '';
+  }
+
+  /* --- interpolation sur la grille des prix --- */
+  function valeur(tableau, prix) {
+    var g = B.grille, n = g.length;
+    if (prix <= 0) return 0;
+    var i = 1;
+    while (i < n - 1 && g[i] < prix) i++;
+    var x0 = g[i - 1], x1 = g[i], y0 = tableau[i - 1], y1 = tableau[i];
+    if (x1 === x0) return y1;
+    return y0 + (y1 - y0) * (prix - x0) / (x1 - x0);   // au-delà du dernier point : même pente (tranche du haut)
+  }
+
+  /* --- état --- */
+  var E = { prix: 0, type: 'neuf', ville: '', pieces: 0, profil: B.profils[0], avocat: true,
+            courtier: false, emprunt: 0, duree: B.duree_defaut };
+
+  function villeCbs(code) { return B.loyers.villes[code] || null; }
+  function nomVille(code) {
+    var v = B.villes_noms[code];
+    return v ? (v[langue] || v.fr) : '';
+  }
+  function texteTrimestre() {
+    var q = B.loyers.trimestre || '';
+    var m = /^(\d{4})-T(\d)$/.exec(q);
+    return m ? B.trimestres[langue].replace('{t}', m[2]).replace('{a}', m[1]) : '';
+  }
+  function textePieces(p) {
+    return p >= 5 ? t('pieces_plus', { n: 5 }) : t('pieces_n', { n: p });
+  }
+  function taillePour(p) { return p <= 2 ? '1-2' : p <= 3 ? '2.5-3' : p <= 4 ? '3.5-4' : '4.5+'; }
+
+  function appelHtml() {
+    return '<div class="appel"><p>' + t('appel') + '</p><div class="btns">' +
+      '<a class="btn btn-or" href="#demande" data-vers-demande>' + t('appel_btn') + '</a>' +
+      '<a class="btn btn-ligne btn-wa" href="#" data-maquette aria-label="' + t('wa') + '">' + B.icone_wa + '</a></div></div>';
+  }
+
+  /* --- le calcul --- */
+  function calculer() {
+    var prix = E.prix, revente = E.type === 'ancien';
+    var accHt = valeur(revente ? B.acc_ancien_ht : B.acc_neuf_ht, prix);
+    var accTtc = valeur(revente ? B.acc_ancien_ttc : B.acc_neuf_ttc, prix);
+    var avHt = E.avocat ? valeur(B.avocat_ht, prix) : 0;
+    var avTtc = E.avocat ? valeur(B.avocat_ttc, prix) : 0;
+    var coHt = (E.courtier && E.emprunt) ? E.emprunt * B.courtier_ht_par_shekel : 0;
+    var coTtc = (E.courtier && E.emprunt) ? E.emprunt * B.courtier_ttc_par_shekel : 0;
+    var taxe = valeur(B.taxe[E.profil], prix);
+    return { accHt: accHt, accTtc: accTtc, avHt: avHt, avTtc: avTtc, coHt: coHt, coTtc: coTtc, taxe: taxe,
+             totHt: accHt + avHt + coHt + taxe, totTtc: accTtc + avTtc + coTtc + taxe };
+  }
+
+  function ligne(lib, sous, ht, ttc, total) {
+    return '<tr' + (total ? ' class="total"' : '') + '><td>' + lib + (sous ? '<small>' + sous + '</small>' : '') + '</td>' +
+      '<td>' + shek(ht) + '<span class="eur">' + eur(ht) + '</span></td>' +
+      '<td>' + shek(ttc) + '<span class="eur">' + eur(ttc) + '</span></td></tr>';
+  }
+
+  function afficher() {
+    var r1 = $('#r-frais'), r2 = $('#r-credit'), r3 = $('#r-loyer');
+    /* bloc 1 : les frais */
+    if (!E.prix) {
+      r1.innerHTML = '<h3>' + t('r1_t') + '</h3><p class="vide">' + t('vide_prix') + '</p>' + appelHtml();
+    } else {
+      var c = calculer();
+      var statut = t('st_' + E.profil);
+      var html = '<h3>' + t('r1_t') + '</h3><p class="sous">' + t('r1_sous') + '</p>' +
+        '<table class="lignes"><thead><tr><th></th><th>' + t('col_ht') + '</th><th>' + t('col_ttc') + '</th></tr></thead><tbody>' +
+        ligne(t('acc_t'), (E.type === 'ancien' ? B.pct.acc_ancien : B.pct.acc_neuf).toLocaleString(langue) + ' % HT', c.accHt, c.accTtc);
+      if (E.avocat) html += ligne(t('av_t'), '', c.avHt, c.avTtc);
+      if (E.courtier) {
+        if (E.emprunt) html += ligne(t('co_t'), '', c.coHt, c.coTtc);
+        else html += '<tr><td colspan=3><small>' + t('co_manque') + '</small></td></tr>';
+      }
+      html += ligne(t('taxe_t'), t('taxe_s', { statut: statut }), c.taxe, c.taxe) +
+        ligne(t('total'), '', c.totHt, c.totTtc, true) + '</tbody></table>';
+      r1.innerHTML = html + appelHtml();
+    }
+    /* bloc 2 : la mensualité */
+    var h2 = '<h3>' + t('r2_t') + '</h3>';
+    if (E.emprunt) {
+      var m = E.emprunt * B.mensualite_par_shekel[E.duree];
+      h2 += '<div class="gros">' + shek(m) + '<small>' + t('par_mois') + '</small></div>' +
+        '<div class="gros-eur">' + eur(m) + ' ' + t('par_mois') + '</div>' +
+        '<p class="note">' + t('r2_sur', { n: E.duree, montant: deux(E.emprunt) }) + ' ' + B.taux_note[langue] + ' ' + t('r2_note') + '</p>';
+    } else {
+      h2 += '<p class="vide">' + t('r2_vide') + '</p>';
+    }
+    r2.innerHTML = h2 + appelHtml();
+    /* bloc 3 : le loyer qui rembourse le crédit */
+    var h3 = '<h3>' + t('r3_t') + '</h3>';
+    var v = villeCbs(E.ville), taille = E.pieces ? taillePour(E.pieces) : null;
+    var loyer = (v && taille) ? v.loyers[taille] : null;
+    if (!E.ville || !E.pieces) {
+      h3 += '<p class="vide">' + t('r3_vide') + '</p>';
+    } else if (!loyer) {
+      h3 += '<p class="vide">' + t('r3_absent') + '</p>';
+    } else {
+      var loyerArrondi = Math.round(loyer / 50) * 50;
+      h3 += '<p class="phrase">' + t('r3_loyer', { pieces: textePieces(E.pieces), ville: nomVille(E.ville), loyer: deux(loyerArrondi) }) + '</p>';
+      if (E.prix) {
+        var capital = loyer / B.mensualite_par_shekel[E.duree];
+        var apport = E.prix - capital;
+        if (apport > 0) {
+          apport = Math.round(apport / 1000) * 1000;
+          h3 += '<p class="phrase">' + t('r3_phrase', { apport: deux(apport) }) + '</p>';
+        } else {
+          apport = 0;
+          h3 += '<p class="phrase">' + t('r3_couvre') + '</p>';
+        }
+        var pctMin = B.apport_min_pct[E.profil];
+        var mini = E.prix * pctMin / 100;
+        if (apport < mini) {
+          h3 += '<p class="note" style="color:rgba(250,247,241,.85)">' +
+            t('r3_banque', { pct: pctMin, montant: deux(Math.round(mini / 1000) * 1000) }) + '</p>';
+        }
+        h3 += '<p class="note">' + t('r3_frais') + '</p>';
+      } else {
+        h3 += '<p class="vide">' + t('vide_prix') + '</p>';
+      }
+      h3 += '<p class="note">' + t('r3_source', { trimestre: texteTrimestre(), n: E.duree }) + '</p>';
+    }
+    r3.innerHTML = h3 + appelHtml();
+  }
+
+  /* --- lecture du calculateur --- */
+  function lireCalc() {
+    E.prix = lireMontant($('#c-prix'));
+    E.type = ($('input[name=c-type]:checked') || {}).value || 'neuf';
+    E.ville = $('#c-ville').value;
+    var p = $('input[name=c-pieces]:checked');
+    E.pieces = p ? parseInt(p.value, 10) : 0;
+    E.profil = $('#c-statut').value;
+    E.avocat = $('#c-avocat').checked;
+    E.courtier = $('#c-courtier').checked;
+    E.emprunt = lireMontant($('#c-emprunt'));
+    E.duree = parseInt((($('input[name=c-duree]:checked') || {}).value) || B.duree_defaut, 10);
+    $('#acc-sous').textContent = t(E.type === 'ancien' ? 'acc_s_ancien' : 'acc_s_neuf',
+      { pct: (E.type === 'ancien' ? B.pct.acc_ancien : B.pct.acc_neuf).toLocaleString(langue) });
+    afficher();
+  }
+
+  /* --- la demande en 3 étapes --- */
+  var etape = 1;
+  function montrerEtape(n) {
+    etape = n;
+    $$('.etape').forEach(function (el) { el.classList.toggle('cache', +el.dataset.etape !== n); });
+    $$('.progres li').forEach(function (li, i) {
+      li.classList.toggle('actif', i + 1 === n);
+      li.classList.toggle('fait', i + 1 < n);
+    });
+    $('#f-retour').classList.toggle('cache', n === 1);
+    $('#f-suivant').textContent = n === 3 ? t('envoyer') : t('suivant');
+    $('#f-erreur').textContent = '';
+  }
+  function verifier(n) {
+    if (n === 1) {
+      var ville = $('#f-ville').value === 'autre' ? $('#f-ville-autre').value.trim() : $('#f-ville').value;
+      if (!ville) return t('err_ville');
+      if (!lireMontant($('#f-budget'))) return t('err_budget');
+    }
+    if (n === 2 && !$('input[name=f-pieces]:checked')) return t('err_pieces');
+    if (n === 3) {
+      if (!$('#f-prenom').value.trim() || !$('#f-nom').value.trim()) return t('err_nom');
+      if ($('#f-tel').value.replace(/[^\d]/g, '').length < 8) return t('err_tel');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('#f-mail').value.trim())) return t('err_mail');
+    }
+    return '';
+  }
+  function suivant() {
+    var err = verifier(etape);
+    if (err) { $('#f-erreur').textContent = err; return; }
+    if (etape < 3) { montrerEtape(etape + 1); $('#demande').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+    /* À la mise en ligne : POST au guichet des leads, source « recherche-sur-mesure »,
+       critères (ville, budget, pièces, neuf/ancien) notés dans le lead. */
+    toast(t('maquette_envoi'));
+  }
+  /* Ce que le visiteur a déjà dit au calculateur remplit la demande. */
+  function preremplir() {
+    if (E.ville && !$('#f-ville').value) $('#f-ville').value = E.ville;
+    if (E.prix && !lireMontant($('#f-budget'))) $('#f-budget').value = milliers(E.prix);
+    if (E.pieces && !$('input[name=f-pieces]:checked')) {
+      var r = $('input[name=f-pieces][value="' + E.pieces + '"]'); if (r) r.checked = true;
+    }
+    var type = $('input[name=f-type][value="' + E.type + '"]');
+    if (type && !$('input[name=f-type]:checked')) type.checked = true;
+  }
+
+  /* --- langues --- */
+  function appliquerLangue(l) {
+    langue = l;
+    document.documentElement.lang = l;
+    document.documentElement.dir = l === 'he' ? 'rtl' : 'ltr';
+    document.title = TX.nom + ' · ' + t('sous_nom');
+    $$('[data-t]').forEach(function (el) { el.textContent = t(el.dataset.t); });
+    $$('[data-th]').forEach(function (el) { el.innerHTML = t(el.dataset.th); });
+    $$('[data-ph]').forEach(function (el) { el.placeholder = t(el.dataset.ph); });
+    $$('[data-ville]').forEach(function (el) { el.textContent = nomVille(el.dataset.ville); });
+    $$('[data-ans]').forEach(function (el) { el.textContent = t('ans', { n: el.dataset.ans }); });
+    $$('.langues button').forEach(function (b) { b.classList.toggle('actif', b.dataset.l === l); });
+    $('#change').textContent = t('change', { taux: B.change.eur.toLocaleString(l === 'en' ? 'en' : 'fr', { minimumFractionDigits: 4 }), date: B.change.date_txt });
+    $('#av-sous').textContent = t('av_s', { pct: B.pct.avocat.toLocaleString(l) });
+    $('#co-sous').textContent = t('co_s', { pct: B.pct.courtier.toLocaleString(l) });
+    $('#f-suivant').textContent = etape === 3 ? t('envoyer') : t('suivant');
+    ['#c-prix', '#c-emprunt', '#f-budget'].forEach(function (s) { formaterChamp($(s)); });
+    lireCalc();
+  }
+
+  function toast(msg) {
+    var el = $('#toast'); el.textContent = msg; el.classList.add('on');
+    clearTimeout(toast.h); toast.h = setTimeout(function () { el.classList.remove('on'); }, 2600);
+  }
+
+  /* --- branchements --- */
+  document.addEventListener('DOMContentLoaded', function () {
+    $$('#calc input, #calc select').forEach(function (el) {
+      el.addEventListener('input', lireCalc); el.addEventListener('change', lireCalc);
+    });
+    ['#c-prix', '#c-emprunt', '#f-budget'].forEach(function (s) {
+      $(s).addEventListener('input', function () { formaterChamp(this); });
+    });
+    $('#c-courtier').addEventListener('change', function () {
+      if (this.checked && !lireMontant($('#c-emprunt'))) $('#c-emprunt').focus();
+    });
+    $('#f-ville').addEventListener('change', function () {
+      $('#f-ville-autre').closest('.champ').classList.toggle('cache', this.value !== 'autre');
+    });
+    $('#f-suivant').addEventListener('click', suivant);
+    $('#f-retour').addEventListener('click', function () { montrerEtape(Math.max(1, etape - 1)); });
+    document.addEventListener('click', function (ev) {
+      var a = ev.target.closest('[data-maquette]');
+      if (a) { ev.preventDefault(); toast(t('maquette_lien')); return; }
+      var d = ev.target.closest('[data-vers-demande]');
+      if (d) { preremplir(); }
+    });
+    $$('.langues button').forEach(function (b) { b.addEventListener('click', function () { appliquerLangue(b.dataset.l); }); });
+    /* La barre du bas s'efface quand la demande est à l'écran : sa propre barre
+       « Suivant » prend le relais, toujours visible. */
+    var barre = $('#barre');
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) { barre.classList.toggle('masquee', e.isIntersecting); });
+      }, { threshold: 0.05 }).observe($('#demande'));
+    }
+    var q = new URLSearchParams(location.search);
+    var l = (q.get('lang') || 'fr').toLowerCase();
+    /* Lien pré-rempli (publicité, message) : ?prix=&ville=&pieces=&statut=&type=&emprunt=&duree= */
+    if (q.get('prix')) $('#c-prix').value = q.get('prix');
+    if (q.get('ville') && $('#c-ville option[value="' + q.get('ville') + '"]')) $('#c-ville').value = q.get('ville');
+    if (q.get('pieces')) { var rp = $('#c-pieces-' + q.get('pieces')); if (rp) rp.checked = true; }
+    if (q.get('statut') && $('#c-statut option[value="' + q.get('statut') + '"]')) $('#c-statut').value = q.get('statut');
+    if (q.get('type') === 'ancien') $('#t-ancien').checked = true;
+    if (q.get('emprunt')) $('#c-emprunt').value = q.get('emprunt');
+    if (q.get('courtier') === '1') $('#c-courtier').checked = true;
+    if (q.get('duree')) { var rd = $('#d-' + q.get('duree')); if (rd) rd.checked = true; }
+    if (q.get('etape')) montrerEtape(Math.min(3, Math.max(1, +q.get('etape'))));
+    else montrerEtape(1);
+    appliquerLangue(TX[l] ? l : 'fr');
+  });
+})();
