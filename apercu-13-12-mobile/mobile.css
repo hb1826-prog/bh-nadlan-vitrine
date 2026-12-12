@@ -1,0 +1,71 @@
+/* ============================================================================
+   LE LOGO ET LA LISIBILITE SUR TELEPHONE (Hillel, 13/12/2026 : « pas encore
+   ça, le logo ne se voit pas bien, certains passages pas assez clairs »).
+   Controle a 390 px (iPhone), accueil, menu, fiche, ville, Mag, hebreu.
+   Le logo n'est pas redessine : meme image, plus grande, posee sur son fond
+   blanc d'origine (le PNG a un fond transparent dans le cadre or, et sur la
+   photo du haut « BH » se perdait dans le ciel).
+   ============================================================================ */
+/* L1. Le logo sur son fond blanc, partout (en-tete et pied). */
+body.charte .ch-logo img,body.charte .ch-pied .pied-marque img{background:#FFFFFF}
+@media (max-width:720px){
+  /* L2. 48 px de haut : « BH » faisait 10 px, la devise « L'immobilier
+     autrement » 2 px. 62 px en haut de page, 54 px une fois qu'on descend. */
+  body.charte .pub-top.ch-entete{height:86px}
+  body.charte .ch-entete.solide{height:72px}
+  body.charte.ch-sous-entete{padding-top:72px}
+  body.charte .ch-logo,body.charte .ch-logo img{height:62px!important}
+  body.charte .ch-entete.solide .ch-logo,body.charte .ch-entete.solide .ch-logo img{height:54px!important}
+  body.charte .ch-entete .nav-mobile.ouvert{max-height:none;height:calc(100svh - 72px);
+    padding-bottom:calc(90px + env(safe-area-inset-bottom));box-sizing:border-box}
+  /* L3. Pied de page : 84 px, le plus petit logo de la page. */
+  body.charte .ch-pied .pied-marque img{height:112px!important}
+
+  /* C1. La grande image du haut etait couverte d'un voile laiteux de haut
+     en bas (55 % a 95 %) : photo delavee, on ne voyait plus l'immeuble.
+     Le voile ne couvre plus que la zone du texte. */
+  body.charte .ch-hero::after,body.charte .ch-fiche-hero::after,
+  html[dir=rtl] body.charte .ch-hero::after,html[dir=rtl] body.charte .ch-fiche-hero::after{background:
+    linear-gradient(180deg,rgba(250,247,241,.45) 0%,rgba(250,247,241,0) 16%,rgba(250,247,241,.08) 34%,
+      rgba(250,247,241,.84) 48%,rgba(250,247,241,.94) 62%,rgba(250,247,241,.97) 100%)}
+  body.charte .ch-fiche-hero::after,html[dir=rtl] body.charte .ch-fiche-hero::after{background:
+    linear-gradient(180deg,rgba(250,247,241,.45) 0%,rgba(250,247,241,0) 16%,rgba(250,247,241,.06) 42%,
+      rgba(250,247,241,.86) 58%,rgba(250,247,241,.96) 74%,rgba(250,247,241,.98) 100%)}
+}
+/* C2. « Vue d'artiste » ecrit en blanc sur une photo claire ou sur le voile :
+   illisible (vu sur la fiche et sur les cartes). Une pastille ardoise. */
+body.charte .ch-va,body.charte .ch-hero .ch-legende,body.charte .ch-fiche-hero .ch-legende{
+  background:rgba(15,23,42,.62);color:var(--ch-pierre)!important;opacity:1!important;text-shadow:none!important;
+  padding:4px 8px;font-size:9.5px;letter-spacing:.16em;line-height:1.2}
+@media (max-width:720px){
+  body.charte .ch-fiche-hero .ch-legende{top:96px;bottom:auto}
+  body.charte .ch-hero .ch-legende{display:none}
+}
+@media (max-width:1100px){
+  /* M1. Menu : deux lignes en gras (Simulateur, EliA) au milieu des autres,
+     et « WhatsApp » en petites capitales d'une autre police : on ne savait
+     plus ce qui etait un titre et ce qui etait un lien. Une seule voix. */
+  body.charte .ch-entete .nav-mobile a,body.charte .ch-entete .nav-mobile .nav-installer{font-weight:400!important}
+  body.charte .ch-entete .nav-mobile a.wa{font-family:var(--ch-serif);font-size:24px;letter-spacing:0;text-transform:none}
+}
+/* F1. Indications des champs du formulaire a 35 % : on ne les lisait pas en
+   plein jour. */
+body.charte #contact-bas input::placeholder,body.charte #contact-bas textarea::placeholder{color:rgba(15,23,42,.5)}
+@media (max-width:720px){
+  /* P1. Fiche : chaque typologie dans une boite grise, dans une carte blanche :
+     deux cadres l'un dans l'autre, 60 px de large perdus. Des lignes simples. */
+  body.charte .card .scroll tr{background:transparent;border:0;border-bottom:1px solid var(--ch-filet);
+    border-radius:0;padding:14px 0;margin:0}
+  body.charte .card .scroll tr:last-child{border-bottom:0}
+  body.charte .card .scroll td.mtitle{font-family:var(--ch-serif);font-weight:400;font-size:22px;border-bottom:0;margin:0;padding:0 0 4px}
+  /* P2. « Simuler l'achat dans ce projet » : gros texte gras arrondi de
+     l'ancien site au milieu de la charte. Meme bouton que les autres. */
+  body.charte .simu-resume{font-family:var(--ch-sans);font-weight:500;font-size:13px;letter-spacing:.14em;
+    text-transform:uppercase;background:var(--ch-encre);color:var(--ch-pierre);border-radius:0;margin:18px 16px;padding:16px}
+}
+/* G1. Le Mag : les titres des videos soulignes et en gras, ceux des articles
+   non ; les dates soulignees ; les videos sans vignette = case blanche. */
+body.charte .video-carte,body.charte .video-carte *{text-decoration:none!important}
+body.charte .video-carte b,body.charte .article-carte b{font-weight:500;color:var(--ch-encre)}
+body.charte .video-date{color:var(--gris)}
+body.charte .video-carte:not(.avec-vignette) .video-vignette{background:var(--ch-sable)}
