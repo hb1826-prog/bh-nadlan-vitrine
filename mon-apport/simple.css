@@ -178,3 +178,36 @@ details[open] summary::before{content:"− "}
 h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;letter-spacing:-.005em;font-variant-numeric:lining-nums}
 textarea{font:inherit;color:inherit}
 .carte h3,.exemples h3{font-weight:400}
+
+/* ============================================================================
+   TÉLÉPHONE, 13/12/2026 (Hillel : « le logo ne se voit pas bien », « des
+   trucs ne vont pas » sur BH Match et Mon apport). Chaque règle dit le
+   défaut qu'elle corrige.
+   ============================================================================ */
+/* 1. Logo à 46 px : « BH » faisait 10 px de haut, la devise illisible. Même
+   logo, plus grand, comme sur le reste du site. */
+.entete>.wrap{height:84px}
+.entete .logo img{height:64px}
+.entete.ouvert nav{top:84px}
+.pied .logo-pied{height:88px}
+/* 2. Bouton or avec texte ardoise sur fond clair : la charte veut l'ardoise
+   (l'or reste en filets). Même bouton que sur bh-nadlan.com. */
+.btn-or{background:var(--encre);color:var(--pierre)}
+.btn-or:hover{background:#1E293B}
+/* 3. Les indications des champs (« 1.800.000 », « 500.000 ») se lisaient
+   comme des valeurs déjà remplies. */
+.ch input::placeholder,.ch textarea::placeholder{color:rgba(15,23,42,.38);font-style:italic}
+.ch select:invalid,.ch select option[value=""]{color:rgba(15,23,42,.45)}
+/* 4. La rangée des langues prenait une ligne entière de 50 px sous le logo,
+   avant le titre. Plus serrée, et l'hébreu lisible. */
+.langues{padding-bottom:2px;gap:0}
+.langues button{padding:6px 9px;min-height:36px;font-size:12px}
+/* 5. Menu ouvert : liens serrés (16 px d'écart) et petits pour le pouce. */
+@media (max-width:820px){
+  .entete.ouvert nav{gap:0;padding:6px 20px 14px}
+  .entete.ouvert nav a{padding:14px 0;font-size:13px;border-bottom:1px solid var(--filet)}
+}
+@media (max-width:420px){
+  .tete h1{font-size:clamp(34px,9.6vw,40px)}
+  .tete .phrase{font-size:21px}
+}

@@ -69,3 +69,6 @@ body.charte .video-carte,body.charte .video-carte *{text-decoration:none!importa
 body.charte .video-carte b,body.charte .article-carte b{font-weight:500;color:var(--ch-encre)}
 body.charte .video-date{color:var(--gris)}
 body.charte .video-carte:not(.avec-vignette) .video-vignette{background:var(--ch-sable)}
+/* M2. Menu ouvert par-dessus la photo : l'en-tete restait transparent, le
+   logo et le menu flottaient sur le ciel. Fond pierre des que le menu s'ouvre. */
+body.charte .ch-entete:has(.nav-mobile.ouvert){background:var(--ch-pierre)}
