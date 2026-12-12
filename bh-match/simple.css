@@ -1,0 +1,180 @@
+/* BH Nadlan — proposition de refonte (maquette du 11/12/2026, non publiée sur bh-nadlan.com)
+   Palette tirée de data/sources/identite.py : ardoise, pierre, or. L'or ne porte jamais
+   de texte sur fond clair : sur la pierre il n'est qu'un filet ou un aplat. */
+
+@font-face{font-family:"Cormorant";src:url(fonts/cormorant-latin.woff2) format("woff2");font-weight:300 700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Cormorant";src:url(fonts/cormorant-latin-ext.woff2) format("woff2");font-weight:300 700;font-display:swap;unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Cormorant";src:url(fonts/cormorant-cyrillic.woff2) format("woff2");font-weight:300 700;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Cormorant";font-style:italic;src:url(fonts/cormorant-italic-latin.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"Frank Ruhl";src:url(fonts/frank-ruhl-hebrew.woff2) format("woff2");font-weight:300 900;font-display:swap;unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Rubik";src:url(fonts/rubik.woff2) format("woff2");font-weight:300 900;font-display:swap}
+
+:root{
+  --encre:#0F172A;          /* ardoise du logo : tous les textes, les fonds sombres */
+  --encre-2:#16203A;        /* ardoise relevée, pour les cartes sur fond sombre */
+  --pierre:#FAF7F1;         /* le fond */
+  --sable:#F2ECE1;          /* sections alternées */
+  --or:#C9A227;             /* filets, aplats ; texte seulement sur fond sombre */
+  --gris:#5A6172;           /* second plan */
+  --filet:rgba(15,23,42,.12);
+  --filet-clair:rgba(250,247,241,.18);
+  --serif:"Cormorant","Frank Ruhl",Georgia,"Times New Roman",serif;
+  --sans:"Rubik",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --marge:clamp(20px,5vw,80px);
+  --max:1320px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);font-weight:300;font-size:17px;line-height:1.7;color:var(--encre);background:var(--pierre);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+[dir=rtl] body,[dir=rtl]{--serif:"Frank Ruhl","Cormorant",Georgia,serif}
+
+/* ---------- Les deux pages simples (12/12/2026). Mobile d'abord : rien ne déborde. ---------- */
+html,body{overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px;min-width:0}
+.cache{display:none!important}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 22px;font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;border:1px solid transparent;cursor:pointer;text-align:center;line-height:1.3;max-width:100%}
+.btn-or{background:var(--or);color:var(--encre)}
+.btn-or:hover{background:#D8B23A}
+.btn.plein{display:flex;width:100%}
+.btn[disabled]{opacity:.6;cursor:wait}
+
+/* en-tête */
+.entete{position:sticky;top:0;z-index:40;background:rgba(250,247,241,.97);border-bottom:1px solid var(--filet)}
+.entete>.wrap{display:flex;align-items:center;gap:24px;height:68px}
+.entete .logo img{height:46px;width:auto}
+.entete nav{display:flex;gap:26px;margin-left:auto}
+[dir=rtl] .entete nav{margin-left:0;margin-right:auto}
+.entete nav a{font-size:12px;letter-spacing:.16em;text-transform:uppercase;padding:6px 0;border-bottom:1px solid transparent}
+.entete nav a.actif{border-bottom-color:var(--or)}
+.burger{display:none;background:none;border:0;width:44px;height:44px;margin-left:auto;position:relative;cursor:pointer}
+[dir=rtl] .burger{margin-left:0;margin-right:auto}
+.burger i{position:absolute;left:11px;right:11px;height:1.5px;background:var(--encre)}
+.burger i:nth-child(1){top:15px}.burger i:nth-child(2){top:21px}.burger i:nth-child(3){top:27px}
+.langues{display:flex;gap:4px;justify-content:flex-end;padding-bottom:6px;font-size:11.5px;letter-spacing:.1em}
+.langues button{background:none;border:0;padding:4px 7px;opacity:.55;cursor:pointer}
+.langues button.actif{opacity:1;border-bottom:1px solid var(--or)}
+
+/* haut de page */
+.tete{padding:44px 0 28px;text-align:center}
+.tete h1{font-size:clamp(38px,7vw,68px);line-height:1.04}
+.tete h1 em{font-style:italic}
+.tete .phrase{font-family:var(--serif);font-size:clamp(22px,3.6vw,30px);line-height:1.25;margin:16px auto 0;max-width:30ch}
+.badge{display:inline-block;margin-top:18px;padding:8px 14px;border:1px solid var(--or);font-size:14px;line-height:1.45;max-width:100%}
+.badge.petit{display:block;border:0;padding:0;margin-top:14px;text-align:center;font-size:13px;color:var(--gris)}
+.transp{margin-top:16px;font-size:15px;color:var(--gris)}
+.transp a{color:var(--encre);border-bottom:1px solid var(--or)}
+
+/* 3 étapes */
+.etapes ol{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:0 auto;max-width:900px}
+.etapes li{display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:1.5}
+.etapes b{flex:none;width:34px;height:34px;border:1px solid var(--or);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:20px;font-weight:400}
+
+/* formulaire */
+.zone{padding:28px 0 56px}
+.carte{background:#fff;border-top:2px solid var(--or);padding:26px 22px;max-width:640px;margin:0 auto;box-shadow:0 20px 60px -40px rgba(15,23,42,.35);min-width:0}
+.carte h2{font-size:clamp(28px,5vw,40px);margin:0 0 18px}
+.carte h3{font-family:var(--serif);font-size:24px;margin:26px 0 6px}
+.ch{display:block;margin-top:16px;min-width:0}
+.ch>span:first-child{display:block;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gris);margin-bottom:6px}
+.ch input,.ch select,.ch textarea{display:block;width:100%;min-width:0;font-size:17px;padding:10px 0;border:0;border-bottom:1px solid rgba(15,23,42,.3);background:transparent;border-radius:0;color:var(--encre)}
+.ch textarea{border:1px solid rgba(15,23,42,.2);padding:10px;resize:vertical;font-size:16px}
+.ch input:focus,.ch select:focus,.ch textarea:focus{outline:none;border-color:var(--or)}
+.ch select{-webkit-appearance:none;appearance:none;padding-right:26px;cursor:pointer;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%230F172A' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 4px center}
+[dir=rtl] .ch select{padding-right:0;padding-left:26px;background-position:left 4px center}
+.seg{display:flex;flex-wrap:wrap;border:1px solid var(--filet);margin-top:2px;position:relative}
+.seg+.seg{margin-top:8px}
+.seg input{position:absolute;left:0;top:0;width:1px;height:1px;margin:0;opacity:0;pointer-events:none}
+.seg label{flex:1 1 0;min-width:0;text-align:center;padding:11px 6px;font-size:14px;cursor:pointer;line-height:1.3;border-left:1px solid var(--filet)}
+.seg label:first-of-type{border-left:0}
+[dir=rtl] .seg label{border-left:0;border-right:1px solid var(--filet)}
+[dir=rtl] .seg label:first-of-type{border-right:0}
+.seg input:checked+label{background:var(--encre);color:var(--pierre)}
+.seg input:focus-visible+label{outline:2px solid var(--or)}
+.montant{position:relative;display:block;margin-top:8px}
+.montant input{padding-right:30px}
+[dir=rtl] .montant input{padding-right:0;padding-left:30px}
+.montant .sym{position:absolute;right:2px;bottom:10px;font-style:normal;color:var(--gris);font-size:18px}
+[dir=rtl] .montant .sym{right:auto;left:2px}
+.deux{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.tel{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:12px}
+.pot{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%)}
+.erreur{color:#9B2C2C;font-size:14px;min-height:1.2em;margin:12px 0 6px}
+.depuis{background:var(--sable);padding:10px 12px;font-size:15px}
+.vers-b{text-align:center;margin-top:22px;font-size:15px}
+.vers-b a{border-bottom:1px solid var(--or)}
+.merci h2{font-size:32px}
+.merci p{margin-top:12px;color:var(--gris)}
+
+/* résultat (page B) */
+.resultat{margin-top:22px}
+.resultat .petit-titre{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gris)}
+.resultat .gros{font-family:var(--serif);font-size:clamp(46px,11vw,76px);line-height:1;margin-top:8px;overflow-wrap:anywhere}
+.resultat .equiv{color:var(--gris);margin-top:6px}
+.resultat .lignes{margin-top:18px;font-size:16px;line-height:1.55}
+.resultat .lignes p+p{margin-top:6px}
+details{margin-top:18px;border-top:1px solid var(--filet);padding-top:12px}
+summary{cursor:pointer;font-size:13px;letter-spacing:.12em;text-transform:uppercase;list-style:none}
+summary::before{content:"+ "}
+details[open] summary::before{content:"− "}
+.tab{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px;table-layout:fixed}
+.tab td,.tab th{padding:8px 0;border-bottom:1px solid var(--filet);vertical-align:top;overflow-wrap:anywhere}
+.tab th{font-weight:400;color:var(--gris);font-size:12px;letter-spacing:.1em;text-transform:uppercase;text-align:end}
+.tab td:not(:first-child){text-align:end}
+.tab tr.total td{font-weight:500}
+.note{font-size:13px;color:var(--gris);margin-top:12px;line-height:1.5}
+.exemples h3{margin-top:26px}
+.ex{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.ex a{display:block;border:1px solid var(--filet);padding:12px;min-width:0}
+.ex a:hover{border-color:var(--or)}
+.ex b{display:block;font-weight:500;overflow-wrap:anywhere}
+.ex span{display:block;font-size:14px;color:var(--gris)}
+.resultat .btn{margin-top:24px}
+
+/* histoire (page A) */
+.histoire{background:var(--sable);padding:64px 0}
+.histoire .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:start}
+.histoire .cadre img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.histoire h2{font-size:clamp(30px,4vw,48px);margin-top:14px}
+.histoire .lead{margin-top:20px;color:var(--gris)}
+.histoire blockquote{font-family:var(--serif);font-style:italic;font-size:clamp(24px,3vw,32px);line-height:1.3;margin:26px 0;padding-left:20px;border-left:2px solid var(--or)}
+[dir=rtl] .histoire blockquote{padding-left:0;padding-right:20px;border-left:0;border-right:2px solid var(--or)}
+.histoire .signature{margin-top:24px;font-family:var(--serif);font-size:20px}
+.accroches{grid-column:1/-1;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;border-top:1px solid var(--filet);padding-top:28px}
+.accroches li{font-family:var(--serif);font-size:22px;line-height:1.3}
+
+/* pied */
+.pied{padding:40px 0 110px;font-size:14px;color:var(--gris)}
+.pied .logo-pied{height:56px;width:auto;margin-bottom:14px}
+.pied p+p{margin-top:8px}
+.pied a{color:var(--encre)}
+.pied .legal{font-size:12px}
+
+/* barre mobile */
+.barre{display:none}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--encre);color:var(--pierre);padding:10px 16px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .3s}
+.toast.on{opacity:1}
+
+@media (max-width:820px){
+  .entete nav{display:none}
+  .burger{display:block}
+  .entete.ouvert nav{display:flex;flex-direction:column;gap:16px;position:absolute;top:68px;left:0;right:0;background:var(--pierre);padding:20px;border-bottom:1px solid var(--filet);margin:0}
+  .etapes ol{grid-template-columns:minmax(0,1fr);gap:12px}
+  .histoire .wrap{grid-template-columns:minmax(0,1fr);gap:28px}
+  .accroches{grid-template-columns:minmax(0,1fr)}
+  .ex{grid-template-columns:minmax(0,1fr)}
+  .barre{display:block;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(250,247,241,.97);border-top:1px solid var(--filet);transition:transform .3s}
+  .barre.masquee{transform:translateY(110%)}
+}
+@media (max-width:420px){
+  .carte{padding:22px 16px}
+  .tete{padding:30px 0 20px}
+  .seg label{font-size:13px;padding:11px 4px}
+  .tel{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:10px}
+}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;letter-spacing:-.005em;font-variant-numeric:lining-nums}
+textarea{font:inherit;color:inherit}
+.carte h3,.exemples h3{font-weight:400}
