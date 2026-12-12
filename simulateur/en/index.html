@@ -4957,6 +4957,62 @@ html[dir=rtl] body.charte .ch-hero h1{text-align:right}
    passe en gris, droit, plutot qu'en faux italique d'une autre police */
 html[lang=ru] body.charte h1 em,html[lang=ru] body.charte h2 em{font-style:normal;color:var(--gris)}
 html[lang=ru] body.charte .ch-citation{font-style:normal}
+
+/* ============================================================================
+   LE TELEPHONE (Hillel, 12/12/2026 au soir, sur son iPhone : « c'est tres
+   beau, mais la mise en page sur mobile ne passe pas »). Controle a 375, 390
+   et 430 px (Safari/WebKit), accueil, fiche, ville, recherche, hebreu,
+   anglais. Chaque regle dit le defaut qu'elle corrige.
+   ============================================================================ */
+@media (max-width:900px){
+  /* 1. L'en-tete heritait de l'ancienne feuille une hauteur minimale de
+     116 px (logo carre de 2025) : logo, langue et menu descendaient de 20 px
+     sous la barre et le logo debordait sur la page. */
+  body.charte .ch-entete .pub-bar{height:100%!important;min-height:0!important;gap:10px}
+  body.charte .ch-entete .pub-logo{padding:0!important}
+  /* 2. Le menu (et la langue) restaient colles au logo, au milieu de
+     l'ecran : l'ancienne feuille cache l'espaceur `.grow` sur telephone.
+     La langue part au bout, le menu juste apres (miroir en hebreu). */
+  body.charte .ch-entete .langues-dd{margin-inline-start:auto}
+  body.charte .ch-entete .burger{margin-inline-start:0;margin-inline-end:-8px}
+  /* 3. Une fois qu'on descend, l'en-tete laissait voir le texte qui passe
+     dessous (fond a 96 % + flou que Safari ne garde pas toujours). */
+  body.charte .ch-entete.solide{background:var(--ch-pierre);-webkit-backdrop-filter:none;backdrop-filter:none}
+  /* 4. La fleche « remonter » couvrait la fin des lignes (prix, pieces) :
+     plus petite, collee au bord, plus legere. */
+  body.charte .remonter{width:38px!important;height:38px!important;padding:0!important;right:8px!important;
+    bottom:calc(70px + env(safe-area-inset-bottom))!important;opacity:.82;background:rgba(250,247,241,.92)}
+  html[dir=rtl] body.charte .remonter{right:auto!important;left:8px!important}
+  body.charte .remonter span{font-size:16px!important}
+}
+@media (max-width:720px){
+  /* 5. « Ou acheter » : le titre etait pousse a droite (alignement de
+     l'ordinateur garde dans la colonne du telephone). */
+  body.charte .ch-villes .ha-sec-t{align-items:flex-start}
+  body.charte .ch-villes .ha-sec-t > span:not(.ha-fleches),
+  body.charte .ch-villes .ha-sec-t > span:first-of-type{margin-inline-start:0}
+  /* 6. La bande des villes etait coupee a 20 px du bord : elle file
+     jusqu'au bord de l'ecran, comme on s'y attend sous le pouce. */
+  body.charte .ch-villes .ha-bande{margin-inline:calc(-1 * var(--ch-marge));padding-inline:var(--ch-marge)!important;
+    scroll-padding-inline:var(--ch-marge)}
+  /* 7. La carte « Toutes » etait une grande case vide : elle prend la
+     grande image de l'accueil. */
+  body.charte .ch-villes .ha-ville.ha-toutes{background:url('/annuaire/charte/hero-1.jpg') center/cover}
+  /* 8. Le titre d'une fiche a nom long (« Ramat Efal HaHadasha (rue Meir
+     Shamgar...) ») prenait cinq lignes a 52 px. */
+  body.charte .ch-fiche-hero h1{font-size:clamp(36px,11vw,52px);overflow-wrap:anywhere}
+  body.charte .ch-hero h1{font-size:clamp(36px,10.6vw,44px)}
+  /* 9. Le champ telephone du formulaire du bas etait une boite grise
+     arrondie au milieu de champs soulignes. */
+  body.charte #contact-bas .tel-boite{background:transparent;border:0;border-bottom:1px solid rgba(15,23,42,.3);border-radius:0}
+  body.charte #contact-bas .tel-boite input{border-bottom:0}
+  body.charte #contact-bas .tel-drap{background:transparent;border:0;border-inline-end:1px solid var(--ch-filet);border-radius:0}
+  body.charte #contact-bas .qui-rappelle{border-radius:0}
+  /* 10. Fenetre d'EliA : « Votre conseiller IA » s'empilait sur trois
+     lignes a cote du bouton « Parler a un conseiller ». */
+  body.charte .eli-tete .eli-qui{min-width:0}
+  body.charte .eli-tete .eli-qui small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+}
 </style>
 <script>/* La banniere de nuit, de 22 h 30 a 6 h a l'heure du visiteur ; claire le
 reste du temps (Hillel, 24/09/2026). ?nuit=1 / ?jour=1 pour la voir a toute heure. */
@@ -5639,7 +5695,7 @@ const mil = n => Math.round(Number(n) || 0).toLocaleString(MILLIERS);
    l'autre cote de « החל מ־ » (audit du 04/11/2026). Le montant est isole
    (LRI ... PDI, invisibles) : il reste d'un seul tenant, quel que soit son
    voisinage. Rien ne change dans les autres langues. */
-const shek = n => DONNEES.rtl ? '\u2066' + mil(n) + ' ₪\u2069' : mil(n) + ' ₪';
+const shek = n => DONNEES.rtl ? '\u2066' + mil(n) + '\u00a0₪\u2069' : mil(n) + '\u00a0₪';
 const pct = n => String(n).replace('.', ',') + ' %';
 
 /* ---------------- saisir un prix long sans s'y perdre

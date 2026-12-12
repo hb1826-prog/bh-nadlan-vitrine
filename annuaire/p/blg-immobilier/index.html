@@ -4882,7 +4882,7 @@ const mil = n => Math.round(Number(n) || 0).toLocaleString(MILLIERS);
    l'autre cote de « החל מ־ » (audit du 04/11/2026). Le montant est isole
    (LRI ... PDI, invisibles) : il reste d'un seul tenant, quel que soit son
    voisinage. Rien ne change dans les autres langues. */
-const shek = n => DONNEES.rtl ? '\u2066' + mil(n) + ' ₪\u2069' : mil(n) + ' ₪';
+const shek = n => DONNEES.rtl ? '\u2066' + mil(n) + '\u00a0₪\u2069' : mil(n) + '\u00a0₪';
 const pct = n => String(n).replace('.', ',') + ' %';
 
 /* ---------------- saisir un prix long sans s'y perdre
