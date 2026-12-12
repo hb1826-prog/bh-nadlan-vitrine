@@ -4955,6 +4955,12 @@ body.charte .barre-mobile .eli-barre{display:none}
      au-dessus de la barre, jamais dessus */
   body.charte .install-bandeau.on{bottom:calc(70px + env(safe-area-inset-bottom))}
 }
+@media (max-width:420px){
+  /* Petits iPhone (375 px) : « Перезвоните мне » etait coupe. Lettres moins
+     espacees, et les deux boutons prennent la place selon leur texte. */
+  body.charte .barre-mobile button,body.charte .barre-mobile a{letter-spacing:.03em;font-size:11.5px}
+  body.charte .barre-mobile > :not(.eli-barre){flex:1 1 auto}
+}
 </style>
 <script>/* La banniere de nuit, de 22 h 30 a 6 h a l'heure du visiteur ; claire le
 reste du temps (Hillel, 24/09/2026). ?nuit=1 / ?jour=1 pour la voir a toute heure. */
