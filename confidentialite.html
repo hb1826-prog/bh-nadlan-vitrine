@@ -1314,56 +1314,6 @@ tbody td{padding:13px 12px;border-top:1px solid var(--trait-fin)}
  text-transform:uppercase;color:var(--gris);margin:20px 0 8px}
 .si-note{font-size:13px;color:var(--gris);margin:9px 0 0;line-height:1.55}
 .si-note.manque{color:var(--alerte)}
-.si-note.coacq-ok{color:var(--vert);font-weight:650}
-/* La repartition co-acquisition, meme gabarit que les recapitulatifs de
-   frais deja presents dans le simulateur (Hillel, 19/10/2026). */
-.coacq-resultat .ligne{display:flex;justify-content:space-between;align-items:baseline;
- gap:12px;font-size:14px;padding:8px 0;border-bottom:1px solid var(--trait-fin)}
-.coacq-resultat .ligne:last-child{border-bottom:0}
-.coacq-resultat .ligne .label{color:var(--gris);flex:1 1 auto;min-width:0}
-.coacq-resultat .ligne b{color:var(--encre);font-size:15px;flex:0 0 auto;
- max-width:42%;text-align:right}
-@media (max-width:380px){
- .coacq-resultat .ligne{font-size:13px;gap:8px}
- .coacq-resultat .ligne b{font-size:13.5px;max-width:38%}
-}
-
-/* La page « Co-acquisition » (Hillel, 19/10/2026, partenariat EquityLiving) :
-   memes blocs `.card`/`.pad` que le reste du site, juste un habillage propre
-   au modele resident/Backer. */
-.coacq-modele{display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch;
- gap:0;margin:0 0 6px}
-.coacq-modele .card{margin-bottom:0}
-.coacq-mod-plus{display:flex;align-items:center;justify-content:center;
- font-size:22px;font-weight:800;color:var(--or-fonce);padding:0 12px}
-.coacq-mod-titre{font-size:12.5px;font-weight:800;text-transform:uppercase;
- letter-spacing:.06em;color:var(--or-fonce);margin:0 0 6px}
-.coacq-mod-part{font-size:28px;font-weight:800;color:var(--encre);margin:0 0 8px}
-.coacq-mod-texte{font-size:13.5px;color:var(--gris);margin:0 0 6px;line-height:1.5}
-.coacq-mod-texte:last-child{margin-bottom:0}
-@media(max-width:640px){.coacq-modele{grid-template-columns:1fr}
- .coacq-mod-plus{padding:6px 0}}
-
-.coacq-exemple{background:var(--or-clair);border-color:var(--or-trait)}
-.coacq-ex-titre{font-size:15px;font-weight:750;margin:0 0 3px;color:var(--encre)}
-.coacq-ex-sub{font-size:12.5px;color:var(--gris);margin:0 0 14px}
-
-.coacq-badges{display:grid;grid-template-columns:1fr 1fr;gap:10px;list-style:none;
- margin:0 0 22px;padding:0}
-.coacq-badges li{background:var(--carte);border:1px solid var(--trait);
- border-radius:var(--r-lg);padding:13px 14px;font-size:13.5px;font-weight:650;
- color:var(--encre)}
-@media(max-width:560px){.coacq-badges{grid-template-columns:1fr}}
-
-.coacq-etapes{counter-reset:coacq-etape;margin:0 0 26px;padding:0;list-style:none}
-.coacq-etapes li{counter-increment:coacq-etape;position:relative;
- padding:0 0 20px 42px;border-left:2px solid var(--trait);margin-left:15px}
-.coacq-etapes li:last-child{border-left-color:transparent;padding-bottom:0}
-.coacq-etapes li::before{content:counter(coacq-etape);position:absolute;left:-16px;top:-2px;
- width:30px;height:30px;border-radius:50%;background:var(--encre);color:#fff;
- font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
-.coacq-etapes b{display:block;font-size:14px;margin-bottom:2px;color:var(--encre)}
-.coacq-etapes span{font-size:13px;color:var(--gris)}
 /* Le resume d'une etape deja remplie du simulateur, empile au-dessus de la
    question active (Hillel, 15/10/2026) : discret, mais le lien « modifier »
    reste bien visible — c'est lui qui permet de remonter corriger une
@@ -2908,14 +2858,13 @@ table.ag th{width:64%}
 .s2-sous-montant input{flex:1;border:0;background:none;font:inherit;font-size:18px;
   font-weight:800;color:var(--encre);min-width:0}
 .s2-sous-montant input:focus{outline:none}
-/* Une valeur reprise automatiquement (Hillel, 23/10/2026 : l'apport de
-   l'etape 1 recopie dans la carte co-acquisition) ne doit pas se lire comme
-   si le visiteur l'avait lui-meme tapee — sinon « on dirait que c'est deja
+/* Une valeur reprise automatiquement (Hillel, 23/10/2026) ne doit pas se
+   lire comme si le visiteur l'avait lui-meme tapee — sinon « on dirait que c'est deja
    rempli ». Plus clair et moins gras que la vraie saisie ; redevient normal
    des qu'il y touche (voir l'oninput qui retire cette classe). */
 .s2-sous-montant input.pre-rempli{color:var(--gris);font-weight:600}
 .s2-sous-montant input::placeholder{opacity:.35}
-/* Le loyer co-acquisition n'est plus saisissable (Hillel, 24/10/2026) : un
+/* Une valeur en lecture seule (Hillel, 24/10/2026) : un
    span prend la place de l'input, mais garde le meme poids visuel qu'une
    vraie valeur — ce n'est pas une estimation floue, c'est le calcul. */
 .s2-sous-montant.s2-sous-lecture span:first-child{flex:1;font-size:18px;
@@ -3371,46 +3320,6 @@ html:not([lang=fr]) .hero .dedans .hero-texte h1{font-size:clamp(24px,2.45vw,35p
 @media(min-width:901px) and (max-width:1180px){
  .pub-flanc-d .cta,.cta{max-width:132px}
 }
-
-/* « J'achète à coût réduit » (26/10/2026) : la fiche EquityLiving en
-   surimpression, sans prendre tout l'écran — la page reste visible derrière
-   un voile ; fiche centrée sur ordinateur, glissée du bas sur téléphone.
-   Couleurs fixes, comme le reste de la tuile. */
-.hs-mini{display:block;font-size:11.5px;font-weight:600;opacity:.75;margin-top:2px}
-/* Depuis le 04/11/2026 (Hillel) : au format de la fenetre d'EliA — une carte
-   a droite sur ordinateur (400 px, coins 20 px, en-tete blanc avatar + titre
-   + « Parler à un conseiller » + croix), tout l'ecran sur telephone. Un voile
-   leger derriere : un clic a cote referme. */
-#coacq-overlay{position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,.28)}
-.coacq-ov-fiche{position:fixed;right:22px;bottom:22px;width:min(440px,calc(100vw - 32px));
- height:min(660px,calc(100vh - 44px));height:min(660px,calc(100dvh - 44px));
- display:flex;flex-direction:column;overflow:hidden;background:var(--fond,#FAF7F1);color:var(--encre,#0F172A);
- border:1px solid var(--trait,#E7E2D8);border-radius:var(--r-xl,20px);
- box-shadow:var(--ombre-3,0 20px 50px rgba(15,23,42,.28))}
-.coacq-ov-barre{flex:none;display:flex;align-items:center;gap:10px;padding:12px 12px 12px 14px;
- padding-top:calc(12px + env(safe-area-inset-top));background:var(--carte,#fff);border-bottom:1px solid var(--trait,#E7E2D8)}
-.coacq-ov-avatar{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;
- background:var(--action,#0B6BD6);color:var(--fond,#fff)}
-.coacq-ov-qui{flex:1;min-width:0;line-height:1.25}
-.coacq-ov-qui b{display:block;font-size:15px}
-.coacq-ov-qui small{display:block;font-size:12px;color:var(--gris,#5A6172)}
-.coacq-ov-conseiller{flex:none;border:1px solid var(--trait,#E7E2D8);background:var(--fond,#FAF7F1);
- color:var(--encre,#0F172A);border-radius:999px;padding:7px 11px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
-.coacq-ov-fermer{flex:none;width:36px;height:36px;border:0;border-radius:10px;background:none;
- color:var(--gris,#5A6172);font-size:24px;line-height:1;cursor:pointer}
-.coacq-ov-fermer:hover{background:var(--fond-2,#F4F0E7)}
-.coacq-ov-corps{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px 16px 24px}
-.coacq-ov-corps .texte h1{font-size:19px;line-height:1.3}
-.coacq-ov-corps .coacq-etapes{margin-left:0;margin-right:0}
-.coacq-ov-note{font-size:13.5px;color:var(--gris,#475569);margin:0 0 14px;line-height:1.5}
-.coacq-ov-cta{display:block;width:100%;margin:0 0 18px}
-[dir=rtl] .coacq-ov-fiche{right:auto;left:22px}
-@media(max-width:900px){
- .coacq-ov-fiche,[dir=rtl] .coacq-ov-fiche{inset:0;width:auto;height:auto;border-radius:0;border:0}
- .coacq-ov-qui small{white-space:normal}
- .coacq-ov-conseiller{white-space:normal;max-width:42%;text-align:center;line-height:1.2}}
-.coacq-choix{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:22px 0 8px}
-.coacq-choix button{flex:1 1 240px}
 
 /* Exemple grisé dans les champs : clairement plus pâle et plus fin que ce qu'on tape,
    pour qu'un champ vide ne ressemble jamais à un champ déjà rempli. */
