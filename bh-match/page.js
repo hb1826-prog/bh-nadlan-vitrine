@@ -1,4 +1,4 @@
-/* BH Match · Chasseur de biens : calculateur et demande en 3 étapes (maquette).
+/* BH Match · Chasseur de biens : calculateur et demande en 3 étapes.
 
    Aucun taux ni barème n'est écrit ici. Tout vient de `bareme.js`, fabriqué par
    fabriquer.py à partir de fiscalite.py, credit.py, change.py et loyers_moyens.py :
@@ -7,7 +7,8 @@
      donc l'interpolation est exacte (même méthode que le simulateur du site) ;
    - le courtage et la mensualité sont proportionnels au montant emprunté : on
      reçoit ce qu'ils valent pour 1 shekel emprunté.
-   Le formulaire n'est relié à rien : « Maquette ». */
+   La demande part au guichet des leads (B.site.guichet, page « recherche-sur-mesure ») :
+   fiche CRM, rappel et alerte d'Hillel, comme tout lead du site. */
 (function () {
   'use strict';
   var B = window.BAREME, TX = window.TEXTES;
@@ -59,20 +60,18 @@
     var v = B.villes_noms[code];
     return v ? (v[langue] || v.fr) : '';
   }
-  function texteTrimestre() {
-    var q = B.loyers.trimestre || '';
-    var m = /^(\d{4})-T(\d)$/.exec(q);
-    return m ? B.trimestres[langue].replace('{t}', m[2]).replace('{a}', m[1]) : '';
-  }
   function textePieces(p) {
     return p >= 5 ? t('pieces_plus', { n: 5 }) : t('pieces_n', { n: p });
   }
   function taillePour(p) { return p <= 2 ? '1-2' : p <= 3 ? '2.5-3' : p <= 4 ? '3.5-4' : '4.5+'; }
 
+  /* WhatsApp (jamais de téléphone direct) : message pré-rempli dans la langue de la page. */
+  function lienWa() { return 'https://wa.me/' + B.site.wa + '?text=' + encodeURIComponent(t('wa_msg')); }
+
   function appelHtml(sombre) {
     return '<div class="appel"><p>' + t('appel') + '</p><div class="btns">' +
       '<a class="btn btn-or" href="#demande" data-vers-demande>' + t('appel_btn') + '</a>' +
-      '<a class="btn btn-ligne-encre btn-wa" href="#" data-maquette aria-label="' + t('wa') + '">' + B.icone_wa + '</a></div></div>';
+      '<a class="btn btn-ligne-encre btn-wa" href="' + lienWa() + '" data-wa target="_blank" rel="noopener" aria-label="' + t('wa') + '">' + B.icone_wa + '</a></div></div>';
   }
 
   /* --- le calcul --- */
@@ -157,7 +156,7 @@
       } else {
         h3 += '<p class="vide">' + t('vide_prix') + '</p>';
       }
-      h3 += '<p class="note">' + t('r3_source', { trimestre: texteTrimestre(), n: E.duree }) + '</p>';
+      h3 += '<p class="note">' + t('r3_source', { n: E.duree }) + '</p>';
     }
     r3.innerHTML = h3 + appelHtml(true);
   }
@@ -210,9 +209,79 @@
     var err = verifier(etape);
     if (err) { $('#f-erreur').textContent = err; return; }
     if (etape < 3) { montrerEtape(etape + 1); $('#demande').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
-    /* À la mise en ligne : POST au guichet des leads, source « recherche-sur-mesure »,
-       critères (ville, budget, pièces, neuf/ancien) notés dans le lead. */
-    toast(t('maquette_envoi'));
+    envoyer();
+  }
+
+  /* --- l'envoi au guichet des leads --- */
+  var DEPART = Date.now();
+  function provenance() {
+    try { var p = JSON.parse(localStorage.getItem('bh-provenance') || 'null');
+      if (p && p.t && Date.now() - p.t < 30 * 864e5) return p; } catch (e) {}
+    var q = new URLSearchParams(location.search), u = function (k) { return (q.get('utm_' + k) || '').slice(0, 120); };
+    if (u('source') || q.get('fbclid') || q.get('gclid')) {
+      return { source: u('source') || (q.get('gclid') ? 'google' : 'facebook'), support: u('medium') || (q.get('gclid') ? 'cpc' : 'lien'),
+               campagne: u('campaign'), contenu: u('content'), fbclid: (q.get('fbclid') || '').slice(0, 255),
+               gclid: (q.get('gclid') || '').slice(0, 255), arrivee: location.pathname.slice(0, 120),
+               vu_le: new Date().toISOString().slice(0, 16), t: Date.now() };
+    }
+    try { if (document.referrer) { var h = new URL(document.referrer).hostname.replace(/^www\./, '');
+      if (h && !/(^|\.)bh-nadlan\.com$|github\.io$|sslip\.io$/.test(h))
+        return { source: h, support: 'lien', campagne: '', contenu: '', arrivee: location.pathname.slice(0, 120),
+                 vu_le: new Date().toISOString().slice(0, 16), t: Date.now() }; } } catch (e) {}
+    return {};
+  }
+  function cookie(n) { var m = document.cookie.match('(?:^|; )' + n + '=([^;]*)'); return m ? decodeURIComponent(m[1]) : ''; }
+  function eid() { try { if (crypto.randomUUID) return crypto.randomUUID(); } catch (e) {}
+    return Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12); }
+  /* Les critères, en français pour la fiche d'Hillel (quelle que soit la langue du visiteur). */
+  function criteres() {
+    var choix = $('#f-ville').value, ville = choix === 'autre' ? $('#f-ville-autre').value.trim()
+      : ((B.villes_noms[choix] || {}).fr || choix);
+    var pieces = ($('input[name=f-pieces]:checked') || {}).value || '';
+    var type = ($('input[name=f-type]:checked') || {}).value || '';
+    var types = { 'neuf': 'neuf', 'ancien': 'ancien', 'les-deux': 'neuf ou ancien' };
+    var budget = lireMontant($('#f-budget'));
+    var mot = 'BH Match · recherche sur mesure : ' + (pieces ? (pieces === '6' ? '6 pièces ou plus' : pieces + ' pièces') : 'pièces non précisées') +
+      ', ' + (types[type] || 'neuf ou ancien') + ', ' + ville + ', budget maximum ' + String(budget).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' ₪.';
+    return { ville: ville, budget: budget, mot: mot };
+  }
+  function envoyer() {
+    var bouton = $('#f-suivant'), libelle = bouton.textContent, c = criteres();
+    var prenom = $('#f-prenom').value.trim();
+    bouton.disabled = true; bouton.textContent = t('envoi');
+    var id = eid();
+    var corps = JSON.stringify({
+      prenom: prenom, nom: $('#f-nom').value.trim(),
+      tel: '+' + $('#f-indicatif').value + ' ' + $('#f-tel').value.trim(), mail: $('#f-mail').value.trim(),
+      ville: c.ville, budget: c.budget || '', mot: c.mot, page: B.site.page, langue: langue,
+      societe: $('#f-pot').value, t: Date.now() - DEPART, provenance: provenance(),
+      meta: { eid: id, fbp: cookie('_fbp'), fbc: cookie('_fbc') },
+      url: location.href.slice(0, 500), test: /[?&]test=1\b/.test(location.search) ? 1 : 0 });
+    /* Deux nouvelles tentatives si le réseau lâche ; une réponse du guichet n'est jamais relancée. */
+    function poster(n) {
+      return fetch(B.site.guichet + '/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: corps })
+        .catch(function (e) { if (n >= 2) throw e; return new Promise(function (ok) { setTimeout(ok, n ? 4000 : 1500); }).then(function () { return poster(n + 1); }); });
+    }
+    poster(0)
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (x) {
+        if (!x.ok) throw new Error('refus');
+        var j = x.j || {};
+        try { if (j.compte && j.eid && window.fbq) fbq('track', 'Lead', { content_name: 'bh-match' }, { eventID: j.eid }); } catch (e) {}
+        merci(prenom, j);
+      })
+      .catch(function () { bouton.disabled = false; bouton.textContent = libelle; $('#f-erreur').textContent = t('envoi_ko'); });
+  }
+  /* La vraie confirmation : le formulaire laisse place au merci. */
+  function merci(prenom, j) {
+    var f = $('#demande-form'), bloc = document.createElement('div');
+    bloc.className = 'formulaire merci'; bloc.setAttribute('role', 'status');
+    var h = document.createElement('h3'); h.textContent = t('merci', { prenom: prenom });
+    var p1 = document.createElement('p'); p1.textContent = j.retenu ? t('retenu') : (j.rappel || t('merci_texte'));
+    var p2 = document.createElement('p'); p2.textContent = t('merci_suite');
+    bloc.appendChild(h); bloc.appendChild(p1); bloc.appendChild(p2);
+    f.replaceWith(bloc);
+    $('#demande').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   /* Ce que le visiteur a déjà dit au calculateur remplit la demande. */
   function preremplir() {
@@ -240,7 +309,17 @@
     $('#change').textContent = t('change', { taux: B.change.eur.toLocaleString(l === 'en' ? 'en' : 'fr', { minimumFractionDigits: 4 }), date: B.change.date_txt });
     $('#av-sous').textContent = t('av_s', { pct: B.pct.avocat.toLocaleString(l) });
     $('#co-sous').textContent = t('co_s', { pct: B.pct.courtier.toLocaleString(l) });
-    $('#f-suivant').textContent = etape === 3 ? t('envoyer') : t('suivant');
+    var fs = $('#f-suivant'); if (fs) fs.textContent = etape === 3 ? t('envoyer') : t('suivant');
+    $$('[data-wa]').forEach(function (a) { a.href = lienWa(); });
+    $$('[data-t-aria]').forEach(function (el) { el.setAttribute('aria-label', t(el.dataset.tAria)); });
+    /* L'indicatif proposé selon la langue, tant que le visiteur n'y a pas touché. */
+    var ind = $('#f-indicatif');
+    if (ind && !ind.dataset.touche) {
+      var iso = B.site.indicatif_defaut[l] || 'FR', o = $('#f-indicatif option[data-iso="' + iso + '"]');
+      if (o) ind.value = o.value;
+      try { if (window.Intl && Intl.DisplayNames) { var noms = new Intl.DisplayNames([l], { type: 'region' });
+        $$('#f-indicatif option').forEach(function (op) { try { op.textContent = noms.of(op.dataset.iso) + ' +' + op.value; } catch (e) {} }); } } catch (e) {}
+    }
     ['#c-prix', '#c-emprunt', '#f-budget'].forEach(function (s) { formaterChamp($(s)); });
     lireCalc();
   }
@@ -266,9 +345,14 @@
     });
     $('#f-suivant').addEventListener('click', suivant);
     $('#f-retour').addEventListener('click', function () { montrerEtape(Math.max(1, etape - 1)); });
+    $('#f-indicatif').addEventListener('change', function () { this.dataset.touche = '1'; });
+    var burger = $('.burger');
+    burger.addEventListener('click', function () {
+      var ouvert = $('#entete').classList.toggle('menu-ouvert');
+      burger.setAttribute('aria-expanded', ouvert ? 'true' : 'false');
+    });
     document.addEventListener('click', function (ev) {
-      var a = ev.target.closest('[data-maquette]');
-      if (a) { ev.preventDefault(); toast(t('maquette_lien')); return; }
+      if (ev.target.closest('#entete nav a')) $('#entete').classList.remove('menu-ouvert');
       var d = ev.target.closest('[data-vers-demande]');
       if (d) { preremplir(); }
     });

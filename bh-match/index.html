@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<!--bh-shabbat--><style>
+.bhs-voile{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;
+ justify-content:center;padding:24px 16px;overflow:auto;color:#F5EFE2;text-align:center;
+ background:radial-gradient(ellipse at 50% 30%,#22304F 0%,#0F172A 62%,#070B16 100%);
+ font:16px/1.55 Rubik,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;animation:bhsVenir .8s ease-out}
+.bhs-carte{max-width:520px;width:100%}
+.bhs-bougies{display:flex;justify-content:center;gap:56px;height:150px;align-items:flex-end;margin-bottom:-6px}
+.bhs-bougie{position:relative;width:22px;height:96px;border-radius:4px 4px 2px 2px;
+ background:linear-gradient(90deg,#E9E2D2,#FFFDF6 45%,#D8CFBC)}
+.bhs-bougie:before{content:"";position:absolute;left:50%;top:-9px;width:2px;height:10px;margin-left:-1px;background:#2A2118;border-radius:1px}
+.bhs-flamme{position:absolute;left:50%;bottom:100%;width:16px;height:30px;margin:0 0 6px -8px;
+ border-radius:50% 50% 50% 50%/60% 60% 40% 40%;transform-origin:50% 90%;
+ background:radial-gradient(ellipse at 50% 75%,#fff 0 18%,#FFE38A 32%,#FFA73A 62%,rgba(255,120,30,0) 72%);
+ animation:bhsVacille 1.6s ease-in-out infinite alternate}
+.bhs-bougie+.bhs-bougie .bhs-flamme{animation-duration:1.9s;animation-delay:-.7s}
+.bhs-halo{position:absolute;left:50%;bottom:100%;width:120px;height:120px;margin:0 0 -40px -60px;border-radius:50%;
+ background:radial-gradient(circle,rgba(255,196,90,.30),rgba(255,196,90,0) 65%);animation:bhsHalo 2.4s ease-in-out infinite alternate;pointer-events:none}
+.bhs-pied{width:150px;height:10px;margin:0 auto 18px;border-radius:5px;background:linear-gradient(#C9A227,#8C6D14)}
+.bhs-challah{width:200px;max-width:70%;height:auto;display:block;margin:0 auto 14px}
+.bhs-hebreu{font:600 clamp(40px,11vw,60px)/1.15 "Frank Ruhl Libre","David","Times New Roman",serif;
+ color:#C9A227;margin:6px 0 4px;letter-spacing:.5px;text-shadow:0 0 24px rgba(201,162,39,.35)}
+.bhs-latin{font-size:14px;letter-spacing:3px;text-transform:uppercase;color:#CFC6B2;margin:0 0 20px}
+.bhs-txt{font-size:18px;margin:0 0 8px}
+.bhs-quand{font-size:17px;margin:0 0 8px;color:#fff}
+.bhs-quand b{color:#C9A227;font-weight:600}
+.bhs-merci{font-size:15px;color:#CFC6B2;margin:14px 0 0}
+.bhs-tov{position:fixed;left:16px;right:16px;bottom:16px;z-index:2147483646;max-width:460px;margin:0 auto;
+ background:#0F172A;color:#F5EFE2;border-radius:14px;padding:16px 18px;box-shadow:0 10px 30px rgba(0,0,0,.35);
+ font:15px/1.5 Rubik,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;animation:bhsMonter .5s ease-out}
+.bhs-tov h3{margin:0 34px 4px 0;font-size:18px;color:#C9A227}
+.bhs-tov[dir=rtl] h3{margin:0 0 4px 34px}
+.bhs-tov p{margin:0 0 12px}
+.bhs-tov button{font:inherit;cursor:pointer;border:0;border-radius:10px}
+.bhs-tov .bhs-ecrire{background:#0B6BD6;color:#fff;padding:10px 16px;font-weight:600}
+.bhs-tov .bhs-x{position:absolute;top:8px;right:8px;width:32px;height:32px;background:none;color:#CFC6B2;font-size:22px;line-height:1}
+.bhs-tov[dir=rtl] .bhs-x{right:auto;left:8px}
+@keyframes bhsVacille{0%{transform:scale(1,1) rotate(-2deg)}50%{transform:scale(.92,1.08) rotate(2deg)}100%{transform:scale(1.04,.95) rotate(-1deg)}}
+@keyframes bhsHalo{from{opacity:.7;transform:scale(.95)}to{opacity:1;transform:scale(1.06)}}
+@keyframes bhsVenir{from{opacity:0}to{opacity:1}}
+@keyframes bhsMonter{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.bhs-flamme,.bhs-halo,.bhs-voile,.bhs-tov{animation:none}}
+</style><script>(function(){
+var BASE="https://espace.bh-nadlan.com",T={"fr": {"locale": "fr-FR", "shabbat": "Le site ne fonctionne pas pendant Shabbat.", "fete": "Le site ne fonctionne pas pendant la fête.", "revenir": "Merci de revenir à partir de {quand} (heure de chez vous).", "merci": "Nous vous remercions pour votre compréhension.", "tov": "Shavoua tov !", "tov_fete": "Bonne semaine !", "fini": "Shabbat est terminé. Dites-nous ce que vous vouliez, nous vous répondons avec plaisir.", "fini_fete": "La fête est terminée. Dites-nous ce que vous vouliez, nous vous répondons avec plaisir.", "ecrire": "Nous écrire", "fermer": "Fermer"}, "en": {"locale": "en-GB", "shabbat": "This website is closed during Shabbat.", "fete": "This website is closed during the holiday.", "revenir": "Please come back from {quand} (your local time).", "merci": "Thank you for your understanding.", "tov": "Shavua tov!", "tov_fete": "Have a good week!", "fini": "Shabbat is over. Tell us what you were looking for, we will be happy to help.", "fini_fete": "The holiday is over. Tell us what you were looking for, we will be happy to help.", "ecrire": "Write to us", "fermer": "Close"}, "he": {"locale": "he-IL", "shabbat": "האתר אינו פעיל בשבת.", "fete": "האתר אינו פעיל בחג.", "revenir": "נשמח לראותכם שוב החל מ{quand} (לפי השעה אצלכם).", "merci": "תודה על ההבנה.", "tov": "שבוע טוב!", "tov_fete": "שבוע טוב!", "fini": "השבת יצאה. ספרו לנו מה חיפשתם, נשמח לעזור.", "fini_fete": "החג הסתיים. ספרו לנו מה חיפשתם, נשמח לעזור.", "ecrire": "כתבו לנו", "fermer": "סגירה"}, "es": {"locale": "es-ES", "shabbat": "El sitio no funciona durante Shabat.", "fete": "El sitio no funciona durante la fiesta.", "revenir": "Vuelva a partir del {quand} (hora local).", "merci": "Le agradecemos su comprensión.", "tov": "¡Shavúa tov!", "tov_fete": "¡Buena semana!", "fini": "Shabat ha terminado. Díganos qué buscaba, le responderemos con gusto.", "fini_fete": "La fiesta ha terminado. Díganos qué buscaba, le responderemos con gusto.", "ecrire": "Escribirnos", "fermer": "Cerrar"}, "pt": {"locale": "pt-PT", "shabbat": "O site não funciona durante o Shabat.", "fete": "O site não funciona durante a festa.", "revenir": "Volte a partir de {quand} (hora local).", "merci": "Agradecemos a sua compreensão.", "tov": "Shavua tov!", "tov_fete": "Boa semana!", "fini": "O Shabat terminou. Diga-nos o que procurava, teremos todo o gosto em ajudar.", "fini_fete": "A festa terminou. Diga-nos o que procurava, teremos todo o gosto em ajudar.", "ecrire": "Escrever-nos", "fermer": "Fechar"}, "ru": {"locale": "ru-RU", "shabbat": "Сайт не работает в Шаббат.", "fete": "Сайт не работает во время праздника.", "revenir": "Пожалуйста, возвращайтесь после {quand} (по вашему времени).", "merci": "Благодарим за понимание.", "tov": "Шавуа тов!", "tov_fete": "Хорошей недели!", "fini": "Шаббат закончился. Расскажите, что вы искали, — мы с радостью ответим.", "fini_fete": "Праздник закончился. Расскажите, что вы искали, — мы с радостью ответим.", "ecrire": "Написать нам", "fermer": "Закрыть"}},CHALLAH="<svg class=bhs-challah viewBox=\"0 0 220 90\" aria-hidden=true><defs><radialGradient id=bhsPain cx=.4 cy=.3 r=.8><stop offset=0 stop-color=#F6CF8A /><stop offset=.55 stop-color=#CC8433 /><stop offset=1 stop-color=#8A4E1C /></radialGradient></defs><ellipse cx=108 cy=80 rx=96 ry=7 fill=#000 opacity=.35 /><g fill=url(#bhsPain) stroke=#7A4316 stroke-width=1.1><ellipse cx=30 cy=44 rx=15 ry=11 transform=\"rotate(-32 30 44)\" /><ellipse cx=30 cy=56 rx=15 ry=11 transform=\"rotate(32 30 56)\" /><ellipse cx=52 cy=44 rx=19 ry=14 transform=\"rotate(32 52 44)\" /><ellipse cx=52 cy=56 rx=19 ry=14 transform=\"rotate(-32 52 56)\" /><ellipse cx=74 cy=44 rx=22 ry=16 transform=\"rotate(-32 74 44)\" /><ellipse cx=74 cy=56 rx=22 ry=16 transform=\"rotate(32 74 56)\" /><ellipse cx=96 cy=44 rx=24 ry=18 transform=\"rotate(32 96 44)\" /><ellipse cx=96 cy=56 rx=24 ry=18 transform=\"rotate(-32 96 56)\" /><ellipse cx=118 cy=44 rx=24 ry=18 transform=\"rotate(-32 118 44)\" /><ellipse cx=118 cy=56 rx=24 ry=18 transform=\"rotate(32 118 56)\" /><ellipse cx=140 cy=44 rx=22 ry=16 transform=\"rotate(32 140 44)\" /><ellipse cx=140 cy=56 rx=22 ry=16 transform=\"rotate(-32 140 56)\" /><ellipse cx=162 cy=44 rx=19 ry=14 transform=\"rotate(-32 162 44)\" /><ellipse cx=162 cy=56 rx=19 ry=14 transform=\"rotate(32 162 56)\" /><ellipse cx=184 cy=44 rx=15 ry=11 transform=\"rotate(32 184 44)\" /><ellipse cx=184 cy=56 rx=15 ry=11 transform=\"rotate(-32 184 56)\" /></g><g fill=#FFF4DC opacity=.9><ellipse cx=122 cy=36 rx=1.6 ry=1 transform=\"rotate(-33 122 36)\" /><ellipse cx=141 cy=33 rx=1.6 ry=1 transform=\"rotate(39 141 33)\" /><ellipse cx=58 cy=49 rx=1.6 ry=1 transform=\"rotate(-14 58 49)\" /><ellipse cx=64 cy=43 rx=1.6 ry=1 transform=\"rotate(23 64 43)\" /><ellipse cx=54 cy=48 rx=1.6 ry=1 transform=\"rotate(28 54 48)\" /><ellipse cx=94 cy=33 rx=1.6 ry=1 transform=\"rotate(14 94 33)\" /><ellipse cx=62 cy=45 rx=1.6 ry=1 transform=\"rotate(0 62 45)\" /><ellipse cx=147 cy=34 rx=1.6 ry=1 transform=\"rotate(19 147 34)\" /><ellipse cx=101 cy=34 rx=1.6 ry=1 transform=\"rotate(34 101 34)\" /><ellipse cx=148 cy=33 rx=1.6 ry=1 transform=\"rotate(18 148 33)\" /><ellipse cx=71 cy=39 rx=1.6 ry=1 transform=\"rotate(6 71 39)\" /><ellipse cx=55 cy=50 rx=1.6 ry=1 transform=\"rotate(-2 55 50)\" /><ellipse cx=141 cy=33 rx=1.6 ry=1 transform=\"rotate(-9 141 33)\" /><ellipse cx=96 cy=33 rx=1.6 ry=1 transform=\"rotate(-17 96 33)\" /><ellipse cx=74 cy=41 rx=1.6 ry=1 transform=\"rotate(-9 74 41)\" /><ellipse cx=147 cy=36 rx=1.6 ry=1 transform=\"rotate(-30 147 36)\" /><ellipse cx=178 cy=35 rx=1.6 ry=1 transform=\"rotate(33 178 35)\" /><ellipse cx=118 cy=49 rx=1.6 ry=1 transform=\"rotate(-2 118 49)\" /><ellipse cx=86 cy=35 rx=1.6 ry=1 transform=\"rotate(27 86 35)\" /><ellipse cx=88 cy=43 rx=1.6 ry=1 transform=\"rotate(23 88 43)\" /><ellipse cx=64 cy=49 rx=1.6 ry=1 transform=\"rotate(3 64 49)\" /><ellipse cx=56 cy=50 rx=1.6 ry=1 transform=\"rotate(17 56 50)\" /></g></svg>",CLE='bh-shabbat-reprise';
+var L=(document.documentElement.getAttribute('lang')||'fr').slice(0,2).toLowerCase();if(!T[L])L='fr';
+var t=T[L],voile=null,minuterie=null,signale=false;
+function lire(){try{return JSON.parse(localStorage.getItem(CLE)||'null');}catch(e){return null;}}
+function garder(v){try{if(v)localStorage.setItem(CLE,JSON.stringify(v));else localStorage.removeItem(CLE);}catch(e){}}
+function quand(ms){try{return new Intl.DateTimeFormat(t.locale,{weekday:'long',hour:'2-digit',minute:'2-digit'}).format(new Date(ms));}
+ catch(e){return new Date(ms).toLocaleString();}}
+function corps(f){if(document.body)f();else document.addEventListener('DOMContentLoaded',f);}
+function figer(oui){var e=document.body.children;for(var i=0;i<e.length;i++){if(e[i]===voile)continue;
+ if(oui)e[i].setAttribute('inert','');else e[i].removeAttribute('inert');}
+ document.documentElement.style.overflow=oui?'hidden':'';}
+function fermer(d){corps(function(){
+ var fete=d.raison==='fete';
+ if(!voile){voile=document.createElement('div');voile.className='bhs-voile';
+  voile.setAttribute('role','dialog');voile.setAttribute('aria-modal','true');
+  voile.setAttribute('dir',L==='he'?'rtl':'ltr');voile.setAttribute('lang',L);
+  voile.innerHTML='<div class=bhs-carte><div class=bhs-bougies>'+
+   '<div class=bhs-bougie><span class=bhs-halo></span><span class=bhs-flamme></span></div>'+
+   '<div class=bhs-bougie><span class=bhs-halo></span><span class=bhs-flamme></span></div></div>'+
+   '<div class=bhs-pied></div>'+CHALLAH+'<p class=bhs-hebreu lang=he dir=rtl></p><p class=bhs-latin></p>'+
+   '<p class=bhs-txt></p><p class=bhs-quand></p><p class=bhs-merci></p></div>';
+  document.body.appendChild(voile);}
+ voile.querySelector('.bhs-hebreu').textContent=fete?'חַג שָׂמֵחַ':'שַׁבָּת שָׁלוֹם';
+ voile.querySelector('.bhs-latin').textContent=fete?"Hag Saméa'h":'Shabbat Shalom';
+ voile.querySelector('.bhs-txt').textContent=fete?t.fete:t.shabbat;
+ var parts=t.revenir.split('{quand}'),q=voile.querySelector('.bhs-quand'),b=document.createElement('b');
+ q.textContent='';q.appendChild(document.createTextNode(parts[0]));b.textContent=quand(d.reprise);
+ q.appendChild(b);q.appendChild(document.createTextNode(parts[1]||''));
+ voile.querySelector('.bhs-merci').textContent=t.merci;
+ figer(true);garder({reprise:d.reprise,raison:d.raison});
+ if(!signale&&window.fbq){signale=true;try{fbq('trackCustom','VisiteShabbat',{raison:d.raison});}catch(e){}}
+ clearTimeout(minuterie);
+ minuterie=setTimeout(verifier,Math.min(Math.max(d.reprise-Date.now()+5000,5000),6*3600*1000));
+});}
+function bienvenue(fete){corps(function(){
+ var c=document.createElement('div');c.className='bhs-tov';c.setAttribute('role','status');
+ c.setAttribute('dir',L==='he'?'rtl':'ltr');
+ c.innerHTML='<button type=button class=bhs-x></button><h3></h3><p></p><button type=button class=bhs-ecrire></button>';
+ c.querySelector('h3').textContent=fete?t.tov_fete:t.tov;
+ c.querySelector('p').textContent=fete?t.fini_fete:t.fini;
+ var x=c.querySelector('.bhs-x');x.textContent='×';x.setAttribute('aria-label',t.fermer);
+ x.onclick=function(){c.remove();};
+ var e=c.querySelector('.bhs-ecrire');e.textContent=t.ecrire;
+ e.onclick=function(){c.remove();if(window.eliOuvrir){window.eliOuvrir(true);}
+  else{location.href='/'+(L==='fr'?'':L+'/')+'#/eli';}};
+ document.body.appendChild(c);});}
+function ouvrir(){
+ if(voile){figer(false);voile.remove();voile=null;}
+ var vu=lire();if(!vu)return;garder(null);
+ var depuis=Date.now()-vu.reprise;
+ if(depuis>=0&&depuis<3*864e5)bienvenue(vu.raison==='fete');}
+function verifier(){var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}
+ fetch(BASE+'/site/shabbat?tz='+encodeURIComponent(tz),{cache:'no-store'})
+ .then(function(r){return r.json();}).then(function(d){if(d&&d.ferme)fermer(d);else ouvrir();})
+ .catch(function(){});}
+verifier();setInterval(verifier,10*60*1000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)verifier();});
+})();</script><!--/bh-shabbat-->
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BH Match · Chasseur de biens</title>
+<meta name="description" content="Indiquez votre ville, votre budget et le nombre de pièces. Nous cherchons pour vous le bien qui vous correspond le mieux, dans le neuf comme dans l&#x27;ancien.">
+<link rel=canonical href="https://bh-nadlan.com/bh-match/">
+<meta property="og:title" content="BH Match · Chasseur de biens">
+<meta property="og:description" content="Indiquez votre ville, votre budget et le nombre de pièces. Nous cherchons pour vous le bien qui vous correspond le mieux, dans le neuf comme dans l&#x27;ancien.">
+<meta property="og:url" content="https://bh-nadlan.com/bh-match/">
+<meta property="og:image" content="https://bh-nadlan.com/bh-match/img/hero-1.jpg">
+<link rel=icon href="../favicon.ico" sizes="any">
+<link rel=apple-touch-icon sizes="180x180" href="../icone-180.png">
+<link rel=preload href="fonts/cormorant-latin.woff2" as=font type="font/woff2" crossorigin>
+<link rel=stylesheet href="refonte.css">
+<link rel=stylesheet href="style.css">
+</head>
+<body>
+<header class="entete" id="entete">
+  <div class="wrap">
+    <a href="/" aria-label="BH Nadlan">
+      <img class="logo logo-blanc" src="img/logo-blanc.png" alt="BH Nadlan, l'immobilier autrement">
+      <img class="logo logo-encre" src="img/logo.png" alt="BH Nadlan, l'immobilier autrement">
+    </a>
+    <nav aria-label="Menu principal">
+      <a href="/#/" data-t="nav_prog">Programmes</a>
+      <a href="/#/qui-sommes-nous" data-t="nav_accomp">Accompagnement</a>
+      <a href="#calc" data-t="nav_simu">Simulateur</a>
+      <a href="/academy/" data-t="nav_academy">BH Academy</a>
+      <a href="#demande" class="actif" data-vers-demande data-t="nav_match">BH Match</a>
+    </nav>
+    <div class="langues" role="group" aria-label="Langue"><button type=button data-l="fr" class=actif>FR</button><button type=button data-l="en">EN</button><button type=button data-l="he" lang=he>עב</button><button type=button data-l="es">ES</button><button type=button data-l="pt">PT</button><button type=button data-l="ru">RU</button></div>
+    <a class="btn btn-ligne" href="#demande" data-vers-demande data-t="btn_commencer">Lancer ma recherche</a>
+    <button class="burger" type=button aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="diapo on"><img src="img/hero-1.jpg" alt=""></div>
+  <div class="diapo"><img src="img/hero-2.jpg" alt=""></div>
+  <div class="diapo"><img src="img/hero-3.jpg" alt=""></div>
+  <div class="contenu"><div class="wrap">
+    <div class="overline"><span data-t="nouveau">Nouveau service</span></div>
+    <h1>BH Match · <em data-t="sous_nom">Chasseur de biens</em></h1>
+    <div class="badge-engagement" data-t="badge">Sans engagement · Vous ne payez que si nous trouvons votre bien</div>
+    <p class="lead" data-t="hero_lead">Indiquez votre ville, votre budget et le nombre de pièces. Nous cherchons pour vous le bien qui vous correspond le mieux, dans le neuf comme dans l&#x27;ancien.</p>
+    <div class="actions">
+      <a class="btn btn-or" href="#demande" data-vers-demande data-t="btn_commencer">Lancer ma recherche</a>
+      <a class="btn btn-ligne-encre" href="#calc" data-t="btn_frais">Calculer mes frais</a>
+    </div>
+  </div></div>
+  <div class="points"><i class="on"></i><i></i><i></i></div>
+  <div class="legende" data-t="va">Vues d&#x27;artiste</div>
+</section>
+
+<section class="accomp histoire bloc" id="histoire"><div class="wrap grille">
+  <div class="cadre apparait">
+    <img src="img/hillel-salon.jpg" alt="Hillel Bijaoui" loading="lazy">
+    <div class="legende">Hillel Bijaoui</div>
+  </div>
+  <div class="apparait corps-texte">
+    <div class="overline" data-t="hist_over">Pourquoi cet outil</div>
+    <h2 data-t="hist_h2">Nous n&#x27;avons rien à cacher. Vous non plus, vous ne devriez rien ignorer.</h2>
+    <p class="lead" data-t="hist_p1">Chaque semaine, des familles nous contactent après avoir reçu des propositions ailleurs. Et chaque semaine, nous faisons le même constat : des frais annexes qui s&#x27;envolent, des montants découverts à la signature, des conditions de paiement présentées comme une aubaine qui cachent souvent un prix gonflé ou une indexation qui coûte cher.</p>
+    <blockquote class="citation" data-t="hist_p2">Acheter en Israël, c&#x27;est le projet d&#x27;une vie. Personne ne devrait le faire à l&#x27;aveugle.</blockquote>
+    <p data-t="hist_p3">Alors nous avons décidé de tout mettre sur la table. Nos frais, la taxe d&#x27;acquisition, le coût du crédit, le loyer que vous pouvez espérer : vous voyez tout, tout de suite, avant même de nous parler. Nous sommes les premiers à le faire, parce que nous pensons qu&#x27;un client bien informé est un client qui décide bien.</p>
+    <div class="signature" style="margin-top:30px" data-t="hist_sign">Hillel Bijaoui, fondateur de BH Nadlan</div>
+  </div>
+</div></section>
+
+<section class="chiffres accroches"><div class="wrap grille">
+  <div class="c apparait"><b data-t="acc1">Tout est affiché. Rien n&#x27;est caché.</b></div>
+  <div class="c apparait"><b data-t="acc2">Vous payez seulement si nous trouvons votre bien.</b></div>
+  <div class="c apparait"><b data-t="acc3">Chaque shekel économisé sur les frais reste dans votre poche.</b></div>
+</div></section>
+
+<section class="methode trois bloc" style="padding-top:clamp(40px,5vw,70px)"><div class="wrap">
+  <div class="tete-section apparait"><div><div class="overline" data-t="etapes_over">En 3 étapes</div><h2>BH Match, <em data-t="sous_nom">Chasseur de biens</em></h2></div></div>
+  <div class="grille">
+    <div class="etape apparait"><div class="num">01</div><h3 data-t="e1_t">Votre ville et votre budget.</h3><p data-t="e1_s">Là où vous voulez vivre ou investir, et ce que vous souhaitez y consacrer.</p></div>
+    <div class="etape apparait"><div class="num">02</div><h3 data-t="e2_t">Le nombre de pièces, puis neuf, ancien ou les deux.</h3><p data-t="e2_s">Si vous hésitez, nous regardons les deux marchés.</p></div>
+    <div class="etape apparait"><div class="num">03</div><h3 data-t="e3_t">Vos coordonnées.</h3><p data-t="e3_s">On vous répond sous 48 h avec ce que vous pouvez espérer trouver dans votre budget.</p></div>
+  </div>
+  <p class="engagement apparait" data-t="engagement">Aucun engagement, aucun frais tant que vous n&#x27;avez pas signé. Vous restez libre de chercher de votre côté.</p>
+  <div class="actions apparait"><a class="btn btn-or" href="#demande" data-vers-demande data-t="btn_commencer">Lancer ma recherche</a></div>
+</div></section>
+
+<section class="calc bloc" id="calc"><div class="wrap">
+  <div class="tete-section apparait"><div>
+    <div class="overline" data-t="calc_over">Calculateur des frais</div>
+    <h2 data-th="calc_h2_html">Ce que votre achat <em>coûte vraiment</em></h2>
+    <p class="lead" style="margin-top:24px" data-t="calc_lead">Entrez un prix ou votre budget. Les frais, la taxe d&#x27;acquisition, une estimation du crédit et une estimation du loyer s&#x27;affichent tout de suite, sans laisser vos coordonnées.</p>
+    <p class="rappel" data-t="rappel">Rappel : sans engagement. Vous ne payez que si nous trouvons votre bien, et seulement à la signature.</p>
+  </div></div>
+  <div class="deux">
+    <form class="saisies" id="calc-form" onsubmit="return false" autocomplete="off">
+      <label class="ch"><span data-t="l_prix">Prix du bien ou budget</span><input type=text id="c-prix" inputmode="numeric" placeholder="1.800.000"><i class="shek">₪</i></label>
+      <div class="ch"><span data-t="l_type">Le bien</span>
+        <div class="segments"><input type=radio name=c-type id=t-neuf value=neuf checked><label for=t-neuf data-t="neuf">Neuf</label><input type=radio name=c-type id=t-ancien value=ancien><label for=t-ancien data-t="ancien">Ancien</label></div></div>
+      <label class="ch choix"><span data-t="l_ville">Ville</span><select id="c-ville"><option value="" data-t="choisir_ville">Choisir une ville</option><option value="3000" data-ville="3000">Jérusalem</option><option value="5000" data-ville="5000">Tel-Aviv</option><option value="7400" data-ville="7400">Netanya</option><option value="4000" data-ville="4000">Haïfa</option><option value="70" data-ville="70">Ashdod</option><option value="7100" data-ville="7100">Ashkelon</option><option value="8600" data-ville="8600">Ramat Gan</option><option value="6400" data-ville="6400">Herzliya</option><option value="8300" data-ville="8300">Rishon LeZion</option><option value="7900" data-ville="7900">Petah Tikva</option><option value="6600" data-ville="6600">Holon</option><option value="6200" data-ville="6200">Bat Yam</option><option value="6100" data-ville="6100">Bnei Brak</option><option value="8400" data-ville="8400">Rehovot</option><option value="6900" data-ville="6900">Kfar Saba</option><option value="2610" data-ville="2610">Beit Shemesh</option><option value="9000" data-ville="9000">Beer-Sheva</option><option value="6500" data-ville="6500">Hadera</option><option value="raanana" data-ville="raanana">Raanana</option><option value="modiin" data-ville="modiin">Modiin</option><option value="givatayim" data-ville="givatayim">Givatayim</option><option value="hod-hasharon" data-ville="hod-hasharon">Hod Hasharon</option><option value="kiryat-gat" data-ville="kiryat-gat">Kiryat Gat</option><option value="netivot" data-ville="netivot">Netivot</option><option value="eilat" data-ville="eilat">Eilat</option><option value="tiberias" data-ville="tiberias">Tibériade</option></select></label>
+      <div class="ch"><span data-t="l_pieces">Nombre de pièces</span><div class="segments chiffre"><input type=radio name=c-pieces id=c-pieces-2 value=2><label for=c-pieces-2>2</label><input type=radio name=c-pieces id=c-pieces-3 value=3><label for=c-pieces-3>3</label><input type=radio name=c-pieces id=c-pieces-4 value=4><label for=c-pieces-4>4</label><input type=radio name=c-pieces id=c-pieces-5 value=5><label for=c-pieces-5>5</label><input type=radio name=c-pieces id=c-pieces-6 value=6><label for=c-pieces-6>6+</label></div></div>
+      <label class="ch choix"><span data-t="l_statut">Votre statut, pour la taxe d&#x27;acquisition</span><select id="c-statut"><option value="etranger" data-t="st_etranger">Résident étranger</option><option value="oleh" data-t="st_oleh">Nouvel immigrant (olé hadach)</option><option value="israelien_second" data-t="st_israelien_second">Résident israélien, deuxième bien</option><option value="israelien_unique" data-t="st_israelien_unique">Résident israélien, premier bien</option></select></label>
+      <div class="coches">
+        <label class="co fixe"><input type=checkbox checked disabled><span><b data-t="acc_t">Frais d&#x27;accompagnement</b><small id="acc-sous"></small><i data-t="toujours">Toujours inclus</i></span></label>
+        <label class="co"><input type=checkbox id="c-avocat" checked><span><b data-t="av_t">Avocat</b><small id="av-sous"></small></span></label>
+        <label class="co"><input type=checkbox id="c-courtier"><span><b data-t="co_t">Courtage en crédit</b><small id="co-sous"></small></span></label>
+      </div>
+      <label class="ch"><span data-t="l_emprunt">Montant emprunté</span><input type=text id="c-emprunt" inputmode="numeric" placeholder="1.000.000"><i class="shek">₪</i></label>
+      <div class="ch"><span data-t="l_duree">Durée du crédit</span><div class="segments"><input type=radio name=c-duree id=d-20 value=20><label for=d-20 data-ans="20">20 ans</label><input type=radio name=c-duree id=d-25 value=25 checked><label for=d-25 data-ans="25">25 ans</label><input type=radio name=c-duree id=d-30 value=30><label for=d-30 data-ans="30">30 ans</label></div></div>
+      <p class="change" id="change"></p>
+    </form>
+    <div class="resultats">
+      <div class="res" id="r-frais" aria-live="polite"></div>
+      <div class="res" id="r-credit" aria-live="polite"></div>
+      <div class="res" id="r-loyer" aria-live="polite"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="final"><div class="wrap">
+  <blockquote class="citation apparait" data-t="final_txt">Vous savez maintenant exactement ce que votre achat va coûter. Il ne reste plus qu&#x27;à trouver le bon bien.</blockquote>
+  <a class="btn btn-or" href="#demande" data-vers-demande data-t="btn_commencer">Lancer ma recherche</a>
+</div></section>
+
+<section class="contact bloc" id="demande"><div class="wrap grille">
+  <div class="apparait">
+    <div class="overline" data-t="dem_over">Votre demande</div>
+    <h2 data-th="dem_h2_html">Lancez votre <em>recherche</em></h2>
+    <p class="lead" style="margin-top:24px" data-t="dem_lead">Trois questions, une minute. Nous vous répondons sous 48 h.</p>
+    <p class="engagement-clair" data-t="engagement">Aucun engagement, aucun frais tant que vous n&#x27;avez pas signé. Vous restez libre de chercher de votre côté.</p>
+    <div class="canaux"><a href="https://wa.me/972585678926" data-wa target=_blank rel=noopener data-t="wa">Écrire sur WhatsApp</a><a href="mailto:hillel@bh-nadlan.com">hillel@bh-nadlan.com</a></div>
+  </div>
+  <form class="formulaire apparait" id="demande-form" onsubmit="return false" novalidate>
+    <p class="badge-form" style="margin-top:0" data-t="badge">Sans engagement · Vous ne payez que si nous trouvons votre bien</p>
+    <ol class="progres"><li><b>1</b><span data-t="p1">Ville et budget</span></li><li><b>2</b><span data-t="p2">Pièces et type</span></li><li><b>3</b><span data-t="p3">Coordonnées</span></li></ol>
+    <div class="pas" data-pas="1">
+      <h3 data-t="f1_h">Où cherchez-vous, et avec quel budget ?</h3>
+      <label class="choix"><span data-t="l_ville">Ville</span><select id="f-ville"><option value="" data-t="choisir_ville">Choisir une ville</option><option value="3000" data-ville="3000">Jérusalem</option><option value="5000" data-ville="5000">Tel-Aviv</option><option value="7400" data-ville="7400">Netanya</option><option value="4000" data-ville="4000">Haïfa</option><option value="70" data-ville="70">Ashdod</option><option value="7100" data-ville="7100">Ashkelon</option><option value="8600" data-ville="8600">Ramat Gan</option><option value="6400" data-ville="6400">Herzliya</option><option value="8300" data-ville="8300">Rishon LeZion</option><option value="7900" data-ville="7900">Petah Tikva</option><option value="6600" data-ville="6600">Holon</option><option value="6200" data-ville="6200">Bat Yam</option><option value="6100" data-ville="6100">Bnei Brak</option><option value="8400" data-ville="8400">Rehovot</option><option value="6900" data-ville="6900">Kfar Saba</option><option value="2610" data-ville="2610">Beit Shemesh</option><option value="9000" data-ville="9000">Beer-Sheva</option><option value="6500" data-ville="6500">Hadera</option><option value="raanana" data-ville="raanana">Raanana</option><option value="modiin" data-ville="modiin">Modiin</option><option value="givatayim" data-ville="givatayim">Givatayim</option><option value="hod-hasharon" data-ville="hod-hasharon">Hod Hasharon</option><option value="kiryat-gat" data-ville="kiryat-gat">Kiryat Gat</option><option value="netivot" data-ville="netivot">Netivot</option><option value="eilat" data-ville="eilat">Eilat</option><option value="tiberias" data-ville="tiberias">Tibériade</option><option value="autre" data-t="autre_ville">Autre ville</option></select></label>
+      <label class="cache" id="f-ville-autre-l"><span data-t="autre_ville">Autre ville</span><input id="f-ville-autre" type=text></label>
+      <label><span data-t="l_budget">Budget maximum</span><input id="f-budget" type=text inputmode="numeric" placeholder="1.800.000 ₪"></label>
+    </div>
+    <div class="pas cache" data-pas="2">
+      <h3 data-t="f2_h">Combien de pièces, et quel type de bien ?</h3>
+      <div><label><span data-t="l_pieces">Nombre de pièces</span></label><div class="segments chiffre"><input type=radio name=f-pieces id=f-pieces-2 value=2><label for=f-pieces-2>2</label><input type=radio name=f-pieces id=f-pieces-3 value=3><label for=f-pieces-3>3</label><input type=radio name=f-pieces id=f-pieces-4 value=4><label for=f-pieces-4>4</label><input type=radio name=f-pieces id=f-pieces-5 value=5><label for=f-pieces-5>5</label><input type=radio name=f-pieces id=f-pieces-6 value=6><label for=f-pieces-6>6+</label></div></div>
+      <div><label><span data-t="l_type">Le bien</span></label><div class="segments"><input type=radio name=f-type id=ft-neuf value=neuf><label for=ft-neuf data-t="neuf">Neuf</label><input type=radio name=f-type id=ft-ancien value=ancien><label for=ft-ancien data-t="ancien">Ancien</label><input type=radio name=f-type id=ft-deux value=les-deux><label for=ft-deux data-t="les_deux">Les deux</label></div></div>
+    </div>
+    <div class="pas cache" data-pas="3">
+      <h3 data-t="f3_h">Où pouvons-nous vous répondre ?</h3>
+      <div class="ligne">
+        <label><span data-t="l_prenom">Prénom</span><input id="f-prenom" type=text autocomplete="given-name"></label>
+        <label><span data-t="l_nom">Nom</span><input id="f-nom" type=text autocomplete="family-name"></label>
+      </div>
+      <label><span data-t="l_tel">Téléphone (WhatsApp)</span><span class="tel"><select id="f-indicatif" data-t-aria="l_indicatif" aria-label="Indicatif"><option value="33" data-iso="FR" selected>FR +33</option><option value="972" data-iso="IL">IL +972</option><option value="32" data-iso="BE">BE +32</option><option value="41" data-iso="CH">CH +41</option><option value="44" data-iso="GB">GB +44</option><option value="1" data-iso="US">US +1</option><option value="1" data-iso="CA">CA +1</option><option value="34" data-iso="ES">ES +34</option><option value="351" data-iso="PT">PT +351</option><option value="55" data-iso="BR">BR +55</option><option value="54" data-iso="AR">AR +54</option><option value="52" data-iso="MX">MX +52</option><option value="39" data-iso="IT">IT +39</option><option value="49" data-iso="DE">DE +49</option><option value="31" data-iso="NL">NL +31</option><option value="352" data-iso="LU">LU +352</option><option value="377" data-iso="MC">MC +377</option><option value="212" data-iso="MA">MA +212</option><option value="216" data-iso="TN">TN +216</option><option value="27" data-iso="ZA">ZA +27</option><option value="61" data-iso="AU">AU +61</option><option value="7" data-iso="RU">RU +7</option><option value="380" data-iso="UA">UA +380</option></select><input id="f-tel" type=tel autocomplete="tel-national" inputmode="tel"></span></label>
+      <label><span data-t="l_mail">E-mail</span><input id="f-mail" type=email autocomplete="email"></label>
+      <p class="rappel" data-t="e3_s">On vous répond sous 48 h avec ce que vous pouvez espérer trouver dans votre budget.</p>
+      <div class="pot" aria-hidden="true"><input id="f-pot" tabindex="-1" autocomplete="off"></div>
+    </div>
+    <p class="erreur" id="f-erreur" role="alert"></p>
+    <div class="nav-pas">
+      <button type=button class="btn btn-ligne-encre retour cache" id="f-retour" data-t="retour">Retour</button>
+      <button type=button class="btn btn-or" id="f-suivant" data-t="suivant">Suivant</button>
+    </div>
+  </form>
+</div></section>
+
+<footer class="pied">
+  <div class="wrap">
+    <div class="grille">
+      <div>
+        <img class="logo-pied" src="img/logo.png" alt="BH Nadlan">
+        <p style="margin-top:26px;max-width:38ch" data-t="pied">BH Nadlan accompagne les acheteurs francophones dans l&#x27;achat d&#x27;un bien en Israël, du premier contact jusqu&#x27;à la remise des clés.</p>
+        <div class="langues" role="group" aria-label="Langue"><button type=button data-l="fr" class=actif>FR</button><button type=button data-l="en">EN</button><button type=button data-l="he" lang=he>עב</button><button type=button data-l="es">ES</button><button type=button data-l="pt">PT</button><button type=button data-l="ru">RU</button></div>
+      </div>
+      <div><h4 data-t="pied_acheter">Acheter</h4><ul><li><a href="/index.html#selection" data-t="pied_tous">Tous les programmes</a></li><li><a href="#calc" data-t="pied_simu">Simulateur d&#x27;achat</a></li><li><a href="/#/" data-t="pied_apport">Apport réduit</a></li><li><a href="#demande" data-t="pied_rappel">Être rappelé aujourd&#x27;hui</a></li></ul></div>
+      <div><h4 data-t="pied_apropos">À propos</h4><ul><li><a href="/#/qui-sommes-nous" data-t="pied_qui">Qui sommes-nous</a></li><li><a href="/academy/" data-t="nav_academy">BH Academy</a></li><li><a href="/interview/" data-t="pied_interview">L&#x27;interview</a></li><li><a href="/#/blog" data-t="pied_blog">Blog</a></li></ul></div>
+      <div><h4 data-t="pied_contact">Contact</h4><ul><li><a href="https://wa.me/972585678926" data-wa target=_blank rel=noopener>WhatsApp</a></li><li><a href="mailto:hillel@bh-nadlan.com">hillel@bh-nadlan.com</a></li><li><a href="/#/informations-legales" data-t="pied_legal">Informations légales</a></li><li><a href="/#/donnees-personnelles" data-t="pied_donnees">Données personnelles</a></li></ul></div>
+    </div>
+    <div class="bas">
+      <p data-t="legal">Chiffres indicatifs, calculés sur les barèmes en vigueur, un taux moyen de simulation et une estimation du loyer d&#x27;un appartement neuf. Ils ne remplacent ni une offre de prêt ni l&#x27;avis d&#x27;un avocat. Document non contractuel.</p>
+      <span>© 2026 BH Nadlan · Hillel Bijaoui</span>
+    </div>
+  </div>
+</footer>
+
+<div class="barre-mobile" id="barre">
+  <p data-t="appel">Nous avons des biens à vous proposer selon votre profil. Laissez vos coordonnées, nous vous recontactons.</p>
+  <a class="btn btn-or" href="#demande" data-vers-demande data-t="barre_btn">Mes coordonnées</a>
+  <a class="btn btn-ligne-encre btn-wa" href="https://wa.me/972585678926" data-wa target=_blank rel=noopener aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2.1-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg></a>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="bareme.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

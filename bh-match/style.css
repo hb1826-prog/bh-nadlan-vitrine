@@ -220,3 +220,15 @@
 .pied a:hover{color:var(--encre)}
 .pied .bas{border-top-color:var(--filet);color:var(--gris)}
 .pied .langues{color:var(--encre)}
+
+/* ---------- mise en ligne (12/12/2026) ---------- */
+.formulaire .tel{display:grid;grid-template-columns:minmax(120px,.5fr) 1fr;gap:10px;align-items:end}
+.pot{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.merci h3{margin:0 0 16px}
+.merci p{margin:0 0 12px;color:var(--gris)}
+@media (max-width:1100px){
+  .entete.menu-ouvert{background:rgba(250,247,241,.98);color:var(--encre)}
+  .entete.menu-ouvert .logo-blanc{display:none}
+  .entete.menu-ouvert .logo-encre{display:block}
+  .entete.menu-ouvert nav{display:flex;flex-direction:column;gap:20px;position:absolute;top:100%;left:0;right:0;margin:0;padding:24px clamp(20px,5vw,40px) 28px;background:rgba(250,247,241,.98);box-shadow:0 1px 0 var(--filet)}
+}

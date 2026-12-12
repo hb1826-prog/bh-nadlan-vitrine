@@ -4984,6 +4984,12 @@ html[lang=ru] body.charte .ch-citation{font-style:normal}
     bottom:calc(70px + env(safe-area-inset-bottom))!important;opacity:.82;background:rgba(250,247,241,.92)}
   html[dir=rtl] body.charte .remonter{right:auto!important;left:8px!important}
   body.charte .remonter span{font-size:16px!important}
+  /* 4 bis. Meme reduite, elle couvrait encore la fin d'une ligne (« 2
+     decembre 2026 » d'une fiche) : sur telephone, elle ne se montre que
+     quand on remonte l'ecran (classe `remonte`, annuaire.js), c'est-a-dire
+     quand on en a besoin. */
+  body.charte:not(.remonte) .remonter{opacity:0!important;pointer-events:none}
+  body.charte .remonter{transition:opacity .2s}
 }
 @media (max-width:720px){
   /* 5. « Ou acheter » : le titre etait pousse a droite (alignement de
@@ -5012,6 +5018,9 @@ html[lang=ru] body.charte .ch-citation{font-style:normal}
      lignes a cote du bouton « Parler a un conseiller ». */
   body.charte .eli-tete .eli-qui{min-width:0}
   body.charte .eli-tete .eli-qui small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+  /* 11. Le bouton « Retour » de l'en-tete ecrit a 10,5 px : trop petit pour
+     etre lu d'un coup d'oeil sur un telephone. */
+  body.charte .ch-entete .global-retour{font-size:12px}
 }
 </style>
 <script>/* La banniere de nuit, de 22 h 30 a 6 h a l'heure du visiteur ; claire le
@@ -5031,7 +5040,6 @@ if(n)document.documentElement.classList.add('nuit');})();</script>
   <nav class=nav>
       <a href="#/" data-ch-programmes>Programmes</a>
       <a class=nav-simu href="https://bh-nadlan.com/simulateur/" target="_blank" rel="noopener">Simulateur d'achat</a>
-      <a class=nav-apport href="#/" data-apport-reduit>Apport réduit</a>
       <a class=nav-eli href="#/eli"><span class=nav-eli-long>EliA, conseiller IA</span><span class=nav-eli-court>EliA</span></a>
       <a class=nav-academy href="https://bh-nadlan.com/academy/">BH Academy</a>
       <a href="#/blog">Blog</a>
@@ -5081,7 +5089,6 @@ if(n)document.documentElement.classList.add('nuit');})();</script>
 <nav class="nav-mobile" id=nav-mobile hidden>
   <a href="#/" data-ch-programmes>Programmes</a>
       <a class=nav-simu href="https://bh-nadlan.com/simulateur/" target="_blank" rel="noopener">Simulateur d'achat</a>
-      <a class=nav-apport href="#/" data-apport-reduit>Apport réduit</a>
       <a class=nav-eli href="#/eli"><span class=nav-eli-long>EliA, conseiller IA</span><span class=nav-eli-court>EliA</span></a>
       <a class=nav-academy href="https://bh-nadlan.com/academy/">BH Academy</a>
       <a href="#/blog">Blog</a>
@@ -5250,7 +5257,7 @@ if(n)document.documentElement.classList.add('nuit');})();</script>
       <b>Acheter</b>
       <a href="#/">Tous les programmes</a>
       <a class=nav-simu href="https://bh-nadlan.com/simulateur/" target="_blank" rel="noopener">Simulateur d'achat</a>
-      <a class=nav-apport href="#/" data-apport-reduit>Apport réduit</a>
+      
       <a href="#/" onclick="versContact(this);return false">Un conseiller vous rappelle aujourd’hui</a>
     </div>
     <div class=pied-col id=pied-villes><b>Où acheter</b></div>
@@ -7665,95 +7672,11 @@ function coacqPrincipeHTML() {
       <li>${T('Structure juridique prise en charge par EquityLiving')}</li>
     </ul>`;
 }
-function coacqCorpsHTML() {
-  return coacqPrincipeHTML() + `
-    <ol class="coacq-etapes">
-      <li><b>${T('Un échange avec un membre de l’équipe BH Nadlan')}</b><span>${T('On regarde ensemble votre budget, votre apport réel, et si cette voie vous correspond.')}</span></li>
-      <li><b>${T('Mise en relation avec EquityLiving')}</b><span>${T('Qualification du dossier, recherche du Backer, structuration juridique.')}</span></li>
-      <li><b>${T('Closing et emménagement')}</b><span>${T('Vous devenez copropriétaire inscrit, sans attendre d’avoir 50 % en cash.')}</span></li>
-    </ol>
-    ${contactHTML(null, 'co-acquisition')}`;
-}
-function pageCoAcquisition() {
-  basculer(false);
-  vue.innerHTML = `
-    <p class="fil"><a href="#/">${T('Programmes neufs')}</a> ${SEP} ${T('Co-acquisition')}</p>` + coacqCorpsHTML();
-  wireContact(null, 'co-acquisition');
-  window.scrollTo(0, 0);
-}
-/* « J'achète à coût réduit », sur la carte du simulateur de l'accueil
-   (Hillel, 26/10/2026) : une fiche courte qui s'ouvre PAR-DESSUS la page,
-   sans en prendre toute la place ni changer d'adresse ; « Fermer », un clic
-   a cote ou Echap ramene exactement ou l'internaute etait. Le principe en
-   quelques lignes, sans chiffres (le detail, Hillel le donne au telephone),
-   puis le formulaire pour etre rappele — plus de simulation co-acquisition
-   sur le site public. */
-function coacqFicheHTML() {
-  return `
-    <article class="texte">
-      <h1>${T('Votre apport est réduit ? Achetez en co-acquisition')}</h1>
-      <p>${T('Avec notre partenaire EquityLiving, vous pouvez devenir propriétaire en Israël sans avoir à réunir tout l’apport habituel.')}</p>
-    </article>
-    <ol class="coacq-etapes">
-      <li><b>${T('Vous achetez la moitié du bien')}</b><span>${T('et vous y habitez. Votre part peut elle-même être financée en partie par un crédit bancaire.')}</span></li>
-      <li><b>${T('Un investisseur finance l’autre moitié')}</b><span>${T('En contrepartie, vous lui versez une partie du loyer du marché, bien moins qu’un crédit sur la totalité du bien.')}</span></li>
-      <li><b>${T('À la revente')}</b><span>${T('chacun récupère sa mise et la plus-value se partage. Vous êtes copropriétaire inscrit au registre foncier dès le départ.')}</span></li>
-    </ol>
-    <p class="coacq-ov-note">${T('Chaque dossier est étudié individuellement : laissez vos coordonnées, un conseiller BH Nadlan vous explique tout lors d’un premier échange, sans engagement.')}</p>
-    <button type="button" class="cta coacq-ov-cta" data-coacq-form>${T('Laisser mes coordonnées')}</button>
-    ${contactHTML(null, 'co-acquisition')}`;
-}
-const ICONE_COACQ = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.5" cy="8" r="3"/><circle cx="16" cy="9" r="2.4"/><path d="M3 19c.4-3.2 2.7-5 5.5-5s5.1 1.8 5.5 5"/><path d="M14.5 14.2c.5-.1 1-.2 1.5-.2 2.3 0 4.2 1.5 4.6 4.3"/></svg>';
-/* « Apport réduit » (Hillel, 04/11/2026) : la meme fiche, ouverte depuis le
-   menu du haut, la tuile de l'accueil ou le choix du simulateur, dans une
-   petite fenetre au format de celle d'EliA (en-tete avatar + titre +
-   « Parler à un conseiller » + croix ; carte a droite sur ordinateur, plein
-   ecran sur telephone). Une explication seulement, aucun chiffre. */
-function ouvrirInfoCoacq() {
-  let ov = document.getElementById('coacq-overlay');
-  if (ov) ov.remove();
-  if (typeof fermerMenuMobile === 'function') { try { fermerMenuMobile(); } catch (e) {} }
-  // Le formulaire de la page (meme identifiants c-nom, c-tel…) sort du
-  // document le temps de la fenetre : sinon le formulaire de la fenetre
-  // lirait les champs vides de la page.
-  const autre = document.getElementById('contact');
-  const place = autre ? document.createComment('contact') : null;
-  if (autre) autre.replaceWith(place);
-  ov = document.createElement('div');
-  ov.id = 'coacq-overlay';
-  ov.innerHTML = `<section class="coacq-ov-fiche" role="dialog" aria-modal="true" aria-label="${T('Apport réduit')}">
-      <div class="coacq-ov-barre">
-        <span class="coacq-ov-avatar" aria-hidden="true">${ICONE_COACQ}</span>
-        <div class="coacq-ov-qui"><b>${T('Apport réduit')}</b><small>${T('La co-acquisition avec EquityLiving')}</small></div>
-        <button type="button" class="coacq-ov-conseiller" data-coacq-form>${T('Parler à un conseiller')}</button>
-        <button type="button" class="coacq-ov-fermer" id="coacq-ov-fermer" aria-label="${T('Fermer')}">×</button></div>
-      <div class="coacq-ov-corps">${coacqFicheHTML()}</div>
-    </section>`;
-  document.body.appendChild(ov);
-  ov.querySelectorAll('[data-coacq-form]').forEach(b => b.onclick = () => {
-    const f = ov.querySelector('#contact');
-    if (!f) return;
-    f.scrollIntoView({behavior: 'smooth', block: 'start'});
-    const champ = ov.querySelector('#c-nom');
-    if (champ) setTimeout(() => champ.focus({preventScroll: true}), 350);
-  });
-  const html = document.documentElement;
-  const avant = html.style.overflow;
-  html.style.overflow = 'hidden';
-  const fermer = () => {
-    ov.remove();
-    if (place) place.replaceWith(autre);
-    html.style.overflow = avant;
-    document.removeEventListener('keydown', surEchap);
-  };
-  const surEchap = ev => { if (ev.key === 'Escape') fermer(); };
-  document.addEventListener('keydown', surEchap);
-  ov.querySelector('#coacq-ov-fermer').onclick = fermer;
-  // Un clic sur le voile, autour de la fiche, la referme aussi.
-  ov.onclick = ev => { if (ev.target === ov) fermer(); };
-  wireContact(null, 'co-acquisition');
-  compterVue('coacq-fiche');
-}
+
+/* « Apport réduit » / co-acquisition : page #/co-acquisition, fenetre
+   ouvrirInfoCoacq et son formulaire RETIRES le 12/12/2026 (Hillel : « je
+   veux plus le voir du tout »). Reste seulement coacqPrincipeHTML, lu par le
+   simulateur d'Hillel (lien ?coacq=1, jamais affiche au public). */
 
 function pageVille(cle) {
   basculer(false);
@@ -9530,16 +9453,10 @@ function etapeChoixMode(zone) {
       <span class="etape-carte-corps"><b>${T('À partir de mon apport')}</b>
         <span class="note">${T('« J’ai 200.000 €, qu’est-ce que je peux acheter ? » Vous donnez la somme que vous avez, on calcule le prix que vous pouvez viser.')}</span></span>
       <span class="radio" aria-hidden="true"></span></button>
-    ${DONNEES.marque ? '' : `<button type="button" class="etape-carte" data-choix="apport-reduit">
-      <span class="etape-carte-corps"><b>${T('Avec un apport réduit')}</b>
-        <span class="note">${T('Votre apport ne suffit pas pour acheter seul ? Découvrez la co-acquisition avec notre partenaire EquityLiving.')}</span></span>
-      <span class="radio" aria-hidden="true"></span></button>`}`;
+`;
   zone.querySelectorAll('[data-choix]').forEach(b => {
     b.onclick = () => {
       if (b.dataset.choix === 'prix-du-bien') { etapeChoixCredit(zone); return; }
-      // Une explication seulement, par-dessus le simulateur : pas de
-      // simulation co-acquisition pour le public (Hillel, 04/11/2026).
-      if (b.dataset.choix === 'apport-reduit') { compterVue('simu-apport-reduit'); ouvrirInfoCoacq(); return; }
       compterVue('simu-' + b.dataset.choix);
       choisirModeSimu(b.dataset.choix); vueSimulateurEtapes();
     };
@@ -11249,10 +11166,6 @@ function contactHTML(p, intention) {
       titre: T('Dites-nous ce que vous cherchez'),
       texte: T('Ces biens sont proposés par des particuliers, avec un accompagnement complet de notre part. Dites-nous votre budget et ce que vous cherchez : nous revenons vers vous avec une sélection.'),
       bouton: T('Un conseiller vous rappelle aujourd’hui')},
-    'co-acquisition': {
-      titre: T('Je veux en savoir plus'),
-      texte: T('Un premier échange, sans engagement, pour voir si cette voie vous correspond. Nous vous mettons ensuite en relation avec EquityLiving.'),
-      bouton: T('Être rappelé par Hillel')},
   }[I];
 
   return `
@@ -12207,7 +12120,7 @@ async function router() {
   // p)` directement depuis `fiche(p)`.
   if (cle === 'simulateur') return vueSimulateurEtapes();
   if (cle === 'seconde-main') { location.hash = '#/'; return ''; }
-  if (cle === 'co-acquisition') return pageCoAcquisition();
+  if (cle === 'co-acquisition') { location.hash = '#/'; return ''; }
   if (cle === 'blog' || cle === 'videos') return pageBlog();
   if (cle === 'nous-contacter') return pageNousContacter();
   // La page des pubs : l'accueil, avec Eli ouvert en grand par-dessus
@@ -12268,17 +12181,7 @@ const LOGO = document.querySelector('.pub-logo');
         else ouvrirSimulateur('credit', 0, null, 0, null, true);
       };
     });
-    const info = carte.querySelector('[data-hs-info]');
-    if (info) info.onclick = () => ouvrirInfoCoacq();
   }
-  // « Apport réduit » dans le menu du haut, le menu du telephone et le pied
-  // de page (Hillel, 04/11/2026) : la fiche par-dessus la page.
-  document.addEventListener('click', e => {
-    const a = e.target.closest('[data-apport-reduit]');
-    if (!a) return;
-    e.preventDefault();
-    ouvrirInfoCoacq();
-  });
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-simu-cle]');
     if (!b) return;
@@ -12557,10 +12460,20 @@ if (HAUT) {
   // `pres-du-haut` : sur telephone, le simulateur flottant s'efface aussi
   // tant que la carte « Simulateur gratuit » de l'accueil est a portee
   // (Hillel, 28/10/2026 : les ronds couvraient le bloc EliA). CSS : portail.css.
+  // `remonte` : le lecteur vient de remonter l'ecran. Sur telephone (charte
+  // de 12/2026, charte.css), la fleche n'apparait qu'a ce moment-la : en
+  // lisant vers le bas, elle couvrait la fin des lignes (prix, dates). Sur
+  // ordinateur, la classe ne sert a rien.
+  let avant = window.scrollY || 0;
   const voir = () => {
-    const haut = (window.scrollY || 0) < 700;
+    const y = window.scrollY || 0;
+    const haut = y < 700;
     HAUT.hidden = haut;
     document.body.classList.toggle('pres-du-haut', haut);
+    if (Math.abs(y - avant) > 8) {
+      document.body.classList.toggle('remonte', y < avant);
+      avant = y;
+    }
   };
   addEventListener('scroll', voir, {passive: true});
   voir();
