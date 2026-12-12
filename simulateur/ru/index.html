@@ -5349,6 +5349,17 @@ function ordreGrille(vus, sd) {
   return tous;
 }
 
+/* La charte : le formulaire de l'accueil vit dans la grande section sombre
+   « Parlons de votre projet », en bas de page, plus dans la liste. Memes
+   identifiants (`contact`, `c-*`) : `wireContact` le branche pareil. */
+let LISTE_COMPLETE = false;
+function poserContactBas() {
+  const bas = $('#contact-bas');
+  if (!bas) return;
+  bas.innerHTML = contactHTML(null, 'liste');
+  wireContact(null, 'liste');
+}
+
 function liste() {
   basculer(true);
   syncMenus();
@@ -5367,7 +5378,7 @@ function liste() {
   $('#pub-count').textContent = melange.length
     ? melange.length + ' ' + T(melange.length > 1 ? 'programmes' : 'programme') + ' · '
       + villes + ' ' + T(villes > 1 ? 'villes' : 'ville')
-      + (vus.length ? ' · ' + T('à partir de') + ' '
+      + (vus.length && (!DONNEES.charte || DONNEES.prix_cartes) ? ' · ' + T('à partir de') + ' '
          + shek(Math.min.apply(null, vus.map(p => p.prix_min))) : '')
     : '';
   const bandeau = r.note
@@ -5378,9 +5389,50 @@ function liste() {
   // c'est la que le visiteur a vu assez pour savoir ce qu'il cherche, et
   // c'est un bloc de plus a lire, jamais une fenetre qui barre l'ecran.
   majBouton(melange.length);
+  // La charte de decembre 2026 (Hillel, 12/12/2026) : l'accueil ouvre sur une
+  // SELECTION de six programmes mise en page comme un magazine, et le lien
+  // « Voir les N programmes » deplie la liste entiere. Des qu'un filtre est
+  // pose (ville, pieces, budget, typologie), c'est la liste complete.
+  if (DONNEES.charte) {
+    const pur = !F.ville && !F.budget && !F.pieces.length && !F.types.length
+      && !LISTE_COMPLETE;
+    document.body.classList.toggle('ch-selection-seule', pur);
+    const sur = $('#pub-sur');
+    if (sur) sur.textContent = pur ? T('Sélection') : T('Nos programmes');
+    const tout = $('#ch-tout');
+    if (tout) {
+      tout.hidden = !pur;
+      tout.innerHTML = T('Voir les {n} programmes').replace('{n}', melange.length)
+        + ' <span>' + sens('→') + '</span>';
+    }
+    if (pur) {
+      $('#pub-titre').innerHTML = esc(T('Des programmes choisis,')) + ' <em>'
+        + esc(T('pas un catalogue.')) + '</em>';
+      $('#pub-count').textContent = '';
+      // Les six premiers de la grille, ceux qui ont un vrai visuel d'abord :
+      // une photo de la ville en grand ne dit rien du programme.
+      const beaux = melange.filter(x => !x.p.visuel_ville && !x.p.visuel_neutre);
+      const choix = beaux.concat(melange.filter(x => beaux.indexOf(x) < 0)).slice(0, 6);
+      const formats = ['grande', 'moy', 'moy', 'petite', 'petite', 'petite'];
+      vue.innerHTML = bandeau + '<div class="progs ch-magazine">'
+        + choix.map((x, i) => (x.sd ? carteSurDemande(x.p) : carte(x.p))
+            .replace('class="tile', 'class="tile ch-' + formats[i])).join('')
+        + '</div><p class="ch-voir-tout"><button type="button" class="ch-btn ch-btn-ligne-encre" data-ch-tout>'
+        + esc(T('Voir les {n} programmes').replace('{n}', melange.length)) + '</button></p>';
+      poserContactBas();
+      return;
+    }
+  }
   const cartes = melange.map(x => x.sd ? carteSurDemande(x.p) : carte(x.p));
   if (cartes.length > 6) cartes.splice(6, 0, appel());
   if (cartes.length > 2) cartes.splice(2, 0, blogAppel());
+  if (DONNEES.charte && $('#contact-bas')) {
+    vue.innerHTML = bandeau
+      + '<div class="progs">' + cartes.join('')
+      + '</div>' + carteHTML(vus) + propositions(vus);
+    poserContactBas();
+    return;
+  }
   // La carte revient SOUS les annonces. Essayee en tete, elle repoussait la
   // recherche et les premieres tuiles hors du premier ecran ; Hillel a
   // tranche : le bloc de raccourcis y est plus professionnel. La carte reste
@@ -5453,7 +5505,55 @@ function propositions(vus) {
 /* La carte d'un programme. La photo commande, le prix se lit de loin, et les
    pastilles disent en un coup d'oeil ce qui distingue ce programme : la
    livraison, et ce que d'autres acheteurs en font. */
+/* La carte d'un programme dans la charte de decembre 2026 : la photo, le
+   lieu, le nom, la ligne des typologies connues (« 2 pièces · 3 pièces ·
+   4 pièces »), puis UNE seule mention de prix, « à partir de » et le prix le
+   moins cher connu du programme (Hillel, 12/12/2026). Pas de prix connu :
+   aucune mention de prix, jamais un tiret. Le reglage `PRIX_SUR_CARTES`
+   (generer.py) retire le prix de toutes les cartes d'un coup. */
+function carteCharte(p, sd) {
+  const vus = [];
+  (p.typologies || []).forEach(t => {
+    if (t && t.libelle && vus.indexOf(t.libelle) < 0) vus.push(t.libelle);
+  });
+  const typos = vus.map(l => '<span>' + esc(l) + ' ' + T('pièces') + '</span>')
+    .join('<i aria-hidden="true">·</i>');
+  const prix = (!sd && DONNEES.prix_cartes && p.prix_min > 0)
+    ? '<p class="ch-prix"><small>' + T('à partir de') + '</small> ' + shek(p.prix_min) + '</p>'
+    : '';
+  const livraison = (p.livraison && !p.revente)
+    ? '<p class="ch-livraison">' + T('Livraison') + ' ' + esc(livraisonEnClair(p.livraison)) + '</p>'
+    : '';
+  const marque = p.promoteur
+    ? '<p class="ch-promoteur">' + (p.promoteur.logo_src
+        ? '<img src="' + esc(p.promoteur.logo_src) + '" alt="" loading="lazy" onerror="this.remove()">' : '')
+      + '<span>' + esc(p.promoteur.nom) + '</span></p>'
+    : '';
+  const photoVilleBien = p.revente ? photoVilleRevente(p) : null;
+  const imgSrc = photoVilleBien ? photoVilleBien.photo : p.image;
+  const va = (p.visuel_ville || p.visuel_neutre || p.revente) ? ''
+    : '<span class="ch-va">' + T('Vue d’artiste') + '</span>';
+  const nouveau = p.nouveau ? '<span class="ch-nouveau">' + T('Nouveau programme') + '</span>' : '';
+  return `
+    <a class="tile ch-carte${sd ? ' sur-demande' : ''}" href="#/${esc(p.cle)}"${sd ? ' data-sd="' + esc(p.cle) + '"' : ''}>
+      <div class="shot">
+        <div class="fallback">${esc(p.nom.slice(0, 2).toUpperCase())}</div>
+        <img src="${esc(imgSrc)}" alt="${esc(p.nom)}" loading="lazy" onerror="this.remove()">
+        ${va}${nouveau}
+      </div>
+      <div class="corps">
+        <p class="lieu">${esc(p.quartier ? T(p.quartier) + ' · ' + T(p.ville) : T(p.ville))}</p>
+        <h3 class="titre">${esc(p.nom)}</h3>
+        ${marque}
+        ${typos ? '<p class="carac">' + typos + '</p>' : ''}
+        ${livraison}
+        ${prix}
+      </div>
+    </a>`;
+}
+
 function carte(p) {
+  if (DONNEES.charte) return carteCharte(p, false);
   const pieces = p.typologies.map(t => t.libelle);
   const typo = pieces.length > 1
     ? pieces[0] + ' ' + T('à') + ' ' + pieces[pieces.length - 1] + ' ' + T('pièces')
@@ -5527,6 +5627,7 @@ function carte(p) {
    de simulateur : un bouton qui ouvre le rappel, rattache a ce programme.
    C'est la que se prend le contact — le prix, on l'obtient pour lui. */
 function carteSurDemande(p) {
+  if (DONNEES.charte) return carteCharte(p, true);
   const t = p.typologies[0];
   // Une seule pastille : « Nouveau programme » remplace « Neuf » (tout est du
   // neuf ; les deux cote a cote faisaient doublon — Hillel, 11/10/2026).
@@ -5607,6 +5708,36 @@ function prixIndicatif(p) {
    Pourquoi une fiche quand meme (Hillel, 14/10/2026) : sans elle, ces 41
    programmes n'avaient aucune adresse. Impossible d'en envoyer un a un
    client, impossible qu'un moteur de recherche en indexe un seul. */
+/* Le haut d'une fiche dans la charte de decembre 2026 : la grande image du
+   programme, son nom en grand, le lieu, les typologies et la livraison. Le
+   fil d'Ariane passe dedans. Sans charte : rien, la fiche reste celle d'avant. */
+function ficheHero(p) {
+  if (!DONNEES.charte) return '';
+  document.body.classList.add('ch-fiche');
+  if (window.chEntete) window.chEntete();
+  const vus = [];
+  (p.typologies || []).forEach(t => {
+    if (t && t.libelle && vus.indexOf(t.libelle) < 0) vus.push(t.libelle);
+  });
+  const morceaux = [esc(p.quartier ? T(p.quartier) + ' · ' + T(p.ville) : T(p.ville))];
+  if (vus.length) morceaux.push(esc(vus.length > 1
+    ? vus[0] + ' ' + T('à') + ' ' + vus[vus.length - 1] + ' ' + T('pièces')
+    : vus[0] + ' ' + T('pièces')));
+  if (p.livraison && !p.revente) morceaux.push(esc(T('Livraison') + ' ' + livraisonEnClair(p.livraison)));
+  const legende = (p.visuel_ville || p.visuel_neutre || p.revente) ? '' : T('Vue d’artiste');
+  return `
+    <section class="ch-fiche-hero">
+      <img src="${esc(p.image)}" alt="${esc(p.nom)}" onerror="this.remove()">
+      <div class="ch-hero-contenu"><div class="ch-wrap">
+        <p class="ch-ariane"><a href="#/">${T('Programmes neufs')}</a> ${SEP}
+          <a href="#/ville/${esc(cleVille(p.ville))}">${esc(T(p.ville))}</a></p>
+        <h1>${esc(p.nom)}</h1>
+        <p class="ch-sous">${morceaux.join('<i aria-hidden="true"></i>')}</p>
+      </div></div>
+      ${legende ? '<p class="ch-legende">' + legende + '</p>' : ''}
+    </section>`;
+}
+
 async function ficheSurDemande(p) {
   basculer(false);
   majFlottantWa(p);
@@ -5624,7 +5755,7 @@ async function ficheSurDemande(p) {
     + "prix réels ?").replace('{nom}', p.nom).replace('{ville}', T(p.ville));
   const bonjour = encodeURIComponent(messageVisiteur);
   const sujetMail = encodeURIComponent(p.nom + ' — ' + T(p.ville));
-  vue.innerHTML = `
+  vue.innerHTML = ficheHero(p) + `
     <p class="fil"><a href="#/">${T('Programmes neufs')}</a> ${SEP}
       <a href="#/ville/${esc(cleVille(p.ville))}">${esc(T(p.ville))}</a> ${SEP}
       ${esc(p.nom)}</p>
@@ -5729,10 +5860,20 @@ function basculer(mode) {
   // Elle n'avait pas d'id et restait donc affichee sur le simulateur, ou
   // Hillel n'en veut pas (23/09/2026) : on la cache avec le bloc « qui »,
   // dont elle est la suite.
-  ['hero', 'ha-carres', 'entete', 'modele', 'ou', 'simu-bande', 'qui', 'preuve', 'avis', 'rassure', 'galerie-programmes'].forEach(id => {
+  ['hero', 'ha-carres', 'entete', 'modele', 'ou', 'simu-bande', 'qui', 'preuve', 'avis', 'rassure', 'galerie-programmes',
+   'ch-chiffres', 'ch-cout', 'ch-elia', 'ch-contact'].forEach(id => {
     const bloc = document.getElementById(id);
     if (bloc) bloc.style.display = liste ? '' : 'none';
   });
+  // La charte : un seul formulaire de contact a la fois dans la page (la
+  // fiche pose le sien, avec les memes identifiants).
+  if (DONNEES.charte) {
+    const bas = document.getElementById('contact-bas');
+    if (bas && !liste) bas.innerHTML = '';
+    document.body.classList.toggle('ch-accueil', liste);
+    document.body.classList.remove('ch-fiche');
+    if (window.chEntete) window.chEntete();
+  }
   const cherche = document.getElementById('cherche');
   if (cherche) cherche.style.display = (liste || sim) ? '' : 'none';
   document.body.classList.toggle('sim-actif', sim);
@@ -6274,7 +6415,7 @@ async function fiche(p) {
   // d'afficher un chiffre faux.
   const tauxM2 = tauxEuro();
   const eurM2 = tauxM2 ? mil(prixM2 / tauxM2) + ' €/m²' : '';
-  vue.innerHTML = `
+  vue.innerHTML = ficheHero(p) + `
     <p class="fil"><a href="#/">${T('Programmes neufs')}</a> ${SEP}
       <a href="#/ville/${esc(cleVille(p.ville))}">${esc(T(p.ville))}</a> ${SEP}
       ${esc(p.nom)}</p>
@@ -6903,6 +7044,16 @@ function pageVille(cle) {
 function avisHTML() {
   const avis = DONNEES.avis || [];
   if (!avis.length) return '';
+  if (DONNEES.charte) return `
+  <section class="avis ch-temoins ch-bloc" id="avis"><div class="ch-wrap">
+    <div class="ch-tete-section"><div class="ch-apparait"><p class="ch-overline">${T('Ils ont acheté avec nous')}</p>
+      <h2>${T('La confiance,')} <em>${T('de loin.')}</em></h2></div></div>
+    <div class="ch-grille">${avis.map(a => `
+      <figure class="ch-temoin ch-apparait">
+        <blockquote>${esc(a.texte)}</blockquote>
+        <figcaption>${esc(a.qui)} · ${esc(T(a.ou))}</figcaption>
+      </figure>`).join('')}</div>
+  </div></section>`;
   return `
   <section class="avis" id="avis">
     <h3>${T('Ce qu’en disent nos acheteurs')}</h3>
@@ -6920,6 +7071,8 @@ function avisHTML() {
 (function poserAvis() {
   const html = avisHTML();
   if (!html) return;
+  const ici = document.getElementById('ch-avis-ici');
+  if (ici) { ici.outerHTML = html; return; }
   const apres = document.getElementById('qui');
   if (!apres) return;
   apres.insertAdjacentHTML('afterend', html);
@@ -11318,6 +11471,7 @@ function accueil() {
   });
   F.pieces = [];
   F.types = [];
+  LISTE_COMPLETE = false;
   syncMenus();
   if (location.hash && location.hash !== '#/') location.hash = '#/';
   else liste();
@@ -11896,6 +12050,95 @@ var ouvrirCadre = (function () {
   addEventListener('popstate', function () { fermer(true); });
   addEventListener('keydown', function (ev) { if (ev.key === 'Escape') fermer(false); });
   return ouvrir;
+})();
+
+
+/* ---------------- la charte de decembre 2026 (Hillel, 12/12/2026)
+
+   L'en-tete est transparent, logo blanc, tant qu'on est sur la grande image
+   de l'accueil ou d'une fiche ; il devient pierre, logo d'origine, des qu'on
+   descend ou sur toute autre page. Les trois vues d'artiste du haut se
+   fondent lentement l'une dans l'autre ; les blocs apparaissent en fondu au
+   defilement. Tout mouvement s'arrete si le telephone demande moins
+   d'animations. */
+(function charte() {
+  if (!DONNEES.charte) return;
+  const corps = document.body;
+  const entete = document.getElementById('ch-entete');
+  const calme = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const surImage = () => {
+    if (corps.classList.contains('ch-fiche')) return true;
+    const h = document.getElementById('hero');
+    return corps.classList.contains('ch-accueil') && !!h && h.style.display !== 'none'
+      && !corps.classList.contains('tunnel-plein');
+  };
+  window.chEntete = function () {
+    if (!entete) return;
+    const image = surImage();
+    entete.classList.toggle('solide', !image || window.scrollY > 40);
+    corps.classList.toggle('ch-sous-entete', !image);
+  };
+  addEventListener('scroll', window.chEntete, {passive: true});
+  window.chEntete();
+
+  const diapos = document.querySelectorAll('.ch-diapo');
+  const points = document.querySelectorAll('.ch-points i');
+  if (diapos.length > 1 && !calme) {
+    let n = 0;
+    setInterval(() => {
+      if (document.hidden) return;
+      diapos[n].classList.remove('on');
+      if (points[n]) points[n].classList.remove('on');
+      n = (n + 1) % diapos.length;
+      diapos[n].classList.add('on');
+      if (points[n]) points[n].classList.add('on');
+    }, 7000);
+  }
+
+  const voir = el => el.classList.add('vu');
+  let io = null;
+  if (!calme && window.IntersectionObserver) {
+    io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { voir(e.target); io.unobserve(e.target); }
+    }), {rootMargin: '0px 0px -8% 0px'});
+  }
+  // Ce qui est deja a l'ecran se montre tout de suite : un bloc ne doit
+  // jamais rester invisible parce qu'un observateur n'a pas reagi.
+  const balayer = () => document.querySelectorAll('.ch-apparait:not(.vu):not([data-ch-suivi])')
+    .forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (!io || (r.top < innerHeight && r.bottom > 0)) { voir(el); return; }
+      el.dataset.chSuivi = '1';
+      io.observe(el);
+    });
+  // Filet : a chaque defilement, ce qui est a l'ecran apparait, meme si
+  // l'observateur l'a manque.
+  addEventListener('scroll', () => document.querySelectorAll('.ch-apparait:not(.vu)').forEach(el => {
+    const r = el.getBoundingClientRect();
+    if (r.top < innerHeight && r.bottom > 0) voir(el);
+  }), {passive: true});
+  balayer();
+  new MutationObserver(balayer).observe(corps, {childList: true, subtree: true});
+
+  const versListe = () => {
+    const cible = document.getElementById('entete');
+    if (cible) cible.scrollIntoView({behavior: calme ? 'auto' : 'smooth', block: 'start'});
+  };
+  document.addEventListener('click', e => {
+    if (e.target.closest('[data-ch-defiler]')) { e.preventDefault(); versListe(); return; }
+    const tout = e.target.closest('[data-ch-tout], #ch-tout, [data-ch-programmes]');
+    if (tout) {
+      e.preventDefault();
+      if (typeof fermerMenuMobile === 'function') fermerMenuMobile();
+      LISTE_COMPLETE = true;
+      if (location.hash && location.hash !== '#/') location.hash = '#/';
+      else liste();
+      setTimeout(versListe, 60);
+      return;
+    }
+    // « Voir les programmes » de la recherche : la liste complete, filtree.
+    if (e.target.closest('.ha-go')) { LISTE_COMPLETE = true; liste(); }
+  });
 })();
 </script>
 
