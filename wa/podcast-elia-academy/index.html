@@ -106,7 +106,7 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden)veri
 <link rel=apple-touch-icon sizes="180x180" href="../../icone-180.png?v=c8366042">
 
 <meta name=viewport content="width=device-width,initial-scale=1">
-<meta name=color-scheme content="light dark">
+<meta name=color-scheme content="light">
 <title>Écrire à BH Nadlan sur WhatsApp</title>
 <meta name=description content="Nous ouvrons WhatsApp pour vous : il ne reste qu&#x27;à envoyer.">
 <meta name=robots content="noindex">
@@ -197,12 +197,40 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden)veri
  --action-lavis:#0E1B2C;
 }
 /* IDENTITE:fin */
+@font-face{font-family:'Cormorant';src:url('/annuaire/charte/cormorant-latin.woff2') format('woff2');font-weight:300 700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Cormorant';src:url('/annuaire/charte/cormorant-latin-ext.woff2') format('woff2');font-weight:300 700;font-display:swap;unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Cormorant';src:url('/annuaire/charte/cormorant-cyrillic.woff2') format('woff2');font-weight:300 700;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:'Cormorant';font-style:italic;src:url('/annuaire/charte/cormorant-italic-latin.woff2') format('woff2');font-weight:300 700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Frank Ruhl';src:url('/annuaire/charte/frank-ruhl-hebrew.woff2') format('woff2');font-weight:300 900;font-display:swap;unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+:root:root:root{
+ --or:#C9A227;
+ --or-fonce:#7A6013;
+ --or-clair:#FBF5E4;
+ --or-trait:#E6D9B0;
+ --encre:#0F172A;
+ --encre-2:#333B4D;
+ --gris:#5A6172;
+ --gris-clair:#6A7284;
+ --fond:#FAF7F1;
+ --fond-2:#F2ECE1;
+ --carte:#FFFFFF;
+ --trait:#E7E2D8;
+ --trait-fin:#F1EDE4;
+ --vert:#0B6E4F;
+ --vert-fond:#E9F7F0;
+ --alerte:#B4321F;
+ --alerte-fond:#FDF0ED;
+ --action:#0F172A;
+ --action-vive:#1E293B;
+ --action-lavis:#F2ECE1;
+ --sable:#F2ECE1;
+ --serif:'Cormorant','Frank Ruhl',Georgia,'Times New Roman',serif;
+ color-scheme:light;
+}
+html[dir=rtl]:root:root{--serif:'Frank Ruhl','Cormorant',Georgia,serif}
+
 
 @font-face{font-family:'Rubik';src:url('/annuaire/rubik.woff2') format('woff2');
  font-weight:300 900;font-style:normal;font-display:swap}
 *{box-sizing:border-box}
-html{color-scheme:light dark}
-body{margin:0;background:var(--fond);color:var(--encre);
+html{color-scheme:light}
+body{margin:0;background:var(--fond);color:var(--encre);font-weight:300;
  font-family:'Rubik',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
  -webkit-text-size-adjust:100%}
 a{color:var(--action)}
@@ -250,16 +278,43 @@ h2.sec{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--
  text-align:left}
 .relais .bouton{width:100%;flex:none}
 .relais .petit{font-size:13px;color:var(--gris);margin-top:16px;line-height:1.6}
+/* Charte claire de decembre 2026 (Hillel, 12/12/2026) : titres Cormorant,
+   angles nets, boutons ardoise, l'or en filets. Habillage seul. */
+b,strong{font-weight:500}
+.haut{border-bottom:1px solid var(--trait)}
+.haut .logo{width:auto;line-height:0}
+.haut .logo svg{height:38px;width:auto}
+.haut a.site{font-size:12px;font-weight:400;letter-spacing:.18em;text-transform:uppercase;color:var(--encre)}
+h1,.relais h1,.pub h3{font-family:var(--serif);font-weight:400;letter-spacing:-.005em}
+h1{font-size:38px;line-height:1.1;margin:28px 0 10px}
+.relais h1{font-size:32px}
+.pub h3{font-size:24px;line-height:1.2}
+.chapeau{border-bottom:1px solid var(--trait)}
+h2.sec{font-weight:400;letter-spacing:.22em;font-size:11.5px;display:flex;align-items:center;gap:12px}
+h2.sec::before{content:"";width:30px;height:1px;background:var(--or);flex:none}
+.pub,.vide,.art,.chaine,.relais .message{border-radius:0}
+.pub{border-left-width:2px}
+.chaine{background:var(--sable)}
+.bouton{border-radius:0;font-weight:500;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.bouton.voir{color:var(--fond)}
+.bouton.wa{background:transparent;color:var(--encre);border:1px solid var(--encre)}
+.bouton.doux{background:var(--sable);color:var(--encre);border:1px solid var(--trait)}
+.contact a{color:var(--encre);text-decoration:underline;text-decoration-color:var(--or);text-underline-offset:3px}
 </style>
 </head><body>
 <header class=haut>
- <a class=logo href="https://bh-nadlan.com/" data-site aria-label="BH Nadlan"><svg viewBox="0 0 152 64" width="95.00" height="40"
- style="aspect-ratio:152/64;direction:ltr" role="img"
- aria-label="BH" xmlns="http://www.w3.org/2000/svg">
+ <a class=logo href="https://bh-nadlan.com/" data-site aria-label="BH Nadlan"><svg viewBox="0 0 300 64" width="178.12" height="38"
+ style="aspect-ratio:300/64;direction:ltr" role="img"
+ aria-label="BH Nadlan — l'immobilier autrement" xmlns="http://www.w3.org/2000/svg">
   <rect x="0" y="2" width="60" height="60" rx="17" fill="#0f172a"/>
   <g transform="translate(13.25 12) scale(0.5)" fill="#c9a227"><path d="M5 76 V32 L19 22 V76 Z"/><path d="M25 76 V12 L42 0 V76 Z"/><path d="M48 76 V30 L62 40 V76 Z"/><rect x="0" y="75.5" width="67" height="4.5" rx="2.2"/></g>
-  <text x="74" y="47" font-family="Helvetica,Arial,sans-serif" font-size="40"
-        font-weight="800" letter-spacing="-1.5" fill="currentColor">BH</text>
+  <text x="74" y="34" font-family="Helvetica,Arial,sans-serif" font-size="27"
+        font-weight="800" letter-spacing="-.5" fill="currentColor">BH</text>
+  <text x="112" y="34" font-family="Helvetica,Arial,sans-serif" font-size="27"
+        font-weight="300" letter-spacing="3.4" fill="currentColor">NADLAN</text>
+  <text x="75" y="52" font-family="Helvetica,Arial,sans-serif" font-size="9.5"
+        letter-spacing="2.6" font-weight="600" fill="#c9a227"
+        >L’IMMOBILIER AUTREMENT</text>
 </svg></a>
  <a class=site href="https://bh-nadlan.com/" data-site>Les programmes neufs</a>
 </header>

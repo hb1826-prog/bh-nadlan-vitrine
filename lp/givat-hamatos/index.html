@@ -105,6 +105,7 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden)veri
 <link rel=icon type="image/png" sizes="32x32" href="../../favicon-32.png?v=c8366042">
 <link rel=apple-touch-icon sizes="180x180" href="../../icone-180.png?v=c8366042">
 
+<meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
 <title>Givat Hamatos, le nouveau quartier de Jérusalem — BH Nadlan</title>
@@ -210,6 +211,46 @@ footer{padding:36px 0 90px;color:var(--gris);font-size:14px}
  .collant .btn{width:100%;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.28)}
 }
 @media (max-width:540px){.cartes,.etapes{grid-template-columns:1fr}.deux-champs{grid-template-columns:1fr}.appart{padding:26px}}
+@font-face{font-family:'Cormorant';src:url('/annuaire/charte/cormorant-latin.woff2') format('woff2');font-weight:300 700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Cormorant';src:url('/annuaire/charte/cormorant-latin-ext.woff2') format('woff2');font-weight:300 700;font-display:swap;unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Cormorant';src:url('/annuaire/charte/cormorant-cyrillic.woff2') format('woff2');font-weight:300 700;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:'Cormorant';font-style:italic;src:url('/annuaire/charte/cormorant-italic-latin.woff2') format('woff2');font-weight:300 700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Frank Ruhl';src:url('/annuaire/charte/frank-ruhl-hebrew.woff2') format('woff2');font-weight:300 900;font-display:swap;unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+:root,:root:not([data-theme=light]){--pierre:#FAF7F1;--ardoise:#0F172A;--gris:#5A6172;--carte:#fff;
+--filet:#E7E2D8;--azur:#0F172A;--azur-fonce:#1E293B;--sable:#F2ECE1}
+html{color-scheme:light}
+body{font-weight:300}
+b,strong,h3{font-weight:500}
+h1,h2,.appart h3,.conseiller h3,.merci h3,.etapes li:before{font-family:'Cormorant','Frank Ruhl',Georgia,serif;font-weight:400;letter-spacing:-.005em}
+h1{font-size:clamp(40px,6.4vw,76px);line-height:1.02}
+h2{font-size:clamp(34px,4.4vw,56px);line-height:1.06}
+.hero:before{background:linear-gradient(180deg,rgba(15,23,42,.35) 0%,rgba(15,23,42,.12) 40%,rgba(15,23,42,.66) 100%)}
+.puce{background:transparent;color:var(--gris);border:0;border-radius:0;padding:0;font-weight:400;letter-spacing:.24em;font-size:12px;display:inline-flex;align-items:center;gap:12px}
+.puce:before{content:"";width:32px;height:1px;background:var(--or)}
+.hero .puce{color:rgba(250,247,241,.9)}
+.hero p.remise{font-weight:400;border-left-width:1px}
+.btn{border-radius:0;font-weight:500;font-size:13px;letter-spacing:.16em;text-transform:uppercase;padding:18px 30px}
+.hero .btn:not(.fantome){background:var(--or);color:#0F172A}
+.hero .btn:not(.fantome):hover{background:#D8B23A}
+.btn.fantome{border-radius:0}
+.bande{background:var(--sable);color:var(--ardoise);border-bottom:1px solid var(--filet)}
+.bande li{border-left-color:var(--filet)}
+.bande b{color:var(--ardoise);font-family:'Cormorant',Georgia,serif;font-weight:500;font-size:24px}
+.carte,.etapes li,.conseiller,.appart,.offre,form,.merci,.deux img,.galerie figure,input,select,textarea{border-radius:0}
+.carte .num{border-radius:0;background:transparent;color:var(--ardoise);border:1px solid var(--or)}
+.liste li:before{background:transparent;border:1px solid var(--or);width:18px;height:18px}
+.liste li:after{border-color:var(--ardoise)}
+.fond-sombre{background:var(--sable);color:var(--ardoise)}
+.fond-sombre .titre p{color:var(--gris)}
+.appart{border:1px solid var(--filet);border-top:2px solid var(--or)}
+.appart h3{font-size:40px}
+.offre{border:1px solid var(--filet);border-left:2px solid var(--or)}
+.offre .cond{font-family:'Cormorant',Georgia,serif;font-weight:500}
+.etapes li:before{font-size:52px;color:var(--ardoise)}
+.conseiller img{border-width:1px}
+#contact{background:var(--sable);color:var(--ardoise)}
+.formbox .liste li{color:var(--ardoise)}
+form{border:1px solid var(--filet);border-top:2px solid var(--or)}
+input,select,textarea{border:1px solid var(--filet)}
+input:focus,select:focus,textarea:focus{outline:1px solid #0F172A;border-color:#0F172A}
+.merci{border:1px solid var(--filet);border-top:2px solid var(--or)}
+footer{border-top:1px solid var(--filet)}
 </style></head><body>
 <header class="top"><div class="w"><a class="marque" href="#haut"><img src="img/logo.png" alt="BH Nadlan" width="132" height="132"><span>BH Nadlan</span></a></div></header>
 
