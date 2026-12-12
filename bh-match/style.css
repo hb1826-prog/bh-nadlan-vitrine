@@ -232,3 +232,35 @@
   .entete.menu-ouvert .logo-encre{display:block}
   .entete.menu-ouvert nav{display:flex;flex-direction:column;gap:20px;position:absolute;top:100%;left:0;right:0;margin:0;padding:24px clamp(20px,5vw,40px) 28px;background:rgba(250,247,241,.98);box-shadow:0 1px 0 var(--filet)}
 }
+/* Un menu montre qu'il propose un choix (règle d'Hillel) : chevron visible. */
+.formulaire select{-webkit-appearance:none;appearance:none;padding-right:26px;cursor:pointer;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%230F172A' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 6px center}
+[dir=rtl] .formulaire select{padding-right:0;padding-left:26px;background-position:left 6px center}
+
+/* ---------- deux modes du calculateur + devise (12/12/2026) ---------- */
+.calc[data-mode=cout] .seul-apport,.calc:not([data-mode]) .seul-apport{display:none!important}
+.calc[data-mode=apport] .seul-cout{display:none!important}
+.modes{display:flex;gap:0;margin:0 0 28px;border:1px solid var(--filet);width:max-content;max-width:100%}
+.modes button{background:none;border:0;padding:14px 22px;font:inherit;font-size:14px;letter-spacing:.04em;color:var(--encre);cursor:pointer}
+.modes button+button{border-left:1px solid var(--filet)}
+[dir=rtl] .modes button+button{border-left:0;border-right:1px solid var(--filet)}
+.modes button.actif{background:var(--encre);color:var(--pierre)}
+.ap-lead{margin:0 0 24px;max-width:60ch}
+.eclair{font-family:var(--serif,inherit);font-size:22px;color:var(--encre);margin:-6px 0 18px;min-height:0}
+.eclair:empty{display:none}
+#r-exemples h4{margin:22px 0 10px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--gris);font-weight:500}
+.ex-villes{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.ex-progs{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.ex-prog{display:flex;flex-direction:column;gap:4px;padding:16px;border:1px solid var(--filet);background:#fff;color:var(--encre);text-decoration:none}
+.ex-prog:hover{border-color:var(--or)}
+.ex-prog span{font-size:14px;color:var(--gris)}
+.ex-prog .prix{color:var(--encre)}
+.ex-prog em{font-style:normal;font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-top:6px}
+.ap-cta{margin-top:26px}
+.ap-cta h3{margin:0 0 8px}
+@media (max-width:700px){
+  .modes{width:100%}
+  .modes button{flex:1;padding:12px 10px;font-size:13px}
+}
+.saisies .eclair{margin:0;padding:4px 26px 22px;border-bottom:1px solid var(--filet)}
+[dir=rtl] .saisies .shek{right:auto;left:26px}
+@media (max-width:700px){.saisies .eclair{padding:4px 20px 20px}[dir=rtl] .saisies .shek{left:20px}}

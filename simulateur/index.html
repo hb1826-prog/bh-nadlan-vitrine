@@ -5042,7 +5042,7 @@ if(n)document.documentElement.classList.add('nuit');})();</script>
       <a class=nav-simu href="https://bh-nadlan.com/simulateur/" target="_blank" rel="noopener">Simulateur d'achat</a>
       <a class=nav-eli href="#/eli"><span class=nav-eli-long>EliA, conseiller IA</span><span class=nav-eli-court>EliA</span></a>
       <a class=nav-academy href="https://bh-nadlan.com/academy/">BH Academy</a>
-      <a href="#/blog">Blog</a>
+      <a href="#/blog">Le Mag</a>
       <a href="#/nous-contacter">Contact</a>
   </nav>
   <div class=grow></div>
@@ -5091,7 +5091,7 @@ if(n)document.documentElement.classList.add('nuit');})();</script>
       <a class=nav-simu href="https://bh-nadlan.com/simulateur/" target="_blank" rel="noopener">Simulateur d'achat</a>
       <a class=nav-eli href="#/eli"><span class=nav-eli-long>EliA, conseiller IA</span><span class=nav-eli-court>EliA</span></a>
       <a class=nav-academy href="https://bh-nadlan.com/academy/">BH Academy</a>
-      <a href="#/blog">Blog</a>
+      <a href="#/blog">Le Mag</a>
       <a href="#/nous-contacter">Contact</a>
   <a class=wa href="https://wa.me/972585678926?text=Bonjour+BH+Nadlan%2C+je+suis+int%C3%A9ress%C3%A9%2C+je+voudrais+%C3%A9changer+avec+vous.">WhatsApp</a>
   <button type=button class=nav-installer id=nav-installer hidden>Installer l’application</button>
@@ -5266,7 +5266,7 @@ if(n)document.documentElement.classList.add('nuit');})();</script>
       <a href="#/qui-sommes-nous">Qui sommes-nous</a>
       <a class=nav-academy href="https://bh-nadlan.com/academy/">BH Academy</a>
       <a class=nav-interview href="https://bh-nadlan.com/interview/">L’interview</a>
-      <a href="#/blog">Blog</a>
+      <a href="#/blog">Le Mag</a>
       <a href="#/informations-legales">Informations légales</a>
       <a href="#/donnees-personnelles">Données personnelles</a>
       <a href="mailto:hillel@bh-nadlan.com">hillel@bh-nadlan.com</a>
@@ -6587,10 +6587,10 @@ function blogAppel() {
   if (!(DONNEES.videos || []).length && !(DONNEES.articles || []).length) return '';
   return `
     <a class="tile appel blog" href="#/blog">
-      <span class="pastille">${T('Blog')}</span>
+      <span class="pastille">${T('Le Mag')}</span>
       <b>${T('Nos vidéos et nos articles')}</b>
       <span>${T("L'actualité de l'immobilier en Israël, en français : nouveaux permis, fiscalité, taux, quartiers qui montent.")}</span>
-      <span class="lien">${T('Découvrir le blog →')}</span>
+      <span class="lien">${T('Découvrir le Mag →')}</span>
     </a>`;
 }
 
@@ -8165,9 +8165,9 @@ function pageBlog() {
       </details>`
   ).join('') : `<p>${T('Les premières vidéos arrivent bientôt.')}</p>`;
   vue.innerHTML = `
-    <p class="fil"><a href="#/">${T('Programmes neufs')}</a> ${SEP} ${T('Blog')}</p>
+    <p class="fil"><a href="#/">${T('Programmes neufs')}</a> ${SEP} ${T('Le Mag')}</p>
     <article class="texte">
-      <h1>${T('Blog')}</h1>
+      <h1>${T('Le Mag BH Nadlan')}</h1>
       <p>${T("L'actualité de l'immobilier en Israël, en français : nouveaux permis, fiscalité, taux, quartiers qui montent.")}</p>
       <div class="video-grille">${cartes}</div>
     </article>

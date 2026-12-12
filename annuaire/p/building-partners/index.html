@@ -5768,10 +5768,10 @@ function blogAppel() {
   if (!(DONNEES.videos || []).length && !(DONNEES.articles || []).length) return '';
   return `
     <a class="tile appel blog" href="#/blog">
-      <span class="pastille">${T('Blog')}</span>
+      <span class="pastille">${T('Le Mag')}</span>
       <b>${T('Nos vidéos et nos articles')}</b>
       <span>${T("L'actualité de l'immobilier en Israël, en français : nouveaux permis, fiscalité, taux, quartiers qui montent.")}</span>
-      <span class="lien">${T('Découvrir le blog →')}</span>
+      <span class="lien">${T('Découvrir le Mag →')}</span>
     </a>`;
 }
 
@@ -7346,9 +7346,9 @@ function pageBlog() {
       </details>`
   ).join('') : `<p>${T('Les premières vidéos arrivent bientôt.')}</p>`;
   vue.innerHTML = `
-    <p class="fil"><a href="#/">${T('Programmes neufs')}</a> ${SEP} ${T('Blog')}</p>
+    <p class="fil"><a href="#/">${T('Programmes neufs')}</a> ${SEP} ${T('Le Mag')}</p>
     <article class="texte">
-      <h1>${T('Blog')}</h1>
+      <h1>${T('Le Mag Building Partners')}</h1>
       <p>${T("L'actualité de l'immobilier en Israël, en français : nouveaux permis, fiscalité, taux, quartiers qui montent.")}</p>
       <div class="video-grille">${cartes}</div>
     </article>

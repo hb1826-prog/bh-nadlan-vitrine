@@ -28,9 +28,14 @@
     var sortie = s.replace(/\B(?=(\d{3})+(?!\d))/g, langue === 'en' ? ',' : '.');
     return (n < 0 ? '-' : '') + sortie;
   }
-  function shek(n) { return langue === 'en' ? '₪' + milliers(n) : milliers(n) + ' ₪'; }
-  function eur(n) { var v = n / B.change.eur; return langue === 'en' ? '€' + milliers(v) : milliers(v) + ' €'; }
+  /* Trois devises (₪, €, $) : les taux viennent de change.py via bareme.js, jamais d'ici. */
+  var SYM = { ils: '₪', eur: '€', usd: '$' };
+  function taux(d) { return d === 'eur' ? B.change.eur : d === 'usd' ? B.change.usd : 1; }
+  function fmt(nShek, d) { var v = nShek / taux(d); return langue === 'en' ? SYM[d] + milliers(v) : milliers(v) + ' ' + SYM[d]; }
+  function shek(n) { return fmt(n, E.devise); }                                  /* le montant dans la devise choisie */
+  function eur(n) { return E.devise === 'ils' ? fmt(n, 'eur') : fmt(n, 'ils'); }  /* et son équivalent */
   function deux(n) { return shek(n) + ' (' + eur(n) + ')'; }
+  function lireShek(el) { return Math.round(lireMontant(el) * taux(E.devise)); }
   function lireMontant(el) {
     var v = String(el.value || '').replace(/[^\d]/g, '');
     return v ? parseInt(v, 10) : 0;
@@ -52,7 +57,7 @@
   }
 
   /* --- état --- */
-  var E = { prix: 0, type: 'neuf', ville: '', pieces: 0, profil: B.profils[0], avocat: true,
+  var E = { devise: 'ils', mode: 'cout', apport: 0, ap: null, prix: 0, type: 'neuf', ville: '', pieces: 0, profil: B.profils[0], avocat: true,
             courtier: false, emprunt: 0, duree: B.duree_defaut };
 
   function villeCbs(code) { return B.loyers.villes[code] || null; }
@@ -125,7 +130,14 @@
       h2 += '<p class="vide">' + t('r2_vide') + '</p>';
     }
     r2.innerHTML = h2 + appelHtml(true);
-    /* bloc 3 : le loyer qui rembourse le crédit */
+    /* bloc 3 : le loyer qui rembourse le crédit (interrupteur AFFICHER_LOYER de fabriquer.py) */
+    if (!B.afficher_loyer) {
+      r3.innerHTML = '<p class="phrase">' + t('sans_loyer') + '</p>' +
+        '<div class="appel"><div class="btns"><a class="btn btn-or" href="#demande" data-vers-demande>' + t('appel_btn') + '</a>' +
+        '<a class="btn btn-ligne-encre btn-wa" href="' + lienWa() + '" data-wa target="_blank" rel="noopener" aria-label="' + t('wa') + '">' + B.icone_wa + '</a></div></div>';
+      afficherApport();
+      return;
+    }
     var h3 = '<div class="overline">' + t('l_ville') + '</div><h3>' + t('r3_t') + '</h3>';
     var v = villeCbs(E.ville), taille = E.pieces ? taillePour(E.pieces) : null;
     var loyer = (v && taille) ? v.loyers[taille] : null;
@@ -159,11 +171,122 @@
       h3 += '<p class="note">' + t('r3_source', { n: E.duree }) + '</p>';
     }
     r3.innerHTML = h3 + appelHtml(true);
+    afficherApport();
+  }
+
+  /* --- « ce que je peux acheter avec mon apport » ---
+     Le prix P le plus haut tel que : part non financée (selon credit.LTV du statut)
+     + taxe + accompagnement TTC + avocat TTC + courtage TTC (sur l'emprunt) <= apport.
+     Tout vient du barème généré ; la fonction croît avec P : dichotomie. */
+  function budgetMax(A, profil, revente) {
+    var apmin = B.apport_min_pct[profil] / 100, g = B.grille, haut = g[g.length - 1];
+    function cout(P) {
+      return P * apmin + valeur(B.taxe[profil], P) + valeur(revente ? B.acc_ancien_ttc : B.acc_neuf_ttc, P) +
+        valeur(B.avocat_ttc, P) + B.courtier_ttc_par_shekel * P * (1 - apmin);
+    }
+    if (A <= 0) return null;
+    var bas = 0, h = haut;
+    if (cout(h) <= A) bas = h;
+    else for (var i = 0; i < 60; i++) { var m = (bas + h) / 2; if (cout(m) <= A) bas = m; else h = m; }
+    var P = Math.floor(bas / 1000) * 1000;
+    return { prix: P, emprunt: P * (1 - apmin), taxe: valeur(B.taxe[profil], P),
+             acc: valeur(revente ? B.acc_ancien_ttc : B.acc_neuf_ttc, P), avocat: valeur(B.avocat_ttc, P),
+             courtier: B.courtier_ttc_par_shekel * P * (1 - apmin), cout: cout(P) };
+  }
+  function norm(x) { return String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z\u0590-\u05ff\u0400-\u04ff]/g, ''); }
+  /* Le nom de la ville du catalogue, dans la langue de la page quand on le connaît. */
+  function nomVilleFr(nom) {
+    var n = norm(nom);
+    for (var k in B.villes_noms) {
+      var v = B.villes_noms[k];
+      for (var l in v) if (norm(v[l]) === n) return nomVille(k);
+    }
+    return nom;
+  }
+  function listePieces(ns) {
+    ns = ns.map(function (n) { return n >= 6 ? '6+' : String(n); });
+    var l = ns.length > 1 ? ns.slice(0, -1).join(', ') + ' ' + t('ex_et') + (langue === 'he' ? '' : ' ') + ns[ns.length - 1] : ns[0];
+    return t('ex_pieces', { liste: l });
+  }
+  function exemples(P) {
+    var parVille = {}, progs = [];
+    (B.programmes || []).forEach(function (p) {
+      var ok = p.t.filter(function (x) { return x[1] <= P; });
+      if (!ok.length) return;
+      var v = parVille[p.ville] = parVille[p.ville] || { n: 0, pieces: {} };
+      v.n++; ok.forEach(function (x) { v.pieces[x[0]] = 1; });
+      progs.push({ p: p, min: p.t.reduce(function (m, x) { return Math.min(m, x[1]); }, Infinity),
+                   proche: ok.reduce(function (m, x) { return Math.max(m, x[1]); }, 0) });
+    });
+    var villes = Object.keys(parVille).sort(function (a, b) { return parVille[b].n - parVille[a].n; }).slice(0, 8);
+    if (!villes.length) return '<p class="vide">' + t('ex_aucun') + '</p>';
+    var h = '<h4>' + t('ex_villes') + '</h4><ul class="ex-villes">' + villes.map(function (v) {
+      return '<li><b>' + nomVilleFr(v) + '</b> · ' + listePieces(Object.keys(parVille[v].pieces).map(Number).sort(function (a, b) { return a - b; })) + '</li>';
+    }).join('') + '</ul>';
+    /* Un programme par ville, le plus proche du budget, six au plus. */
+    var vus = {}, choix = progs.sort(function (a, b) { return b.proche - a.proche; })
+      .filter(function (x) { if (vus[x.p.ville]) return false; vus[x.p.ville] = 1; return true; }).slice(0, 6);
+    h += '<h4>' + t('ex_prog') + '</h4><div class="ex-progs">' + choix.map(function (x) {
+      return '<a class="ex-prog" href="/#/' + encodeURIComponent(x.p.cle) + '" target="_blank" rel="noopener"><b>' +
+        x.p.nom.replace(/[<>&"]/g, '') + '</b><span>' + nomVilleFr(x.p.ville) + '</span><span class="prix">' +
+        t('ex_partir', { prix: shek(x.min) }) + '</span><em>' + t('ex_voir') + '</em></a>';
+    }).join('') + '</div>';
+    return h;
+  }
+  function afficherApport() {
+    var rb = $('#r-budget'), rx = $('#r-exemples'), ecl = $('#ap-eclair');
+    if (!rb) return;
+    var r = budgetMax(E.apport, E.profil, E.type === 'ancien');
+    E.ap = r;
+    var h = '<div class="overline">' + t('mode_apport') + '</div><h3>' + t('ap_t') + '</h3>';
+    if (!r || !r.prix) {
+      ecl.textContent = '';
+      rb.innerHTML = h + '<p class="vide">' + t('ap_vide') + '</p>' + appelHtml(false);
+      rx.innerHTML = ''; return;
+    }
+    ecl.textContent = t('ap_eclair', { budget: shek(r.prix) });
+    var statut = t('st_' + E.profil); if (['fr', 'en', 'es', 'pt'].indexOf(langue) > -1) statut = statut.charAt(0).toLowerCase() + statut.slice(1);
+    function l1(lib, n, fort) { return '<tr' + (fort ? ' class="total"' : '') + '><td>' + lib + '</td><td colspan=2>' + shek(n) + '<span class="eur">' + eur(n) + '</span></td></tr>'; }
+    var m = r.emprunt * B.mensualite_par_shekel[E.duree];
+    h += '<div class="gros">' + shek(r.prix) + '</div><div class="gros-eur">' + eur(r.prix) + '</div>' +
+      '<p class="sous">' + t('ap_sous', { apport: deux(E.apport), statut: statut, ltv: B.ltv_pct[E.profil] }) + '</p>' +
+      '<table class="tab"><tbody>' + l1(t('ap_prix'), r.prix, true) + l1(t('l_emprunt'), r.emprunt) +
+      '<tr><td colspan=3><small>' + t('ap_frais') + '</small></td></tr>' +
+      l1(t('taxe_t'), r.taxe) + l1(t('acc_t') + ' (' + (E.type === 'ancien' ? B.pct.acc_ancien : B.pct.acc_neuf).toLocaleString(langue) + ' % HT)', r.acc) +
+      l1(t('av_t') + ' (' + B.pct.avocat.toLocaleString(langue) + ' % HT)', r.avocat) +
+      l1(t('co_t') + ' (' + B.pct.courtier.toLocaleString(langue) + ' % HT)', r.courtier) + '</tbody></table>' +
+      '<p class="phrase">' + t('ap_mens', { m: deux(m), n: E.duree }) + '</p>' +
+      '<p class="note">' + B.taux_note[langue] + ' ' + t('ap_note') + '</p>';
+    rb.innerHTML = h;
+    rx.innerHTML = '<div class="overline">' + t('ex_t') + '</div>' + exemples(r.prix) +
+      '<div class="appel ap-cta"><h3>' + t('ap_cta_t') + '</h3><p>' + t('ap_cta_p') + '</p><div class="btns">' +
+      '<a class="btn btn-or" href="#demande" data-vers-demande data-depuis-apport>' + t('ap_cta_btn') + '</a>' +
+      '<a class="btn btn-ligne-encre btn-wa" href="' + lienWa() + '" data-wa target="_blank" rel="noopener" aria-label="' + t('wa') + '">' + B.icone_wa + '</a></div></div>';
+  }
+
+  /* --- modes et devise --- */
+  function choisirMode(m) {
+    E.mode = m; $('#calc').dataset.mode = m;
+    $$('.modes button').forEach(function (b) { var on = b.dataset.mode === m; b.classList.toggle('actif', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+    lireCalc();
+  }
+  function choisirDevise(d) {
+    var avant = E.devise;
+    if (d === avant) return;
+    ['#c-prix', '#c-emprunt', '#c-apport', '#f-budget'].forEach(function (s) {
+      var el = $(s), n = lireMontant(el);
+      if (n) el.value = milliers(Math.round(n * taux(avant) / taux(d)));
+    });
+    E.devise = d;
+    $$('input[name=c-devise], input[name=f-devise]').forEach(function (r) { r.checked = r.value === d; });
+    $$('.shek').forEach(function (i) { i.textContent = SYM[d]; });
+    lireCalc();
   }
 
   /* --- lecture du calculateur --- */
   function lireCalc() {
-    E.prix = lireMontant($('#c-prix'));
+    E.prix = lireShek($('#c-prix'));
+    E.apport = lireShek($('#c-apport'));
     E.type = ($('input[name=c-type]:checked') || {}).value || 'neuf';
     E.ville = $('#c-ville').value;
     var p = $('input[name=c-pieces]:checked');
@@ -171,7 +294,7 @@
     E.profil = $('#c-statut').value;
     E.avocat = $('#c-avocat').checked;
     E.courtier = $('#c-courtier').checked;
-    E.emprunt = lireMontant($('#c-emprunt'));
+    E.emprunt = lireShek($('#c-emprunt'));
     E.duree = parseInt((($('input[name=c-duree]:checked') || {}).value) || B.duree_defaut, 10);
     $('#acc-sous').textContent = t(E.type === 'ancien' ? 'acc_s_ancien' : 'acc_s_neuf',
       { pct: (E.type === 'ancien' ? B.pct.acc_ancien : B.pct.acc_neuf).toLocaleString(langue) });
@@ -234,15 +357,24 @@
   function eid() { try { if (crypto.randomUUID) return crypto.randomUUID(); } catch (e) {}
     return Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12); }
   /* Les critères, en français pour la fiche d'Hillel (quelle que soit la langue du visiteur). */
+  function pt(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
   function criteres() {
     var choix = $('#f-ville').value, ville = choix === 'autre' ? $('#f-ville-autre').value.trim()
       : ((B.villes_noms[choix] || {}).fr || choix);
     var pieces = ($('input[name=f-pieces]:checked') || {}).value || '';
     var type = ($('input[name=f-type]:checked') || {}).value || '';
     var types = { 'neuf': 'neuf', 'ancien': 'ancien', 'les-deux': 'neuf ou ancien' };
-    var budget = lireMontant($('#f-budget'));
+    var budget = lireShek($('#f-budget'));
+    var usage = ($('input[name=f-usage]:checked') || {}).value || '';
+    var usages = { habiter: 'pour y vivre', investir: 'pour investir', 'les-deux': 'pour y vivre ou investir' };
     var mot = 'BH Match · recherche sur mesure : ' + (pieces ? (pieces === '6' ? '6 pièces ou plus' : pieces + ' pièces') : 'pièces non précisées') +
-      ', ' + (types[type] || 'neuf ou ancien') + ', ' + ville + ', budget maximum ' + String(budget).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' ₪.';
+      ', ' + (types[type] || 'neuf ou ancien') + ', ' + ville + ', budget maximum ' + pt(budget) + ' ₪' + (E.devise !== 'ils' ? ' (saisi en ' + SYM[E.devise] + ' : ' + pt(lireMontant($('#f-budget'))) + ' ' + SYM[E.devise] + ')' : '') +
+      (usages[usage] ? ', ' + usages[usage] : '') + '.';
+    if (E.depuisApport) {
+      var a = E.depuisApport;
+      mot += ' Calculateur « avec mon apport » : apport ' + pt(a.saisi) + ' ' + SYM[a.devise] + (a.devise !== 'ils' ? ' (≈ ' + pt(a.apport) + ' ₪)' : '') +
+        ', devise ' + SYM[a.devise] + ', statut ' + TX.fr['st_' + a.profil] + ', ' + (a.revente ? 'ancien' : 'neuf') + ', budget calculé ' + pt(a.budget) + ' ₪.';
+    }
     return { ville: ville, budget: budget, mot: mot };
   }
   function envoyer() {
@@ -286,7 +418,8 @@
   /* Ce que le visiteur a déjà dit au calculateur remplit la demande. */
   function preremplir() {
     if (E.ville && !$('#f-ville').value) $('#f-ville').value = E.ville;
-    if (E.prix && !lireMontant($('#f-budget'))) $('#f-budget').value = milliers(E.prix);
+    var cible = E.mode === 'apport' && E.ap ? E.ap.prix : E.prix;
+    if (cible && (E.mode === 'apport' || !lireMontant($('#f-budget')))) $('#f-budget').value = milliers(Math.round(cible / taux(E.devise)));
     if (E.pieces && !$('input[name=f-pieces]:checked')) {
       var r = $('input[name=f-pieces][value="' + E.pieces + '"]'); if (r) r.checked = true;
     }
@@ -306,7 +439,8 @@
     $$('[data-ville]').forEach(function (el) { el.textContent = nomVille(el.dataset.ville); });
     $$('[data-ans]').forEach(function (el) { el.textContent = t('ans', { n: el.dataset.ans }); });
     $$('.langues button').forEach(function (b) { b.classList.toggle('actif', b.dataset.l === l); });
-    $('#change').textContent = t('change', { taux: B.change.eur.toLocaleString(l === 'en' ? 'en' : 'fr', { minimumFractionDigits: 4 }), date: B.change.date_txt });
+    var loc = l === 'en' ? 'en' : 'fr', f4 = { minimumFractionDigits: 4 };
+    $('#change').textContent = t('change', { taux: B.change.eur.toLocaleString(loc, f4) + ' ₪ · 1 $ = ' + B.change.usd.toLocaleString(loc, f4), date: B.change.date_txt });
     $('#av-sous').textContent = t('av_s', { pct: B.pct.avocat.toLocaleString(l) });
     $('#co-sous').textContent = t('co_s', { pct: B.pct.courtier.toLocaleString(l) });
     var fs = $('#f-suivant'); if (fs) fs.textContent = etape === 3 ? t('envoyer') : t('suivant');
@@ -320,7 +454,7 @@
       try { if (window.Intl && Intl.DisplayNames) { var noms = new Intl.DisplayNames([l], { type: 'region' });
         $$('#f-indicatif option').forEach(function (op) { try { op.textContent = noms.of(op.dataset.iso) + ' +' + op.value; } catch (e) {} }); } } catch (e) {}
     }
-    ['#c-prix', '#c-emprunt', '#f-budget'].forEach(function (s) { formaterChamp($(s)); });
+    ['#c-prix', '#c-emprunt', '#c-apport', '#f-budget'].forEach(function (s) { formaterChamp($(s)); });
     lireCalc();
   }
 
@@ -334,7 +468,9 @@
     $$('#calc input, #calc select').forEach(function (el) {
       el.addEventListener('input', lireCalc); el.addEventListener('change', lireCalc);
     });
-    ['#c-prix', '#c-emprunt', '#f-budget'].forEach(function (s) {
+    $$('.modes button').forEach(function (b) { b.addEventListener('click', function () { choisirMode(b.dataset.mode); }); });
+    $$('input[name=c-devise], input[name=f-devise]').forEach(function (r) { r.addEventListener('change', function () { choisirDevise(r.value); }); });
+    ['#c-prix', '#c-emprunt', '#c-apport', '#f-budget'].forEach(function (s) {
       $(s).addEventListener('input', function () { formaterChamp(this); });
     });
     $('#c-courtier').addEventListener('change', function () {
@@ -353,7 +489,13 @@
     });
     document.addEventListener('click', function (ev) {
       if (ev.target.closest('#entete nav a')) $('#entete').classList.remove('menu-ouvert');
+      var mv = ev.target.closest('[data-mode-vers]');
+      if (mv) choisirMode(mv.dataset.modeVers);
       var d = ev.target.closest('[data-vers-demande]');
+      if (d && d.hasAttribute('data-depuis-apport') && E.ap) {
+        E.depuisApport = { apport: E.apport, saisi: lireMontant($('#c-apport')), devise: E.devise, profil: E.profil,
+                           revente: E.type === 'ancien', budget: E.ap.prix };
+      }
       if (d) { preremplir(); }
     });
     $$('.langues button').forEach(function (b) { b.addEventListener('click', function () { appliquerLangue(b.dataset.l); }); });
@@ -384,6 +526,8 @@
     var q = new URLSearchParams(location.search);
     var l = (q.get('lang') || 'fr').toLowerCase();
     /* Lien pré-rempli (publicité, message) : ?prix=&ville=&pieces=&statut=&type=&emprunt=&duree= */
+    if (q.get('devise') && SYM[q.get('devise')]) choisirDevise(q.get('devise'));
+    if (q.get('apport')) $('#c-apport').value = q.get('apport');
     if (q.get('prix')) $('#c-prix').value = q.get('prix');
     if (q.get('ville') && $('#c-ville option[value="' + q.get('ville') + '"]')) $('#c-ville').value = q.get('ville');
     if (q.get('pieces')) { var rp = $('#c-pieces-' + q.get('pieces')); if (rp) rp.checked = true; }
@@ -394,6 +538,8 @@
     if (q.get('duree')) { var rd = $('#d-' + q.get('duree')); if (rd) rd.checked = true; }
     if (q.get('etape')) montrerEtape(Math.min(3, Math.max(1, +q.get('etape'))));
     else montrerEtape(1);
+    $('#calc').dataset.mode = q.get('mode') === 'apport' ? 'apport' : 'cout';
     appliquerLangue(TX[l] ? l : 'fr');
+    if (q.get('mode') === 'apport') choisirMode('apport');
   });
 })();
