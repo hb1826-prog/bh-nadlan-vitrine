@@ -69,10 +69,10 @@
   }
   function taillePour(p) { return p <= 2 ? '1-2' : p <= 3 ? '2.5-3' : p <= 4 ? '3.5-4' : '4.5+'; }
 
-  function appelHtml() {
+  function appelHtml(sombre) {
     return '<div class="appel"><p>' + t('appel') + '</p><div class="btns">' +
       '<a class="btn btn-or" href="#demande" data-vers-demande>' + t('appel_btn') + '</a>' +
-      '<a class="btn btn-ligne btn-wa" href="#" data-maquette aria-label="' + t('wa') + '">' + B.icone_wa + '</a></div></div>';
+      '<a class="btn btn-ligne-encre btn-wa" href="#" data-maquette aria-label="' + t('wa') + '">' + B.icone_wa + '</a></div></div>';
   }
 
   /* --- le calcul --- */
@@ -99,12 +99,12 @@
     var r1 = $('#r-frais'), r2 = $('#r-credit'), r3 = $('#r-loyer');
     /* bloc 1 : les frais */
     if (!E.prix) {
-      r1.innerHTML = '<h3>' + t('r1_t') + '</h3><p class="vide">' + t('vide_prix') + '</p>' + appelHtml();
+      r1.innerHTML = '<div class="overline">' + t('calc_over') + '</div><h3>' + t('r1_t') + '</h3><p class="vide">' + t('vide_prix') + '</p>' + appelHtml(false);
     } else {
       var c = calculer();
       var statut = t('st_' + E.profil);
-      var html = '<h3>' + t('r1_t') + '</h3><p class="sous">' + t('r1_sous') + '</p>' +
-        '<table class="lignes"><thead><tr><th></th><th>' + t('col_ht') + '</th><th>' + t('col_ttc') + '</th></tr></thead><tbody>' +
+      var html = '<div class="overline">' + t('calc_over') + '</div><h3>' + t('r1_t') + '</h3><p class="sous">' + t('r1_sous') + '</p>' +
+        '<table class="tab"><thead><tr><th></th><th>' + t('col_ht') + '</th><th>' + t('col_ttc') + '</th></tr></thead><tbody>' +
         ligne(t('acc_t'), (E.type === 'ancien' ? B.pct.acc_ancien : B.pct.acc_neuf).toLocaleString(langue) + ' % HT', c.accHt, c.accTtc);
       if (E.avocat) html += ligne(t('av_t'), '', c.avHt, c.avTtc);
       if (E.courtier) {
@@ -113,10 +113,10 @@
       }
       html += ligne(t('taxe_t'), t('taxe_s', { statut: statut }), c.taxe, c.taxe) +
         ligne(t('total'), '', c.totHt, c.totTtc, true) + '</tbody></table>';
-      r1.innerHTML = html + appelHtml();
+      r1.innerHTML = html + appelHtml(false);
     }
     /* bloc 2 : la mensualité */
-    var h2 = '<h3>' + t('r2_t') + '</h3>';
+    var h2 = '<div class="overline">' + t('l_duree') + '</div><h3>' + t('r2_t') + '</h3>';
     if (E.emprunt) {
       var m = E.emprunt * B.mensualite_par_shekel[E.duree];
       h2 += '<div class="gros">' + shek(m) + '<small>' + t('par_mois') + '</small></div>' +
@@ -125,9 +125,9 @@
     } else {
       h2 += '<p class="vide">' + t('r2_vide') + '</p>';
     }
-    r2.innerHTML = h2 + appelHtml();
+    r2.innerHTML = h2 + appelHtml(true);
     /* bloc 3 : le loyer qui rembourse le crédit */
-    var h3 = '<h3>' + t('r3_t') + '</h3>';
+    var h3 = '<div class="overline">' + t('l_ville') + '</div><h3>' + t('r3_t') + '</h3>';
     var v = villeCbs(E.ville), taille = E.pieces ? taillePour(E.pieces) : null;
     var loyer = (v && taille) ? v.loyers[taille] : null;
     if (!E.ville || !E.pieces) {
@@ -150,7 +150,7 @@
         var pctMin = B.apport_min_pct[E.profil];
         var mini = E.prix * pctMin / 100;
         if (apport < mini) {
-          h3 += '<p class="note" style="color:rgba(250,247,241,.85)">' +
+          h3 += '<p class="note fort">' +
             t('r3_banque', { pct: pctMin, montant: deux(Math.round(mini / 1000) * 1000) }) + '</p>';
         }
         h3 += '<p class="note">' + t('r3_frais') + '</p>';
@@ -159,7 +159,7 @@
       }
       h3 += '<p class="note">' + t('r3_source', { trimestre: texteTrimestre(), n: E.duree }) + '</p>';
     }
-    r3.innerHTML = h3 + appelHtml();
+    r3.innerHTML = h3 + appelHtml(true);
   }
 
   /* --- lecture du calculateur --- */
@@ -183,7 +183,7 @@
   var etape = 1;
   function montrerEtape(n) {
     etape = n;
-    $$('.etape').forEach(function (el) { el.classList.toggle('cache', +el.dataset.etape !== n); });
+    $$('.pas').forEach(function (el) { el.classList.toggle('cache', +el.dataset.pas !== n); });
     $$('.progres li').forEach(function (li, i) {
       li.classList.toggle('actif', i + 1 === n);
       li.classList.toggle('fait', i + 1 < n);
@@ -262,7 +262,7 @@
       if (this.checked && !lireMontant($('#c-emprunt'))) $('#c-emprunt').focus();
     });
     $('#f-ville').addEventListener('change', function () {
-      $('#f-ville-autre').closest('.champ').classList.toggle('cache', this.value !== 'autre');
+      $('#f-ville-autre-l').classList.toggle('cache', this.value !== 'autre');
     });
     $('#f-suivant').addEventListener('click', suivant);
     $('#f-retour').addEventListener('click', function () { montrerEtape(Math.max(1, etape - 1)); });
@@ -280,6 +280,22 @@
       new IntersectionObserver(function (es) {
         es.forEach(function (e) { barre.classList.toggle('masquee', e.isIntersecting); });
       }, { threshold: 0.05 }).observe($('#demande'));
+    }
+    /* Les comportements de la refonte, à l'identique : en-tête qui devient plein
+       au défilement, trois images du hero qui se fondent, blocs qui apparaissent. */
+    var ent = $('#entete');
+    function majEntete() { ent.classList.toggle('solide', window.scrollY > 60); }
+    addEventListener('scroll', majEntete, { passive: true }); majEntete();
+    if (location.search.indexOf('capture') > -1) {
+      document.documentElement.classList.add('capture');
+      $$('.apparait').forEach(function (n) { n.classList.add('vu'); });
+    } else if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('vu'); io.unobserve(x.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+      $$('.apparait').forEach(function (n) { io.observe(n); });
+    } else { $$('.apparait').forEach(function (n) { n.classList.add('vu'); }); }
+    var dia = $$('.hero .diapo'), pts = $$('.hero .points i'), di = 0;
+    if (dia.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setInterval(function () { dia[di].classList.remove('on'); pts[di] && pts[di].classList.remove('on'); di = (di + 1) % dia.length; dia[di].classList.add('on'); pts[di] && pts[di].classList.add('on'); }, 7000);
     }
     var q = new URLSearchParams(location.search);
     var l = (q.get('lang') || 'fr').toLowerCase();
