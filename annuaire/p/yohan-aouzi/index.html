@@ -7912,7 +7912,21 @@ function pageTexte(cle) {
   const page = PAGES[cle];
   if (!page) { location.hash = '#/'; return; }
   const L = DONNEES.legal || {};
-  const brut = cle === 'qui-sommes-nous' ? quiSommesNous() : page.corps;
+  let brut = cle === 'qui-sommes-nous' ? quiSommesNous() : page.corps;
+  // Domaine neutre : l'editeur est le nom du domaine, rien d'autre (ni
+  // statut, ni numero, ni adresse, ni contact) ; les droits des visiteurs
+  // passent par le formulaire de la page.
+  if (DONNEES.editeur_neutre) {
+    if (cle === 'informations-legales') {
+      brut = brut
+        .replace(/<p><b>\{NOM\}<\/b>[\s\S]*?\{ADRESSE\}<br>/, '<p><b>{NOM}</b><br>')
+        .replace(/<br>\s*[^<]*<a href="mailto:\{MAIL_ED\}">[\s\S]*?WhatsApp<\/a><\/p>/, '</p>');
+    }
+    if (cle === 'donnees-personnelles') {
+      brut = brut.replace(/<a href="mailto:\{MAIL\}">[\s\S]*?<\/a>\s*[^<]*<a href="https:\/\/wa\.me\/\{TEL\}">[\s\S]*?<\/a>\./,
+        `<a href="#/nous-contacter">${T('Nous contacter')}</a>.`);
+    }
+  }
   const corps = brut
     .split('{NOM}').join(esc(L.nom || ''))
     .split('{MARQUE}').join(esc(L.marque || ''))
