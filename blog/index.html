@@ -1,4 +1,5 @@
-<!doctype html><html lang=fr><head><meta charset=utf-8>
+<!doctype html>
+<html lang=fr><head><meta charset=utf-8>
 <!--bh-shabbat--><style>
 .bhs-voile{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;
  justify-content:center;padding:24px 16px;overflow:auto;color:#F5EFE2;text-align:center;
@@ -41,12 +42,12 @@
 @keyframes bhsMonter{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.bhs-flamme,.bhs-halo,.bhs-voile,.bhs-tov{animation:none}}
 </style><script>(function(){
-var BASE="https://espace.bh-nadlan.com",T={"fr": {"locale": "fr-FR", "shabbat": "Le site ne fonctionne pas pendant Shabbat.", "fete": "Le site ne fonctionne pas pendant la fête.", "revenir": "Merci de revenir à partir de {quand} (heure de chez vous).", "merci": "Nous vous remercions pour votre compréhension.", "tov": "Shavoua tov !", "tov_fete": "Bonne semaine !", "fini": "Shabbat est terminé. Dites-nous ce que vous vouliez, nous vous répondons avec plaisir.", "fini_fete": "La fête est terminée. Dites-nous ce que vous vouliez, nous vous répondons avec plaisir.", "ecrire": "Nous écrire", "fermer": "Fermer"}, "en": {"locale": "en-GB", "shabbat": "This website is closed during Shabbat.", "fete": "This website is closed during the holiday.", "revenir": "Please come back from {quand} (your local time).", "merci": "Thank you for your understanding.", "tov": "Shavua tov!", "tov_fete": "Have a good week!", "fini": "Shabbat is over. Tell us what you were looking for, we will be happy to help.", "fini_fete": "The holiday is over. Tell us what you were looking for, we will be happy to help.", "ecrire": "Write to us", "fermer": "Close"}, "he": {"locale": "he-IL", "shabbat": "האתר אינו פעיל בשבת.", "fete": "האתר אינו פעיל בחג.", "revenir": "נשמח לראותכם שוב החל מ{quand} (לפי השעה אצלכם).", "merci": "תודה על ההבנה.", "tov": "שבוע טוב!", "tov_fete": "שבוע טוב!", "fini": "השבת יצאה. ספרו לנו מה חיפשתם, נשמח לעזור.", "fini_fete": "החג הסתיים. ספרו לנו מה חיפשתם, נשמח לעזור.", "ecrire": "כתבו לנו", "fermer": "סגירה"}, "es": {"locale": "es-ES", "shabbat": "El sitio no funciona durante Shabat.", "fete": "El sitio no funciona durante la fiesta.", "revenir": "Vuelva a partir del {quand} (hora local).", "merci": "Le agradecemos su comprensión.", "tov": "¡Shavúa tov!", "tov_fete": "¡Buena semana!", "fini": "Shabat ha terminado. Díganos qué buscaba, le responderemos con gusto.", "fini_fete": "La fiesta ha terminado. Díganos qué buscaba, le responderemos con gusto.", "ecrire": "Escribirnos", "fermer": "Cerrar"}, "pt": {"locale": "pt-PT", "shabbat": "O site não funciona durante o Shabat.", "fete": "O site não funciona durante a festa.", "revenir": "Volte a partir de {quand} (hora local).", "merci": "Agradecemos a sua compreensão.", "tov": "Shavua tov!", "tov_fete": "Boa semana!", "fini": "O Shabat terminou. Diga-nos o que procurava, teremos todo o gosto em ajudar.", "fini_fete": "A festa terminou. Diga-nos o que procurava, teremos todo o gosto em ajudar.", "ecrire": "Escrever-nos", "fermer": "Fechar"}, "ru": {"locale": "ru-RU", "shabbat": "Сайт не работает в Шаббат.", "fete": "Сайт не работает во время праздника.", "revenir": "Пожалуйста, возвращайтесь после {quand} (по вашему времени).", "merci": "Благодарим за понимание.", "tov": "Шавуа тов!", "tov_fete": "Хорошей недели!", "fini": "Шаббат закончился. Расскажите, что вы искали, — мы с радостью ответим.", "fini_fete": "Праздник закончился. Расскажите, что вы искали, — мы с радостью ответим.", "ecrire": "Написать нам", "fermer": "Закрыть"}},CHALLAH="<svg class=bhs-challah viewBox=\"0 0 220 90\" aria-hidden=true><defs><radialGradient id=bhsPain cx=.4 cy=.3 r=.8><stop offset=0 stop-color=#F6CF8A /><stop offset=.55 stop-color=#CC8433 /><stop offset=1 stop-color=#8A4E1C /></radialGradient></defs><ellipse cx=108 cy=80 rx=96 ry=7 fill=#000 opacity=.35 /><g fill=url(#bhsPain) stroke=#7A4316 stroke-width=1.1><ellipse cx=30 cy=44 rx=15 ry=11 transform=\"rotate(-32 30 44)\" /><ellipse cx=30 cy=56 rx=15 ry=11 transform=\"rotate(32 30 56)\" /><ellipse cx=52 cy=44 rx=19 ry=14 transform=\"rotate(32 52 44)\" /><ellipse cx=52 cy=56 rx=19 ry=14 transform=\"rotate(-32 52 56)\" /><ellipse cx=74 cy=44 rx=22 ry=16 transform=\"rotate(-32 74 44)\" /><ellipse cx=74 cy=56 rx=22 ry=16 transform=\"rotate(32 74 56)\" /><ellipse cx=96 cy=44 rx=24 ry=18 transform=\"rotate(32 96 44)\" /><ellipse cx=96 cy=56 rx=24 ry=18 transform=\"rotate(-32 96 56)\" /><ellipse cx=118 cy=44 rx=24 ry=18 transform=\"rotate(-32 118 44)\" /><ellipse cx=118 cy=56 rx=24 ry=18 transform=\"rotate(32 118 56)\" /><ellipse cx=140 cy=44 rx=22 ry=16 transform=\"rotate(32 140 44)\" /><ellipse cx=140 cy=56 rx=22 ry=16 transform=\"rotate(-32 140 56)\" /><ellipse cx=162 cy=44 rx=19 ry=14 transform=\"rotate(-32 162 44)\" /><ellipse cx=162 cy=56 rx=19 ry=14 transform=\"rotate(32 162 56)\" /><ellipse cx=184 cy=44 rx=15 ry=11 transform=\"rotate(32 184 44)\" /><ellipse cx=184 cy=56 rx=15 ry=11 transform=\"rotate(-32 184 56)\" /></g><g fill=#FFF4DC opacity=.9><ellipse cx=122 cy=36 rx=1.6 ry=1 transform=\"rotate(-33 122 36)\" /><ellipse cx=141 cy=33 rx=1.6 ry=1 transform=\"rotate(39 141 33)\" /><ellipse cx=58 cy=49 rx=1.6 ry=1 transform=\"rotate(-14 58 49)\" /><ellipse cx=64 cy=43 rx=1.6 ry=1 transform=\"rotate(23 64 43)\" /><ellipse cx=54 cy=48 rx=1.6 ry=1 transform=\"rotate(28 54 48)\" /><ellipse cx=94 cy=33 rx=1.6 ry=1 transform=\"rotate(14 94 33)\" /><ellipse cx=62 cy=45 rx=1.6 ry=1 transform=\"rotate(0 62 45)\" /><ellipse cx=147 cy=34 rx=1.6 ry=1 transform=\"rotate(19 147 34)\" /><ellipse cx=101 cy=34 rx=1.6 ry=1 transform=\"rotate(34 101 34)\" /><ellipse cx=148 cy=33 rx=1.6 ry=1 transform=\"rotate(18 148 33)\" /><ellipse cx=71 cy=39 rx=1.6 ry=1 transform=\"rotate(6 71 39)\" /><ellipse cx=55 cy=50 rx=1.6 ry=1 transform=\"rotate(-2 55 50)\" /><ellipse cx=141 cy=33 rx=1.6 ry=1 transform=\"rotate(-9 141 33)\" /><ellipse cx=96 cy=33 rx=1.6 ry=1 transform=\"rotate(-17 96 33)\" /><ellipse cx=74 cy=41 rx=1.6 ry=1 transform=\"rotate(-9 74 41)\" /><ellipse cx=147 cy=36 rx=1.6 ry=1 transform=\"rotate(-30 147 36)\" /><ellipse cx=178 cy=35 rx=1.6 ry=1 transform=\"rotate(33 178 35)\" /><ellipse cx=118 cy=49 rx=1.6 ry=1 transform=\"rotate(-2 118 49)\" /><ellipse cx=86 cy=35 rx=1.6 ry=1 transform=\"rotate(27 86 35)\" /><ellipse cx=88 cy=43 rx=1.6 ry=1 transform=\"rotate(23 88 43)\" /><ellipse cx=64 cy=49 rx=1.6 ry=1 transform=\"rotate(3 64 49)\" /><ellipse cx=56 cy=50 rx=1.6 ry=1 transform=\"rotate(17 56 50)\" /></g></svg>",CLE='bh-shabbat-reprise';
+var BASE="https://espace.bh-nadlan.com",T={"fr": {"locale": "fr-FR", "shabbat": "Le site ne fonctionne pas pendant Shabbat.", "fete": "Le site ne fonctionne pas pendant la fête.", "revenir": "Merci de revenir à partir de {quand} (heure de chez vous).", "merci": "Nous vous remercions pour votre compréhension.", "tov": "Shavoua tov !", "tov_fete": "Bonne semaine !", "fini": "Shabbat est terminé. Dites-nous ce que vous vouliez, nous vous répondons avec plaisir.", "fini_fete": "La fête est terminée. Dites-nous ce que vous vouliez, nous vous répondons avec plaisir.", "ecrire": "Nous écrire", "fermer": "Fermer"}, "en": {"locale": "en-US", "shabbat": "This website is closed during Shabbat.", "fete": "This website is closed during the holiday.", "revenir": "Please come back from {quand} (your local time).", "merci": "Thank you for your understanding.", "tov": "Shavua tov!", "tov_fete": "Have a good week!", "fini": "Shabbat is over. Tell us what you were looking for, we will be happy to help.", "fini_fete": "The holiday is over. Tell us what you were looking for, we will be happy to help.", "ecrire": "Write to us", "fermer": "Close"}, "he": {"locale": "he-IL", "shabbat": "האתר אינו פעיל בשבת.", "fete": "האתר אינו פעיל בחג.", "revenir": "נשמח לראותכם שוב החל מ{quand} (לפי השעה אצלכם).", "merci": "תודה על ההבנה.", "tov": "שבוע טוב!", "tov_fete": "שבוע טוב!", "fini": "השבת יצאה. ספרו לנו מה חיפשתם, נשמח לעזור.", "fini_fete": "החג הסתיים. ספרו לנו מה חיפשתם, נשמח לעזור.", "ecrire": "כתבו לנו", "fermer": "סגירה"}, "es": {"locale": "es-ES", "shabbat": "El sitio no funciona durante Shabat.", "fete": "El sitio no funciona durante la fiesta.", "revenir": "Vuelva a partir del {quand} (hora local).", "merci": "Le agradecemos su comprensión.", "tov": "¡Shavúa tov!", "tov_fete": "¡Buena semana!", "fini": "Shabat ha terminado. Díganos qué buscaba, le responderemos con gusto.", "fini_fete": "La fiesta ha terminado. Díganos qué buscaba, le responderemos con gusto.", "ecrire": "Escribirnos", "fermer": "Cerrar"}, "pt": {"locale": "pt-BR", "shabbat": "O site não funciona durante o Shabat.", "fete": "O site não funciona durante a festa.", "revenir": "Volte a partir de {quand} (hora local).", "merci": "Agradecemos a sua compreensão.", "tov": "Shavua tov!", "tov_fete": "Boa semana!", "fini": "O Shabat terminou. Diga-nos o que procurava, teremos todo o gosto em ajudar.", "fini_fete": "A festa terminou. Diga-nos o que procurava, teremos todo o gosto em ajudar.", "ecrire": "Escrever-nos", "fermer": "Fechar"}, "ru": {"locale": "ru-RU", "shabbat": "Сайт не работает в Шаббат.", "fete": "Сайт не работает во время праздника.", "revenir": "Пожалуйста, возвращайтесь после {quand} (по вашему времени).", "merci": "Благодарим за понимание.", "tov": "Шавуа тов!", "tov_fete": "Хорошей недели!", "fini": "Шаббат закончился. Расскажите, что вы искали, — мы с радостью ответим.", "fini_fete": "Праздник закончился. Расскажите, что вы искали, — мы с радостью ответим.", "ecrire": "Написать нам", "fermer": "Закрыть"}},CHALLAH="<svg class=bhs-challah viewBox=\"0 0 220 90\" aria-hidden=true><defs><radialGradient id=bhsPain cx=.4 cy=.3 r=.8><stop offset=0 stop-color=#F6CF8A /><stop offset=.55 stop-color=#CC8433 /><stop offset=1 stop-color=#8A4E1C /></radialGradient></defs><ellipse cx=108 cy=80 rx=96 ry=7 fill=#000 opacity=.35 /><g fill=url(#bhsPain) stroke=#7A4316 stroke-width=1.1><ellipse cx=30 cy=44 rx=15 ry=11 transform=\"rotate(-32 30 44)\" /><ellipse cx=30 cy=56 rx=15 ry=11 transform=\"rotate(32 30 56)\" /><ellipse cx=52 cy=44 rx=19 ry=14 transform=\"rotate(32 52 44)\" /><ellipse cx=52 cy=56 rx=19 ry=14 transform=\"rotate(-32 52 56)\" /><ellipse cx=74 cy=44 rx=22 ry=16 transform=\"rotate(-32 74 44)\" /><ellipse cx=74 cy=56 rx=22 ry=16 transform=\"rotate(32 74 56)\" /><ellipse cx=96 cy=44 rx=24 ry=18 transform=\"rotate(32 96 44)\" /><ellipse cx=96 cy=56 rx=24 ry=18 transform=\"rotate(-32 96 56)\" /><ellipse cx=118 cy=44 rx=24 ry=18 transform=\"rotate(-32 118 44)\" /><ellipse cx=118 cy=56 rx=24 ry=18 transform=\"rotate(32 118 56)\" /><ellipse cx=140 cy=44 rx=22 ry=16 transform=\"rotate(32 140 44)\" /><ellipse cx=140 cy=56 rx=22 ry=16 transform=\"rotate(-32 140 56)\" /><ellipse cx=162 cy=44 rx=19 ry=14 transform=\"rotate(-32 162 44)\" /><ellipse cx=162 cy=56 rx=19 ry=14 transform=\"rotate(32 162 56)\" /><ellipse cx=184 cy=44 rx=15 ry=11 transform=\"rotate(32 184 44)\" /><ellipse cx=184 cy=56 rx=15 ry=11 transform=\"rotate(-32 184 56)\" /></g><g fill=#FFF4DC opacity=.9><ellipse cx=122 cy=36 rx=1.6 ry=1 transform=\"rotate(-33 122 36)\" /><ellipse cx=141 cy=33 rx=1.6 ry=1 transform=\"rotate(39 141 33)\" /><ellipse cx=58 cy=49 rx=1.6 ry=1 transform=\"rotate(-14 58 49)\" /><ellipse cx=64 cy=43 rx=1.6 ry=1 transform=\"rotate(23 64 43)\" /><ellipse cx=54 cy=48 rx=1.6 ry=1 transform=\"rotate(28 54 48)\" /><ellipse cx=94 cy=33 rx=1.6 ry=1 transform=\"rotate(14 94 33)\" /><ellipse cx=62 cy=45 rx=1.6 ry=1 transform=\"rotate(0 62 45)\" /><ellipse cx=147 cy=34 rx=1.6 ry=1 transform=\"rotate(19 147 34)\" /><ellipse cx=101 cy=34 rx=1.6 ry=1 transform=\"rotate(34 101 34)\" /><ellipse cx=148 cy=33 rx=1.6 ry=1 transform=\"rotate(18 148 33)\" /><ellipse cx=71 cy=39 rx=1.6 ry=1 transform=\"rotate(6 71 39)\" /><ellipse cx=55 cy=50 rx=1.6 ry=1 transform=\"rotate(-2 55 50)\" /><ellipse cx=141 cy=33 rx=1.6 ry=1 transform=\"rotate(-9 141 33)\" /><ellipse cx=96 cy=33 rx=1.6 ry=1 transform=\"rotate(-17 96 33)\" /><ellipse cx=74 cy=41 rx=1.6 ry=1 transform=\"rotate(-9 74 41)\" /><ellipse cx=147 cy=36 rx=1.6 ry=1 transform=\"rotate(-30 147 36)\" /><ellipse cx=178 cy=35 rx=1.6 ry=1 transform=\"rotate(33 178 35)\" /><ellipse cx=118 cy=49 rx=1.6 ry=1 transform=\"rotate(-2 118 49)\" /><ellipse cx=86 cy=35 rx=1.6 ry=1 transform=\"rotate(27 86 35)\" /><ellipse cx=88 cy=43 rx=1.6 ry=1 transform=\"rotate(23 88 43)\" /><ellipse cx=64 cy=49 rx=1.6 ry=1 transform=\"rotate(3 64 49)\" /><ellipse cx=56 cy=50 rx=1.6 ry=1 transform=\"rotate(17 56 50)\" /></g></svg>",CLE='bh-shabbat-reprise';
 var L=(document.documentElement.getAttribute('lang')||'fr').slice(0,2).toLowerCase();if(!T[L])L='fr';
 var t=T[L],voile=null,minuterie=null,signale=false;
 function lire(){try{return JSON.parse(localStorage.getItem(CLE)||'null');}catch(e){return null;}}
 function garder(v){try{if(v)localStorage.setItem(CLE,JSON.stringify(v));else localStorage.removeItem(CLE);}catch(e){}}
-function quand(ms){try{return new Intl.DateTimeFormat(t.locale,{weekday:'long',hour:'2-digit',minute:'2-digit'}).format(new Date(ms));}
+function quand(ms){try{return new Intl.DateTimeFormat(t.locale,{weekday:'long',hour:L==='en'?'numeric':'2-digit',minute:'2-digit'}).format(new Date(ms));}
  catch(e){return new Date(ms).toLocaleString();}}
 function corps(f){if(document.body)f();else document.addEventListener('DOMContentLoaded',f);}
 function figer(oui){var e=document.body.children;for(var i=0;i<e.length;i++){if(e[i]===voile)continue;
@@ -85,7 +86,7 @@ function bienvenue(fete){corps(function(){
  x.onclick=function(){c.remove();};
  var e=c.querySelector('.bhs-ecrire');e.textContent=t.ecrire;
  e.onclick=function(){c.remove();if(window.eliOuvrir){window.eliOuvrir(true);}
-  else{location.href='/'+(L==='fr'?'':L+'/')+'#/eli';}};
+  else{location.href=(L==='fr'?'/':'/annuaire/'+L+'/')+'#/eli';}};
  document.body.appendChild(c);});}
 function ouvrir(){
  if(voile){figer(false);voile.remove();voile=null;}
@@ -103,4 +104,423 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden)veri
 <link rel=icon href="../favicon.ico?v=c8366042" sizes="any">
 <link rel=icon type="image/png" sizes="32x32" href="../favicon-32.png?v=c8366042">
 <link rel=apple-touch-icon sizes="180x180" href="../icone-180.png?v=c8366042">
-<meta name=robots content=noindex><link rel=canonical href='https://bh-nadlan.com/#/blog'><meta http-equiv=refresh content='0;url=/#/blog'><script>location.replace('/#/blog')</script><title>Le Mag BH Nadlan</title></head><body><p><a href='/#/blog'>Le Mag BH Nadlan</a></p></body></html>
+
+<meta name=viewport content="width=device-width,initial-scale=1">
+<meta name=color-scheme content="light">
+<title>Le Mag : l'actualité de l'immobilier en Israël · BH Nadlan</title>
+<meta name=description content="Prix, taux, crédit, taxe d'acquisition, acheteurs étrangers : les articles du Mag BH Nadlan pour préparer l'achat d'un appartement neuf en Israël.">
+<link rel=canonical href="https://bh-nadlan.com/blog/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BH Nadlan">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Le Mag : l&#x27;actualité de l&#x27;immobilier en Israël · BH Nadlan">
+<meta property="og:description" content="Prix, taux, crédit, taxe d&#x27;acquisition, acheteurs étrangers : les articles du Mag BH Nadlan pour préparer l&#x27;achat d&#x27;un appartement neuf en Israël.">
+<meta property="og:url" content="https://bh-nadlan.com/blog/">
+<meta property="og:image" content="https://bh-nadlan.com/annuaire/img/og-bh-nadlan.png">
+<meta property="og:image:secure_url" content="https://bh-nadlan.com/annuaire/img/og-bh-nadlan.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo BH Nadlan, L’immobilier autrement">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Le Mag : l&#x27;actualité de l&#x27;immobilier en Israël · BH Nadlan">
+<meta name="twitter:description" content="Prix, taux, crédit, taxe d&#x27;acquisition, acheteurs étrangers : les articles du Mag BH Nadlan pour préparer l&#x27;achat d&#x27;un appartement neuf en Israël.">
+<meta name="twitter:image" content="https://bh-nadlan.com/annuaire/img/og-bh-nadlan.png">
+<style>@font-face{font-family:'Cormorant';src:url('/annuaire/charte/cormorant-latin.woff2') format('woff2');font-weight:300 700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Cormorant';src:url('/annuaire/charte/cormorant-latin-ext.woff2') format('woff2');font-weight:300 700;font-display:swap;unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Cormorant';src:url('/annuaire/charte/cormorant-cyrillic.woff2') format('woff2');font-weight:300 700;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:'Cormorant';font-style:italic;src:url('/annuaire/charte/cormorant-italic-latin.woff2') format('woff2');font-weight:300 700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Frank Ruhl';src:url('/annuaire/charte/frank-ruhl-hebrew.woff2') format('woff2');font-weight:300 900;font-display:swap;unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+:root{
+  --fond:#FAF7F1;
+  --surface:#FFFFFF;
+  --creux:#F2ECE1;
+  --encre:#0F172A;
+  --encre-2:#333B4D;
+  --gris:#5A6172;
+  --gris-doux:#6A7284;
+  --trait:#E7E2D8;
+  --trait-doux:#F1EDE4;
+  --surface-haute:#FFFDF8;
+  --action:#0F172A;
+  --action-vive:#1E293B;
+  --action-lavis:#F2ECE1;
+  --action-trait:#D9D2C4;
+  --bouton:#0F172A;
+  --bouton-vif:#1E293B;
+  --bouton-texte:#FAF7F1;
+  --bouton-sombre:#C9A227;
+  --bouton-sombre-vif:#D8B23A;
+  --bouton-sombre-texte:#0F172A;
+  --or:#C9A227;
+  --or-clair:#DFBF52;
+  --or-fonce:#A6821A;
+  --or-lavis:#FBF5E4;
+  --or-texte:#7A6013;
+  --or-trait:#E6D9B0;
+  --ok:#0B6E4F;
+  --ok-lavis:#E9F7F0;
+  --ok-trait:#B7E3CD;
+  --alerte:#B4321F;
+  --alerte-lavis:#FDF0ED;
+  --alerte-trait:#F5C9C0;
+  --sable:#F2ECE1;
+  --police:'Rubik', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --serif:'Cormorant','Frank Ruhl',Georgia,'Times New Roman',serif;
+  color-scheme:light;
+}
+html[dir=rtl]{--serif:'Frank Ruhl','Cormorant',Georgia,serif}
+
+@font-face{font-family:'Rubik';src:url('/annuaire/rubik.woff2') format('woff2');
+ font-weight:300 900;font-style:normal;font-display:swap}
+:root{--fond-2:#F2ECE1;--carte:#FFFFFF}
+*{box-sizing:border-box}
+html{color-scheme:light}
+body{margin:0;background:var(--fond);color:var(--encre);font-weight:300;
+ font-family:'Rubik',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+ -webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
+b,strong{font-weight:500}
+a{color:var(--encre)}
+.haut{display:flex;align-items:center;justify-content:space-between;gap:12px;
+ max-width:1080px;margin:0 auto;padding:18px 20px;border-bottom:1px solid var(--trait)}
+.haut .logo{display:block;color:var(--encre);line-height:0}
+.haut .logo svg{display:block;height:40px;width:auto}
+.haut .logo img{display:block;height:64px;width:auto;background:#FFFFFF}
+article h2{font-family:var(--serif);font-weight:400;font-size:27px;line-height:1.2;margin:38px 0 14px;color:var(--encre)}
+article ul{margin:0 0 22px;padding-inline-start:22px}
+article li{font-size:18px;line-height:1.7;margin:0 0 8px;color:var(--encre-2)}
+article li::marker{color:var(--or)}
+.haut a.site{font-size:12px;font-weight:400;letter-spacing:.2em;text-transform:uppercase;
+ text-decoration:none;color:var(--encre)}
+main{max-width:760px;margin:0 auto;padding:8px 20px 80px}
+.fil{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gris);margin:28px 0 22px}
+.fil a{color:var(--gris);text-decoration:none}
+h1{font-family:var(--serif);font-weight:400;font-size:36px;line-height:1.1;margin:0 0 14px;
+ color:var(--encre);letter-spacing:-.005em;font-variant-numeric:lining-nums}
+.date{font-size:13px;color:var(--gris);margin:0 0 28px;padding-bottom:18px;
+ border-bottom:1px solid var(--trait);position:relative}
+.date::after{content:"";position:absolute;left:0;bottom:-1px;width:36px;height:1px;background:var(--or)}
+.photo{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;
+ border-radius:0;margin:0 0 30px;background:var(--fond-2)}
+article p{font-size:18px;line-height:1.8;margin:0 0 20px;color:var(--encre-2)}
+.offre{margin:48px 0 0;padding:32px 28px;background:var(--fond-2);
+ border:0;border-top:2px solid var(--or);border-radius:0}
+.offre h2{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.15;margin:0 0 10px;color:var(--encre)}
+.offre p{font-size:16px;line-height:1.7;margin:0 0 22px;color:var(--encre-2)}
+.boutons{display:flex;flex-wrap:wrap;gap:10px}
+.bouton{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+ min-height:54px;padding:0 24px;border-radius:0;font-size:13px;letter-spacing:.14em;
+ text-transform:uppercase;font-weight:500;text-decoration:none;flex:1 1 220px;text-align:center}
+.bouton.simul{background:var(--action);color:var(--fond)}
+.bouton.simul:hover{background:var(--action-vive)}
+.bouton.wa{background:transparent;color:var(--encre);border:1px solid var(--encre)}
+.bas{max-width:1080px;margin:0 auto;padding:22px 20px 44px;font-size:13px;
+ color:var(--gris);border-top:1px solid var(--trait);text-align:center}
+.bas a{color:var(--gris)}
+@media (min-width:700px){h1{font-size:50px}}
+
+.mag-intro{font-size:18px;line-height:1.7;color:var(--encre-2);margin:0 0 8px}
+.mag h2{font-family:var(--serif);font-weight:400;font-size:27px;line-height:1.2;
+ margin:44px 0 6px;color:var(--encre);text-transform:capitalize}
+.mag ul{list-style:none;margin:0;padding:0}
+.mag li{padding:14px 0;border-bottom:1px solid var(--trait)}
+.mag li a{display:block;font-size:17px;line-height:1.45;font-weight:400;
+ text-decoration:none;color:var(--encre)}
+.mag li a:hover{text-decoration:underline;text-underline-offset:3px}
+.mag li span{display:block;font-size:13px;color:var(--gris);margin-top:4px}
+.mag .boutons{margin-top:44px}
+</style>
+<script>
+window.bhPixelInit=function(){
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','3820890624762303');fbq('track','PageView');
+};
+if(true) window.bhPixelInit();
+</script>
+<script>
+window.BH_ADS_CONVERSION='AW-18507495474/7gu2CMfgv5kdELLwh_lE';
+(function(){if(!window.gtag){var s=document.createElement('script');s.async=true;
+s.src='https://www.googletagmanager.com/gtag/js?id=AW-18507495474';document.head.appendChild(s);
+window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};
+gtag('js',new Date());}gtag('config','AW-18507495474');})();
+</script>
+</head><body>
+<header class=haut>
+ <a class=logo href="https://bh-nadlan.com/" data-site aria-label="BH Nadlan"><img src="/annuaire/img/logo-officiel.png" alt="BH Nadlan, l’immobilier autrement" width="64" height="64"></a>
+ <a class=site href="https://bh-nadlan.com/" data-site>Les programmes neufs</a>
+</header>
+<main class=mag>
+ <p class=fil><a href="https://bh-nadlan.com/" data-site>Programmes neufs</a> › Le Mag</p>
+ <h1>Le Mag</h1>
+ <p class=mag-intro>Prix, taux, crédit, taxe d'acquisition : ce qui change pour
+ l'achat d'un appartement neuf en Israël, expliqué simplement.</p>
+  <h2>décembre 2026</h2>
+  <ul>
+   <li><a href="https://bh-nadlan.com/blog/immobilier-en-israel-les-prix-reculent-legerement/">Immobilier en Israël : les prix reculent légèrement, les acheteurs étrangers restent présents</a><span>13/12/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/immobilier-en-israel-moins-de-ventes-mais-des-prets-toujours/">Immobilier en Israël : moins de ventes, mais des prêts toujours plus nombreux</a><span>13/12/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/chantiers-en-israel-faillites-main-d-oeuvre-et-couts/">Chantiers en Israël : faillites, main-d’œuvre et coûts, ce que cela change pour un achat sur plan</a><span>13/12/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/acheteurs-etrangers-en-israel-54-des-achats-se-font/">Acheteurs étrangers en Israël : 54 % des achats se font à Jérusalem, et les Français sont le deuxième groupe</a><span>12/12/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/immobilier-en-israel-moins-d-acheteurs-mais-toujours/">Immobilier en Israël : moins d’acheteurs, mais toujours plus de prêts hypothécaires</a><span>11/12/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/banque-d-israel-le-taux-reste-a-3-25-ce-que-cela-change/">Banque d’Israël : le taux reste à 3,25 %, ce que cela change pour votre financement</a><span>11/12/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/credits-immobiliers-en-israel-un-pret-moyen-de-1-082-million/">Crédits immobiliers en Israël : un prêt moyen de 1,082 million de shekels en octobre</a><span>10/12/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/immobilier-en-israel-les-prix-reculent-legerement-et-17/">Immobilier en Israël : les prix reculent légèrement, et 17 % des acheteurs étrangers sont français</a><span>10/12/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/immobilier-en-israel-parmi-les-huit-pays-ou-les-prix/">Immobilier en Israël : parmi les huit pays où les prix reculent le plus, et ce que cela change pour un acheteur</a><span>10/12/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/acheteurs-etrangers-en-israel-les-francais-pesent-17/">Acheteurs étrangers en Israël : les Français pèsent 17 % des achats, et Jérusalem attire plus de la moitié</a><span>09/12/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/taux-a-3-25-en-israel-moins-d-acheteurs-mais-toujours/">Taux à 3,25 % en Israël : moins d&#x27;acheteurs, mais toujours plus de prêts immobiliers</a><span>09/12/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/prix-des-logements-en-israel-legere-baisse-nationale/">Prix des logements en Israël : légère baisse nationale, Jérusalem reste stable</a><span>09/12/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/prets-hypothecaires-en-israel-1-082-million-de-shekels/">Prêts hypothécaires en Israël : 1,082 million de shekels en moyenne en octobre, ce que cela change pour un acheteur</a><span>08/12/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/acheteurs-etrangers-en-israel-154-appartements-en-septembre-3/">Acheteurs étrangers en Israël : 154 appartements en septembre, dont 17 % par des Français</a><span>08/12/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/marche-immobilier-israelien-21-750-logements-vendus/">Marché immobilier israélien : 21.750 logements vendus au troisième trimestre 2026, et un stock neuf proche de 85.000</a><span>08/12/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/acheteurs-etrangers-en-israel-154-appartements-en-septembre-2/">Acheteurs étrangers en Israël : 154 appartements en septembre, dont 54 % à Jérusalem</a><span>07/12/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/immobilier-en-israel-des-prix-en-leger-recul-et-un-taux/">Immobilier en Israël : des prix en léger recul et un taux directeur à 3,25 %</a><span>07/12/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/construction-en-israel-78-000-chantiers-lances-pour-60-000/">Construction en Israël : 78.000 chantiers lancés pour 60.000 à 65.000 logements demandés, ce que cela change pour un acheteur</a><span>07/12/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/immobilier-en-israel-moins-d-acheteurs-mais-plus-de-prets/">Immobilier en Israël : moins d’acheteurs, mais plus de prêts hypothécaires</a><span>06/12/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/banque-d-israel-taux-maintenu-a-3-25-ce-que-cela-change-3/">Banque d’Israël : taux maintenu à 3,25 %, ce que cela change pour un acheteur</a><span>06/12/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/logements-neufs-invendus-en-israel-85-080-unites-ce-que-cela/">Logements neufs invendus en Israël : 85.080 unités, ce que cela change pour un acheteur</a><span>06/12/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/constructions-de-logements-en-israel-un-recul-annonce/">Constructions de logements en Israël : un recul annoncé pour 2026 et 2027, ce que cela change pour un acheteur</a><span>05/12/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/taux-directeur-maintenu-a-3-25-ce-que-la-decision/">Taux directeur maintenu à 3,25 % : ce que la décision de la Banque d’Israël change pour un acheteur francophone</a><span>04/12/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/immobilier-en-israel-les-prix-reculent-encore-un-point/">Immobilier en Israël : les prix reculent encore, un point d&#x27;entrée pour les acheteurs francophones</a><span>04/12/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/immobilier-en-israel-les-prix-continuent-de-reculer-2/">Immobilier en Israël : les prix continuent de reculer légèrement, et les acheteurs étrangers restent actifs</a><span>03/12/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/banque-d-israel-taux-maintenu-a-3-25-ce-que-cela-change-2/">Banque d&#x27;Israël : taux maintenu à 3,25 %, ce que cela change pour un acheteur francophone</a><span>03/12/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/prets-immobiliers-en-israel-9-3-milliards-de-shekels/">Prêts immobiliers en Israël : 9,3 milliards de shekels en octobre, un marché du crédit qui reste très actif</a><span>02/12/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/prix-de-l-immobilier-en-israel-leger-recul-de-1-5-sur-un-an/">Prix de l&#x27;immobilier en Israël : léger recul de 1,5 % sur un an, une inflation à 1,1 %</a><span>02/12/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/banque-d-israel-taux-maintenu-a-3-25-un-shekel-plus-faible/">Banque d&#x27;Israël : taux maintenu à 3,25 %, un shekel plus faible face à l&#x27;euro</a><span>02/12/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/banque-d-israel-taux-maintenu-a-3-25-les-prix-des-logements/">Banque d’Israël : taux maintenu à 3,25 %, les prix des logements en léger recul</a><span>01/12/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/residents-etrangers-les-prets-immobiliers-en-hausse/">Résidents étrangers : les prêts immobiliers en hausse en Israël, avec des logements plus chers</a><span>01/12/2026</span></li>
+  </ul>
+  <h2>novembre 2026</h2>
+  <ul>
+   <li><a href="https://bh-nadlan.com/blog/immobilier-en-israel-des-prix-en-leger-recul-et-des-ventes/">Immobilier en Israël : des prix en léger recul et des ventes au plus bas, ce que cela change pour un acheteur de l’étranger</a><span>30/11/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/taux-directeur-maintenu-a-3-25-en-israel-ce-que-la-decision/">Taux directeur maintenu à 3,25 % en Israël : ce que la décision de la Banque d’Israël signifie pour un acheteur francophone</a><span>30/11/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/taxe-d-achat-pour-un-non-resident-pourquoi-le-taux-deuxieme/">Taxe d’achat pour un non-résident : pourquoi le taux « deuxième bien » s’applique même à un premier achat en Israël</a><span>30/11/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/taux-maintenu-a-3-25-en-israel-ce-que-la-decision/">Taux maintenu à 3,25 % en Israël : ce que la décision de la Banque d’Israël change pour un acheteur francophone</a><span>29/11/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/immobilier-en-israel-des-prix-en-leger-repli-et-des-ventes/">Immobilier en Israël : des prix en léger repli et des ventes parmi les plus faibles depuis 2000</a><span>29/11/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/terrains-pour-le-logement-en-israel-l-offre-publique/">Terrains pour le logement en Israël : l’offre publique se contracte, ce que cela signifie pour un acheteur</a><span>29/11/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/prix-des-logements-en-israel-baisse-de-1-5-sur-un-an/">Prix des logements en Israël : baisse de 1,5 % sur un an, mais Tel Aviv se distingue</a><span>28/11/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/credits-immobiliers-en-israel-9-28-milliards-de-shekels/">Crédits immobiliers en Israël : 9,28 milliards de shekels empruntés en octobre 2026</a><span>27/11/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/immobilier-en-israel-les-prix-continuent-de-reculer/">Immobilier en Israël : les prix continuent de reculer, la Banque d’Israël maintient son taux à 3,25 %</a><span>27/11/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/immobilier-en-israel-des-prix-en-recul-de-1-8-sur-un-an-2/">Immobilier en Israël : des prix en recul de 1,8 % sur un an et des ventes au plus bas, ce que cela change pour un acheteur francophone</a><span>26/11/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/taxe-d-acquisition-en-israel-les-taux-de-8-et-10-maintenus/">Taxe d&#x27;acquisition en Israël : les taux de 8 % et 10 % maintenus jusqu&#x27;au 10 février 2027, ce que doit savoir un acheteur francophone</a><span>26/11/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/banque-d-israel-taux-maintenu-a-3-25-et-des-prix-du-logement/">Banque d’Israël : taux maintenu à 3,25 %, et des prix du logement en légère baisse</a><span>25/11/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/qui-achete-en-israel-depuis-l-etranger-les-francais-pesent/">Qui achète en Israël depuis l’étranger ? Les Français pèsent déjà plus d’un quart des acheteurs non résidents</a><span>25/11/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/prix-de-l-immobilier-en-israel-une-baisse-tres-inegale-selon/">Prix de l’immobilier en Israël : une baisse très inégale selon les régions</a><span>25/11/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/prix-des-logements-en-israel-un-recul-de-1-8-sur-un-an-tres/">Prix des logements en Israël : un recul de 1,8 % sur un an, très inégal selon les régions</a><span>24/11/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/impot-d-achat-en-israel-les-taux-majores-pour-un-bien/">Impôt d&#x27;achat en Israël : les taux majorés pour un bien supplémentaire s&#x27;appliquent jusqu&#x27;au 10 février 2027</a><span>24/11/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/residents-etrangers-pres-d-un-tiers-des-ventes-d-africa/">Résidents étrangers : près d&#x27;un tiers des ventes d&#x27;Africa Israel Résidences cette année</a><span>24/11/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/prix-de-l-immobilier-en-israel-une-baisse-de-1-8-sur-un-an-2/">Prix de l’immobilier en Israël : une baisse de 1,8 % sur un an, très inégale selon les régions</a><span>23/11/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/credits-immobiliers-en-israel-9-3-milliards-de-shekels-2/">Crédits immobiliers en Israël : 9,3 milliards de shekels accordés en octobre</a><span>23/11/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/le-shekel-fort-rencherit-l-achat-en-israel-pour-les-non/">Le shekel fort renchérit l’achat en Israël pour les non-résidents : 41.000 dollars de plus sur un bien de 3 millions</a><span>23/11/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/immobilier-en-israel-des-prix-en-recul-de-1-8-sur-un-an/">Immobilier en Israël : des prix en recul de 1,8 % sur un an, mais de fortes différences selon les régions</a><span>22/11/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/prix-des-appartements-de-4-pieces-en-israel-tel-aviv-monte/">Prix des appartements de 4 pièces en Israël : Tel Aviv monte, Ramat Gan recule, les loyers progressent</a><span>22/11/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/prets-hypothecaires-en-israel-un-creux-en-septembre/">Prêts hypothécaires en Israël : un creux en septembre, mais pas de quoi s&#x27;alarmer</a><span>22/11/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/dollar-a-3-30-shekels-euro-au-dessus-de-3-60/">Dollar à 3,30 shekels, euro au-dessus de 3,60 : ce que le change change pour un achat en Israël</a><span>20/11/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/prix-de-l-immobilier-en-israel-une-baisse-de-0-6-en-juillet/">Prix de l’immobilier en Israël : une baisse de 0,6 % en juillet-août, très inégale selon les régions</a><span>20/11/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/credits-immobiliers-en-israel-le-recul-de-septembre/">Crédits immobiliers en Israël : le recul de septembre et ce qu’il signifie pour un acheteur étranger</a><span>19/11/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/acheteurs-etrangers-en-israel-les-francais-en-forte-hausse/">Acheteurs étrangers en Israël : les Français en forte hausse, la carte des villes dévoilée</a><span>19/11/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/taxe-d-achat-de-8-sur-les-biens-d-investissement/">Taxe d’achat de 8 % sur les biens d’investissement : le calendrier prolongé jusqu’au 10 février 2027</a><span>19/11/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/ventes-de-logements-neufs-en-israel-tel-aviv-chute-de-60/">Ventes de logements neufs en Israël : Tel Aviv chute de 60 %, Haïfa et Kiryat Gat en tête</a><span>18/11/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/taux-directeur-a-3-25-en-israel-ce-que-le-compte-rendu/">Taux directeur à 3,25 % en Israël : ce que le compte rendu de la Banque d’Israël change pour votre crédit immobilier</a><span>18/11/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/taux-directeur-maintenu-a-3-25-en-israel-ce-que-dit/">Taux directeur maintenu à 3,25 % en Israël : ce que dit la Banque d&#x27;Israël du marché immobilier</a><span>17/11/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/taxe-d-achat-en-israel-les-taux-de-8-et-10-prolonges-jusqu/">Taxe d’achat en Israël : les taux de 8 % et 10 % prolongés jusqu’au 10 février 2027</a><span>17/11/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/credits-immobiliers-en-israel-un-leger-repli-en-septembre/">Crédits immobiliers en Israël : un léger repli en septembre, mais une année qui reste solide</a><span>17/11/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/credit-immobilier-en-israel-le-marche-ralentit/">Crédit immobilier en Israël : le marché ralentit, mais les prêts restent à des niveaux très élevés</a><span>16/11/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/prix-des-logements-en-israel-un-recul-de-1-5-sur-un-an/">Prix des logements en Israël : un recul de 1,5 % sur un an, avec de fortes différences selon les régions</a><span>16/11/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/acheteurs-etrangers-en-israel-154-appartements-en-septembre/">Acheteurs étrangers en Israël : 154 appartements en septembre, Jérusalem toujours en tête</a><span>16/11/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/prix-de-l-immobilier-en-israel-une-baisse-de-0-6-cet-ete/">Prix de l’immobilier en Israël : une baisse de 0,6 % cet été, la Banque d’Israël maintient son taux à 3,25 %</a><span>15/11/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/taxe-d-achat-en-israel-de-nouvelles-elections-prolongeraient/">Taxe d’achat en Israël : de nouvelles élections prolongeraient le taux de 8 % pour les investisseurs</a><span>15/11/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/credit-immobilier-en-israel-9-28-milliards-de-shekels/">Crédit immobilier en Israël : 9,28 milliards de shekels empruntés en octobre, et des emprunteurs qui se tournent vers le taux Prime</a><span>15/11/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/taux-directeur-maintenu-a-3-25-en-israel-ce-que-cela-change-2/">Taux directeur maintenu à 3,25 % en Israël : ce que cela change pour votre crédit immobilier</a><span>14/11/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/prets-hypothecaires-en-israel-un-record-en-2026-alors/">Prêts hypothécaires en Israël : un record en 2026 alors que le marché ralentit</a><span>13/11/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/acheter-en-israel-depuis-l-etranger-comment-la-taxe-d-achat/">Acheter en Israël depuis l&#x27;étranger : comment la taxe d&#x27;achat s&#x27;applique à un non-résident</a><span>13/11/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/credits-immobiliers-en-israel-9-3-milliards-de-shekels/">Crédits immobiliers en Israël : 9,3 milliards de shekels en octobre, un marché qui emprunte plus qu&#x27;il n&#x27;achète</a><span>12/11/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/banque-d-israel-taux-maintenu-a-3-25-ce-que-cela-change/">Banque d&#x27;Israël : taux maintenu à 3,25 %, ce que cela change pour un achat immobilier</a><span>12/11/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/fiscalite-immobiliere-en-israel-la-taxe-d-achat/">Fiscalité immobilière en Israël : la taxe d&#x27;achat des investisseurs reste incertaine pour 2027</a><span>12/11/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/credit-immobilier-en-israel-les-banques-durcissent-leurs/">Crédit immobilier en Israël : les banques durcissent leurs marges pour la construction, la demande de prêts reste stable</a><span>11/11/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/prix-des-logements-en-israel-retour-a-la-baisse-en-juillet-2/">Prix des logements en Israël : retour à la baisse en juillet-août, avec de fortes différences selon les régions</a><span>11/11/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/prix-des-logements-en-israel-un-recul-de-1-8-sur-un-an-2/">Prix des logements en Israël : un recul de 1,8 % sur un an, ce que cela change pour un acheteur francophone</a><span>10/11/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/credits-immobiliers-en-israel-un-recul-de-20-5-en-septembre/">Crédits immobiliers en Israël : un recul de 20,5 % en septembre, que faut-il en retenir ?</a><span>10/11/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/logements-neufs-en-israel-un-stock-record-de-85-680/">Logements neufs en Israël : un stock record de 85.680 appartements invendus, quelles pistes pour l’acheteur francophone ?</a><span>10/11/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/prix-reels-des-appartements-en-israel-ce-que-revelent/">Prix réels des appartements en Israël : ce que révèlent les dernières transactions déclarées</a><span>09/11/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/prix-en-legere-baisse-ventes-au-plus-bas-ce-que-le-marche/">Prix en légère baisse, ventes au plus bas : ce que le marché israélien offre aujourd’hui à un acheteur francophone</a><span>09/11/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/prix-de-l-immobilier-en-israel-une-baisse-de-1-8-sur-un-an/">Prix de l’immobilier en Israël : une baisse de 1,8 % sur un an, mais des écarts marqués selon les régions</a><span>08/11/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/location-haut-de-gamme-en-israel-des-loyers-qui-ne-baissent/">Location haut de gamme en Israël : des loyers qui ne baissent pas, mais un rendement de 1,5 % à 2 % pour le propriétaire</a><span>08/11/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/promoteurs-en-israel-ces-offres-sans-apport-qui-contournent/">Promoteurs en Israël : ces offres « sans apport » qui contournent les règles de la Banque d’Israël</a><span>08/11/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/prix-des-logements-en-israel-haifa-resiste-partout-ailleurs/">Prix des logements en Israël : Haïfa résiste, partout ailleurs la baisse se poursuit</a><span>07/11/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/dollar-a-3-118-shekels-ce-que-le-change-ajoute-au-prix/">Dollar à 3,118 shekels : ce que le change ajoute au prix d’un appartement en Israël</a><span>06/11/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/immobilier-en-israel-les-prix-reculent-de-1-8-sur-un-an-3/">Immobilier en Israël : les prix reculent de 1,8 % sur un an, où se situent les écarts ?</a><span>06/11/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/banque-d-israel-le-taux-directeur-reste-a-3-25-ce-que-cela/">Banque d’Israël : le taux directeur reste à 3,25 %, ce que cela change pour un acheteur francophone</a><span>05/11/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/prix-des-logements-en-israel-un-recul-de-1-8-sur-un-an/">Prix des logements en Israël : un recul de 1,8 % sur un an, mais de fortes différences selon les régions</a><span>05/11/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/mas-rechisha-pourquoi-les-taux-investisseur-restent/">Mas rechisha : pourquoi les taux « investisseur » restent en vigueur jusqu’en 2027</a><span>05/11/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/banque-d-israel-le-taux-directeur-maintenu-a-3-25/">Banque d’Israël : le taux directeur maintenu à 3,25 %, ce que cela change pour un achat</a><span>04/11/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/prix-des-logements-en-israel-nouvelle-baisse-de-0-6-2/">Prix des logements en Israël : nouvelle baisse de 0,6 % en juillet-août 2026</a><span>04/11/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/taxe-d-achat-en-israel-les-tranches-sont-gelees-jusqu/">Taxe d’achat en Israël : les tranches sont gelées jusqu’en janvier 2028</a><span>04/11/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/immobilier-en-israel-les-prix-reculent-de-1-8-sur-un-an-2/">Immobilier en Israël : les prix reculent de 1,8 % sur un an, mais pas partout</a><span>03/11/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/ventes-de-logements-en-israel-aout-2026-parmi/">Ventes de logements en Israël : août 2026 parmi les plus faibles volumes depuis l’an 2000</a><span>03/11/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/residents-de-l-etranger-14-1-milliards-de-shekels-de-prets/">Résidents de l’étranger : 14,1 milliards de shekels de prêts immobiliers en Israël, en hausse de 50 % en deux ans et demi</a><span>03/11/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/prix-des-logements-en-israel-un-nouveau-recul-de-0-6/">Prix des logements en Israël : un nouveau recul de 0,6 % en juillet-août 2026</a><span>02/11/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/ventes-de-logements-en-israel-en-aout-2026-le-neuf-progresse/">Ventes de logements en Israël en août 2026 : le neuf progresse, l’ancien recule</a><span>02/11/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/banque-d-israel-le-taux-directeur-reste-a-3-25-ce-que-cela-2/">Banque d’Israël : le taux directeur reste à 3,25 %, ce que cela change pour un acheteur</a><span>02/11/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/prix-des-logements-en-israel-une-nouvelle-baisse-de-0-6/">Prix des logements en Israël : une nouvelle baisse de 0,6 % en juillet-août 2026</a><span>01/11/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/credits-immobiliers-en-israel-8-67-milliards-de-shekels/">Crédits immobiliers en Israël : 8,67 milliards de shekels en septembre malgré les fêtes de Tishri</a><span>01/11/2026</span></li>
+  </ul>
+  <h2>octobre 2026</h2>
+  <ul>
+   <li><a href="https://bh-nadlan.com/blog/prix-des-logements-en-israel-retour-a-la-baisse-en-juillet/">Prix des logements en Israël : retour à la baisse en juillet-août, région par région</a><span>30/10/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/credit-immobilier-en-israel-2026-s-annonce-comme-une-annee/">Crédit immobilier en Israël : 2026 s’annonce comme une année record, malgré un marché des ventes au ralenti</a><span>29/10/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/logements-neufs-invendus-en-israel-le-stock-varie-du-simple/">Logements neufs invendus en Israël : le stock varie du simple au décuple selon les villes</a><span>29/10/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/banque-d-israel-le-taux-directeur-reste-a-3-25-la-pause/">Banque d’Israël : le taux directeur reste à 3,25 %, la pause après trois baisses consécutives</a><span>29/10/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/immobilier-en-israel-jerusalem-en-hausse-tel-aviv/">Immobilier en Israël : Jérusalem en hausse, Tel Aviv et le centre en repli</a><span>28/10/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/taux-directeur-maintenu-a-3-25-ce-que-cela-change/">Taux directeur maintenu à 3,25 % : ce que cela change pour un achat en Israël</a><span>28/10/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/prets-immobiliers-des-non-residents-en-israel-une-hausse/">Prêts immobiliers des non-résidents en Israël : une hausse de près de 20 % en juin</a><span>28/10/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/alyah-de-france-le-nombre-d-olim-a-triple-en-deux-ans/">Alyah de France : le nombre d’olim a triplé en deux ans, et les Français pèsent désormais 27 % des achats d’étrangers</a><span>27/10/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/taux-directeur-maintenu-a-3-25-en-israel-ce-que-cela-change/">Taux directeur maintenu à 3,25 % en Israël : ce que cela change pour un acheteur francophone</a><span>27/10/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/taxe-d-achat-en-israel-baremes-geles-jusqu-en-janvier-2028/">Taxe d’achat en Israël : barèmes gelés jusqu’en janvier 2028, ce que cela change pour un acheteur francophone</a><span>27/10/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/credits-immobiliers-en-israel-88-3-milliards-de-shekels-2/">Crédits immobiliers en Israël : 88,3 milliards de shekels depuis janvier, alors que les prix reculent</a><span>26/10/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/prix-des-logements-en-israel-un-indice-en-legere-baisse/">Prix des logements en Israël : un indice en légère baisse sur juillet-août 2026</a><span>26/10/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/logements-neufs-en-israel-85-680-appartements-invendus/">Logements neufs en Israël : 85.680 appartements invendus, que retenir pour un acheteur ?</a><span>26/10/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/loyers-en-israel-5-3-pour-les-nouveaux-locataires/">Loyers en Israël : +5,3 % pour les nouveaux locataires en septembre, deux fois plus que pour ceux qui renouvellent</a><span>25/10/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/credit-immobilier-en-israel-88-3-milliards-de-shekels-depuis/">Crédit immobilier en Israël : 88,3 milliards de shekels depuis janvier, malgré un net recul en septembre</a><span>25/10/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/ashkelon-un-penthouse-vendu-7-5-millions-de-shekels/">Ashkelon : un penthouse vendu 7,5 millions de shekels à un couple de Juifs américains, en grande partie à distance</a><span>25/10/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/logements-neufs-en-israel-plus-d-un-tiers-des-ventes-passent/">Logements neufs en Israël : plus d’un tiers des ventes passent par les aides de l’État</a><span>24/10/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/taux-directeur-a-3-25-la-banque-d-israel-marque-une-pause/">Taux directeur à 3,25 % : la Banque d’Israël marque une pause</a><span>23/10/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/prix-de-l-immobilier-en-israel-une-nouvelle-baisse-de-0-6/">Prix de l’immobilier en Israël : une nouvelle baisse de 0,6 % en juillet-août</a><span>23/10/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/marche-immobilier-israelien-tel-aviv-en-tete-des-ventes-85/">Marché immobilier israélien : Tel Aviv en tête des ventes, 85.000 logements neufs encore invendus</a><span>22/10/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/credits-immobiliers-en-israel-88-3-milliards-de-shekels/">Crédits immobiliers en Israël : 88,3 milliards de shekels depuis janvier, et le prime reprend du poids</a><span>22/10/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/banque-d-israel-le-taux-directeur-reste-a-3-25-a-une-semaine/">Banque d’Israël : le taux directeur reste à 3,25 % à une semaine des élections</a><span>22/10/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/credit-immobilier-en-israel-88-3-milliards-de-shekels/">Crédit immobilier en Israël : 88,3 milliards de shekels empruntés depuis janvier, malgré un mois de septembre plus calme</a><span>21/10/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/prix-des-logements-en-israel-nouvelle-baisse-de-0-6/">Prix des logements en Israël : nouvelle baisse de 0,6 % en juillet-août, avec de fortes différences selon les régions</a><span>21/10/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/credit-immobilier-en-israel-les-residents-etrangers/">Crédit immobilier en Israël : les résidents étrangers empruntent davantage, mais restent très minoritaires</a><span>21/10/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/immobilier-en-israel-les-prix-reculent-de-1-8-sur-un-an/">Immobilier en Israël : les prix reculent de 1,8 % sur un an, ce que ça change pour un acheteur francophone</a><span>20/10/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/logements-neufs-en-israel-dans-certaines-villes-le-stock/">Logements neufs en Israël : dans certaines villes, le stock invendu dépasse cinq ans de ventes</a><span>20/10/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/taxe-d-achat-en-israel-ce-que-logement-unique-veut-vraiment/">Taxe d’achat en Israël : ce que « logement unique » veut vraiment dire, et les délais à ne pas rater</a><span>20/10/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/prix-des-logements-en-israel-1-8-sur-un-an-ce-que-revelent/">Prix des logements en Israël : −1,8 % sur un an, ce que révèlent les chiffres du 15 octobre</a><span>19/10/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/credit-en-israel-depuis-le-1er-octobre-les-banques-calculent/">Crédit en Israël : depuis le 1er octobre, les banques calculent autrement la capacité d&#x27;emprunt</a><span>19/10/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/logements-neufs-en-israel-pres-d-une-vente-sur-deux-se-fait/">Logements neufs en Israël : près d’une vente sur deux se fait désormais avec un soutien de l’État</a><span>19/10/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/prix-du-logement-en-israel-onzieme-baisse-annuelle-en-douze/">Prix du logement en Israël : onzième baisse annuelle en douze mois, ce que cela change pour un acheteur</a><span>18/10/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/taux-en-israel-sixieme-baisse-depuis-2023-ce-que-cela-change/">Taux en Israël : sixième baisse depuis 2023, ce que cela change pour le crédit d’un acheteur</a><span>18/10/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/terrains-en-israel-les-appels-d-offres-de-l-etat/">Terrains en Israël : les appels d’offres de l’État ralentissent fortement, ce que cela signifie pour un acheteur</a><span>18/10/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/israel-des-vendeurs-presses-baissent-leurs-prix/">Israël : des vendeurs pressés baissent leurs prix pour ne pas perdre l’avantage fiscal du logement unique</a><span>17/10/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/immobilier-neuf-en-israel-les-promoteurs-relancent/">Immobilier neuf en Israël : les promoteurs relancent les facilités de paiement</a><span>16/10/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/immobilier-en-israel-les-prix-baissent-mais-les-terrains/">Immobilier en Israël : les prix baissent, mais les terrains à bâtir se font rares</a><span>16/10/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/logements-neufs-en-israel-le-stock-invendu-repart/">Logements neufs en Israël : le stock invendu repart à la hausse, une fenêtre pour l&#x27;acheteur</a><span>15/10/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/credit-immobilier-en-israel-2026-bat-tous-les-records/">Crédit immobilier en Israël : 2026 bat tous les records de financement</a><span>15/10/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/israel-les-prix-des-logements-hesitent-les-loyers-grimpent/">Israël : les prix des logements hésitent, les loyers grimpent</a><span>15/10/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/euro-shekel-comment-le-taux-de-change-deplace-le-vrai-budget/">Euro-shekel : comment le taux de change déplace le vrai budget d&#x27;un achat en Israël</a><span>14/10/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/renovation-urbaine-en-israel-la-fin-du-tama-38-relance/">Rénovation urbaine en Israël : la fin du Tama 38 relance la production de logements neufs</a><span>14/10/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/acheter-en-israel-avant-son-alya-la-regle-qui-peut-diviser/">Acheter en Israël avant son alya : la règle qui peut diviser votre taxe d&#x27;achat</a><span>13/10/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/prix-des-logements-en-leger-repli-en-israel-ce-que-disent/">Prix des logements en léger repli en Israël : ce que disent les derniers chiffres pour un acheteur francophone</a><span>13/10/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/taux-directeur-a-3-25-en-israel-ce-que-la-decision-du-21/">Taux directeur à 3,25 % en Israël : ce que la décision du 21 octobre change pour votre crédit</a><span>13/10/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/taux-directeur-a-3-25-ce-que-la-baisse-change/">Taux directeur à 3,25 % : ce que la baisse change pour un acheteur francophone en Israël</a><span>12/10/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/acheter-sur-plan-en-israel-la-garantie-qui-protege/">Acheter sur plan en Israël : la garantie qui protège votre argent</a><span>12/10/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/un-nouvel-indice-officiel-revele-la-vraie-baisse-des-prix/">Un nouvel indice officiel révèle la vraie baisse des prix dans l’ancien en Israël</a><span>12/10/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/financer-un-achat-en-israel-depuis-l-etranger/">Financer un achat en Israël depuis l’étranger : ce que les banques accordent vraiment en 2026</a><span>11/10/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/la-banque-d-israel-abaisse-son-taux-pour-la-troisieme-fois/">La Banque d’Israël abaisse son taux pour la troisième fois en 2026 : ce que ça change pour un acheteur francophone</a><span>11/10/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/mises-en-chantier-en-israel-ou-construit-on-vraiment-en-2026/">Mises en chantier en Israël : où construit-on vraiment en 2026 ?</a><span>11/10/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/transferer-son-argent-vers-israel-pour-acheter-l-etape/">Transférer son argent vers Israël pour acheter : l’étape que les acheteurs francophones sous-estiment</a><span>10/10/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/reventes-a-perte-en-israel-ce-que-la-correction-du-marche/">Reventes à perte en Israël : ce que la correction du marché change pour un acheteur francophone</a><span>09/10/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/acheter-en-israel-depuis-l-etranger-taxe-d-achat-et-credit/">Acheter en Israël depuis l’étranger : taxe d’achat et crédit en 2026</a><span>09/10/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/un-nouvel-indice-officiel-mesure-enfin-le-vrai-prix/">Un nouvel indice officiel mesure enfin le vrai prix de la seconde main en Israël</a><span>08/10/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/taxe-d-acquisition-en-israel-ce-que-paie-vraiment/">Taxe d’acquisition en Israël : ce que paie vraiment un acheteur étranger en 2026</a><span>08/10/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/taux-en-israel-la-banque-d-israel-descend-a-3-25/">Taux en Israël : la Banque d’Israël descend à 3,25 %, ce que ça change pour votre achat</a><span>08/10/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/renouvellement-urbain-en-israel-des-milliers-de-logements/">Renouvellement urbain en Israël : des milliers de logements neufs validés dans les villes périphériques</a><span>07/10/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/immobilier-en-israel-au-premier-semestre-2026-les-prix/">Immobilier en Israël : au premier semestre 2026, les prix divergent fortement d’une ville à l’autre</a><span>07/10/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/olim-les-nouveaux-avantages-fiscaux-qui-changent-le-calcul/">Olim : les nouveaux avantages fiscaux qui changent le calcul d&#x27;un achat en Israël</a><span>07/10/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/renovation-urbaine-en-israel-24-nouveaux-quartiers-approuves/">Rénovation urbaine en Israël : 24 nouveaux quartiers approuvés, plus de 14.000 logements en préparation</a><span>06/10/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/credit-immobilier-en-israel-les-baisses-de-taux-rebattent/">Crédit immobilier en Israël : les baisses de taux rebattent les cartes pour un acheteur francophone</a><span>06/10/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/prix-de-l-immobilier-en-israel-au-premier-semestre-2026/">Prix de l’immobilier en Israël au premier semestre 2026 : une hausse nationale, mais des écarts marqués entre les villes</a><span>06/10/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/immobilier-en-israel-les-prix-se-stabilisent-et-l-inflation/">Immobilier en Israël : les prix se stabilisent et l’inflation reste maîtrisée</a><span>05/10/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/un-assureur-se-lance-dans-le-credit-immobilier-en-israel-60/">Un assureur se lance dans le crédit immobilier en Israël : 60 % de financement et prêts sur 40 ans</a><span>05/10/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/qui-achete-en-israel-debut-2026-la-carte-des-acheteurs/">Qui achète en Israël début 2026 : la carte des acheteurs étrangers, et où se placent les Français</a><span>05/10/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/netanya-devant-tel-aviv-ou-s-installent-les-nouveaux-olim/">Netanya devant Tel-Aviv : où s&#x27;installent les nouveaux olim, et ce que ça dit aux acheteurs francophones</a><span>04/10/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/taux-directeur-a-3-25-pourquoi-vous-n-emprunterez/">Taux directeur à 3,25 % : pourquoi vous n&#x27;emprunterez pas à ce taux en Israël</a><span>04/10/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/acheter-en-israel-avant-ou-apres-son-alya-le-statut-change/">Acheter en Israël avant ou après son alya : le statut change tout sur l&#x27;impôt d&#x27;achat</a><span>04/10/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/herzliya-haifa-eilat-la-vague-de-renouvellement-urbain/">Herzliya, Haïfa, Eilat : la vague de renouvellement urbain qui prépare l&#x27;offre de demain</a><span>02/10/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/taxe-d-acquisition-en-israel-ce-qu-un-oleh-hadash-economise/">Taxe d’acquisition en Israël : ce qu’un oleh hadash économise face au résident étranger</a><span>02/10/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/les-acheteurs-etrangers-empruntent-de-plus-en-plus-en-israel/">Les acheteurs étrangers empruntent de plus en plus en Israël, au lieu de payer comptant</a><span>01/10/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/mas-rechicha-l-oleh-paie-0-5-le-resident-etranger-8/">Mas rechicha : l’oleh paie 0,5 %, le résident étranger 8 % dès le premier shekel</a><span>01/10/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/ventes-de-logements-en-israel-derriere-le-bond-des-chiffres/">Ventes de logements en Israël : derrière le bond des chiffres, une vague d&#x27;annulations</a><span>01/10/2026</span></li>
+  </ul>
+  <h2>septembre 2026</h2>
+  <ul>
+   <li><a href="https://bh-nadlan.com/blog/credit-immobilier-en-israel-les-ventes-ralentissent/">Crédit immobilier en Israël : les ventes ralentissent, mais emprunter devient plus sain</a><span>30/09/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/taxe-d-acquisition-en-israel-le-taux-de-8-pour-l-etranger/">Taxe d&#x27;acquisition en Israël : le taux de 8 % pour l&#x27;étranger est un régime temporaire</a><span>30/09/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/renovation-urbaine-en-israel-ce-que-la-fin-de-la-tama-38/">Rénovation urbaine en Israël : ce que la fin de la TAMA 38 change pour l&#x27;acheteur francophone</a><span>30/09/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/montages-20-80-des-promoteurs-revenus-en-force-malgre/">Montages 20/80 des promoteurs : revenus en force malgré la Banque d&#x27;Israël, ce que ça change pour un acheteur francophone</a><span>29/09/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/taxe-d-acquisition-pour-un-acheteur-etranger-la-mesure-a-8/">Taxe d&#x27;acquisition pour un acheteur étranger : la mesure à 8 % expire fin 2026, et rien n&#x27;est encore prolongé</a><span>29/09/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/fin-de-la-tama-38-essor-du-pinui-binui-la-carte/">Fin de la TAMA 38, essor du pinui-binui : la carte du renouvellement urbain israélien se redessine</a><span>29/09/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/prouver-l-origine-des-fonds-l-etape-que-les-acheteurs/">Prouver l&#x27;origine des fonds : l&#x27;étape que les acheteurs francophones sous-estiment en Israël</a><span>28/09/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/moins-de-chantiers-plus-de-permis-ce-que-les-derniers/">Moins de chantiers, plus de permis : ce que les derniers chiffres de la construction disent à un acheteur en Israël</a><span>28/09/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/stock-record-d-appartements-invendus-en-israel-la-fenetre/">Stock record d&#x27;appartements invendus en Israël : la fenêtre de négociation que l&#x27;acheteur francophone ne voit pas encore</a><span>28/09/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/baisse-des-taux-en-israel-ce-que-le-nouveau-taux-directeur/">Baisse des taux en Israël : ce que le nouveau taux directeur à 3,25 % change pour un acheteur francophone</a><span>27/09/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/immobilier-en-israel-les-prix-repartent-doucement/">Immobilier en Israël : les prix repartent doucement, mais pas partout · le relevé de septembre 2026</a><span>27/09/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/financer-son-achat-en-israel-depuis-l-etranger/">Financer son achat en Israël depuis l&#x27;étranger : ce que la banque israélienne exige vraiment</a><span>27/09/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/prix-affiches-du-neuf-contre-prix-reels-le-nouvel-indice/">Prix affichés du neuf contre prix réels : le nouvel indice qui change la lecture du marché israélien</a><span>25/09/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/ole-hadash-le-taux-reduit-de-taxe-d-acquisition-qui-change/">Olé hadash : le taux réduit de taxe d&#x27;acquisition qui change le budget d&#x27;un achat en Israël</a><span>25/09/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/faire-venir-l-argent-en-israel-le-vrai-obstacle/">Faire venir l&#x27;argent en Israël : le vrai obstacle de l&#x27;acheteur étranger, ce n&#x27;est pas le bien</a><span>24/09/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/223-000-logements-approuves-en-israel-en-2025-un-record/">223.000 logements approuvés en Israël en 2025 : un record, mais un goulot d&#x27;étranglement à la construction</a><span>23/09/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/metro-de-tel-aviv-le-chantier-a-60-milliards-de-dollars/">Métro de Tel-Aviv : le chantier à 60 milliards de dollars franchit une nouvelle étape</a><span>22/09/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/taxe-d-acquisition-le-gel-du-bareme-pour-acheteurs-etrangers/">Taxe d&#x27;acquisition : le gel du barème pour acheteurs étrangers confirmé jusqu&#x27;à fin 2026</a><span>21/09/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/le-marche-immobilier-israelien-amorce-un-tournant/">Le marché immobilier israélien amorce un tournant en septembre 2026</a><span>20/09/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/baisse-des-taux-la-banque-d-israel-enchaine-une-troisieme/">Baisse des taux : la Banque d&#x27;Israël enchaîne une troisième coupe en 2026</a><span>19/09/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/la-peripherie-israelienne-l-angle-mort-des-acheteurs/">La périphérie israélienne, l&#x27;angle mort des acheteurs francophones ?</a><span>18/09/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/fiscalite-immobiliere-2026-ce-qui-a-ete-gele-prolonge/">Fiscalité immobilière 2026 : ce qui a été gelé, prolongé, et ce qui peut encore bouger avant fin d&#x27;année</a><span>18/09/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/sde-dov-le-nouveau-quartier-qui-va-ajouter-16-000-logements/">Sde Dov : le nouveau quartier qui va ajouter 16.000 logements au nord de Tel Aviv</a><span>18/09/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/marche-du-credit-immobilier-en-israel-en-2026-des-volumes/">Marché du crédit immobilier en Israël en 2026 : des volumes record, mais une vigilance de mise</a><span>17/09/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/tel-aviv-le-tout-premier-permis-de-construire-delivre/">Tel-Aviv : le tout premier permis de construire délivré dans le nouveau quartier de Sde Dov</a><span>17/09/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/acheteurs-etrangers-en-israel-en-2026-les-francais-prennent/">Acheteurs étrangers en Israël en 2026 : les Français prennent la place des Américains</a><span>16/09/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/revendre-un-bien-en-israel-ce-que-la-plus-value-mas-shevach/">Revendre un bien en Israël : ce que la plus-value (mas shevach) coûte réellement à un étranger</a><span>16/09/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/jaffa-bat-yam-holon-ces-quartiers-que-le-tramway/">Jaffa, Bat Yam, Holon : ces quartiers que le tramway est en train de transformer</a><span>16/09/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/credit-immobilier-en-israel-les-regles-ne-sont-pas-les-memes/">Crédit immobilier en Israël : les règles ne sont pas les mêmes selon votre statut</a><span>15/09/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/beer-sheva-reinvente-son-ancienne-zone-industrielle-840/">Beer-Sheva réinvente son ancienne zone industrielle : 840 logements et un hôtel aux portes de la vieille ville</a><span>15/09/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/tel-aviv-jerusalem-peripherie-des-ecarts-de-prix/">Tel-Aviv, Jérusalem, périphérie : des écarts de prix qui n&#x27;ont rien à voir</a><span>14/09/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/faire-son-alya-avant-d-acheter-l-avantage-fiscal/">Faire son alya avant d&#x27;acheter : l&#x27;avantage fiscal que la plupart des acheteurs francophones ignorent</a><span>14/09/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/metro-tramway-ou-en-sont-les-chantiers-qui-vont-redessiner/">Métro, tramway : où en sont les chantiers qui vont redessiner Tel Aviv et Jérusalem</a><span>14/09/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/le-taux-prime-ce-qui-fait-bouger-le-cout-de-votre-credit/">Le taux prime : ce qui fait bouger le coût de votre crédit immobilier israélien, mois après mois</a><span>13/09/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/ashdod-lance-sa-premiere-renovation-urbaine-sous-le-nouveau/">Ashdod lance sa première rénovation urbaine sous le nouveau régime « Shaked » : 28 logements remplacés par 121</a><span>13/09/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/prix-de-l-immobilier-en-israel-2026-ce-que-dit-vraiment/">Prix de l&#x27;immobilier en Israël 2026 : ce que dit vraiment l&#x27;indice du Bureau central des statistiques</a><span>12/09/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/taxe-d-acquisition-en-israel-en-2026-le-bareme-change/">Taxe d&#x27;acquisition en Israël en 2026 : le barème change du tout au tout selon votre profil</a><span>12/09/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/tama-38-ferme-ses-portes-ce-que-le-nouveau-systeme-shaked/">TAMA 38 ferme ses portes : ce que le nouveau système « Shaked » change pour les acheteurs</a><span>12/09/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/la-banque-d-israel-enchaine-les-baisses-de-taux/">La Banque d&#x27;Israël enchaîne les baisses de taux : ce que ça change pour votre crédit immobilier</a><span>11/09/2026</span></li>
+   <li><a href="https://bh-nadlan.com/blog/trois-tours-et-192-logements-netanya-nord-obtient/">Trois tours et 192 logements : Netanya nord obtient son premier permis de construire de l&#x27;année</a><span>11/09/2026</span></li>
+  </ul>
+ <div class=boutons>
+  <a class="bouton simul" href="https://bh-nadlan.com/" data-site>Voir les programmes neufs</a>
+  <a class="bouton wa" href="https://bh-nadlan.com/simulateur/" data-site>Faire ma simulation</a>
+ </div>
+</main>
+<footer class=bas>
+ <a href="https://bh-nadlan.com/" data-site>bh-nadlan.com</a> ·
+ <a href="https://bh-nadlan.com/mentions.html">Conditions d'utilisation</a> ·
+ <a href="https://bh-nadlan.com/confidentialite.html">Confidentialité</a>
+</footer>
+<script>(function(){
+var CLE='bh-provenance';
+try{
+ var q=new URLSearchParams(location.search);
+ var u=function(k){return (q.get('utm_'+k)||'').slice(0,120)};
+ var neuve=null;
+ if(u('source')||q.get('fbclid')||q.get('gclid')){
+  neuve={source:u('source')||(q.get('gclid')?'google':'facebook'),
+   support:u('medium')||(q.get('gclid')?'cpc':'lien'),
+   campagne:u('campaign'),contenu:u('content')};
+ }else if(document.referrer){
+  var h=new URL(document.referrer).hostname.replace(/^www\./,'');
+  if(h&&!/(^|\.)bh-nadlan\.com$|github\.io$|sslip\.io$/.test(h))
+   neuve={source:h,support:'lien',campagne:'',contenu:''};
+ }
+ if(neuve){
+  neuve.arrivee=(location.pathname+location.hash).slice(0,120);
+  neuve.vu_le=new Date().toISOString().slice(0,16);
+  neuve.t=Date.now();
+  localStorage.setItem(CLE,JSON.stringify(neuve));
+ }
+ var garde=[];q.forEach(function(v,k){if(/^utm_|^fbclid$|^gclid$/.test(k))garde.push([k,v])});
+ if(garde.length){
+  document.querySelectorAll('a[data-site]').forEach(function(a){
+   var url=new URL(a.href);garde.forEach(function(p){url.searchParams.set(p[0],p[1])});
+   a.href=url.toString();
+  });
+ }
+}catch(e){}
+})();</script>
+</body></html>
