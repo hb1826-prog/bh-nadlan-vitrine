@@ -11506,6 +11506,10 @@ async function envoyerLead(champs, p, I, extra) {
       // adresse de la page, accord du visiteur, essai. Voir plus haut.
       meta: {eid: eid, fbp: lireCookieMeta('_fbp'), fbc: lireCookieMeta('_fbc')},
       url: location.href.slice(0, 500),
+      // Le fuseau de l'appareil, a defaut de l'IP : le Shabbat « chez le
+      // visiteur » des alertes d'un partenaire a l'etranger (13/12/2026).
+      fuseau: (function () { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; }
+                             catch (e) { return ''; } })(),
       test: essaiNavigateur ? 1 : 0,
       t: Date.now() - DEPART
     }));
