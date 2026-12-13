@@ -1,11 +1,15 @@
 {
- "name": "Yoan Atali · Programmes neufs en Israël",
- "short_name": "Yoan Atali",
+ "name": "Yoan Attali · Programmes neufs en Israël",
+ "short_name": "Yoan Attali",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
  "background_color": "#ffffff",
  "theme_color": "#414A5C",
  "lang": "fr",
- "icons": []
+ "icons": [
+  {
+   "src": "logo.png"
+  }
+ ]
 }
