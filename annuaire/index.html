@@ -4248,6 +4248,9 @@ body.charte .cta,body.charte .cta.or,body.charte .chercher,body.charte .b-or,bod
 body.charte .cta:hover,body.charte .chercher:hover,body.charte .b-or:hover{background:#1E293B;color:var(--ch-pierre);opacity:1;transform:none}
 
 /* apparitions, tres discretes */
+/* Garde-fou : la page ne glisse jamais sur le cote, meme si un element
+   deborde un jour (clip, pas hidden : le menu collant continue de marcher). */
+html:has(body.charte),body.charte{overflow-x:clip}
 body.charte .ch-apparait{opacity:0;transform:translateY(22px);transition:opacity 1.2s var(--ch-ease),transform 1.2s var(--ch-ease)}
 body.charte .ch-apparait.vu{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){
@@ -4370,7 +4373,7 @@ body.charte.sim-actif .cherche{display:none}
 
 /* ------------------------------------------------------------ chiffres */
 body.charte .ch-chiffres{padding:clamp(76px,8vw,120px) 0 clamp(30px,4vw,60px)}
-body.charte .ch-chiffres .ch-grille{display:grid;grid-template-columns:repeat(4,1fr)}
+body.charte .ch-chiffres .ch-grille{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 body.charte .ch-chiffres .c{padding:8px 34px;border-left:1px solid var(--ch-or)}
 html[dir=rtl] body.charte .ch-chiffres .c{border-left:0;border-right:1px solid var(--ch-or)}
 body.charte .ch-chiffres .c:first-child{border-color:transparent;padding-inline-start:0}
@@ -4688,8 +4691,13 @@ body.charte .ville-reperes dt{letter-spacing:.2em;font-weight:400}
   body.charte .cherche .champ-ville,body.charte .cherche .ha-champ-pieces{grid-column:span 2;border-inline-end:0}
   body.charte .cherche .champ:last-child{grid-column:span 2;border-inline-end:0}
   body.charte .cherche select{font-size:20px}
-  body.charte .ch-chiffres .ch-grille{grid-template-columns:1fr 1fr;gap:40px 0}
-  body.charte .ch-chiffres .c{padding:4px 18px}
+  /* minmax(0,1fr) : une colonne ne s'elargit plus a la taille de son mot le
+     plus long. Avec 1fr, « Calculator » (page de Danyela Weis) poussait la
+     2e colonne hors de l'ecran : il fallait glisser la page sur le cote
+     (Hillel, 14/12/2026). */
+  body.charte .ch-chiffres .ch-grille{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 0}
+  body.charte .ch-chiffres .c{padding:4px 18px;min-width:0}
+  body.charte .ch-chiffres b.ch-mot,html[lang=en] body.charte .ch-chiffres b.ch-mot{font-size:clamp(24px,7.4vw,32px);white-space:normal;overflow-wrap:anywhere}
   body.charte .ch-chiffres .c:nth-child(3){border-color:transparent;padding-inline-start:0}
   body.charte .ch-tete-section{flex-direction:column;align-items:flex-start;gap:26px}
   body.charte .progs,body.charte .progs.ch-magazine{grid-template-columns:1fr;gap:44px}
