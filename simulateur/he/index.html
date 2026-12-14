@@ -4388,8 +4388,10 @@ html[lang=en] body.charte .ch-chiffres b.ch-mot{font-size:clamp(32px,3.3vw,52px)
    (page de Yoan Attali, capture d'Hillel 14/12/2026). Le mot passe a la ligne
    entre deux mots et sa taille suit la largeur de l'ecran, toutes langues. */
 body.charte .ch-chiffres .c{min-width:0}
-body.charte .ch-chiffres b.ch-mot,html[lang=en] body.charte .ch-chiffres b.ch-mot{font-size:clamp(30px,3.4vw,56px);
-  white-space:normal;overflow-wrap:break-word;line-height:1.06}
+body.charte .ch-chiffres b.ch-mot,html[lang=en] body.charte .ch-chiffres b.ch-mot{font-size:clamp(26px,2.3vw,40px);
+  white-space:normal;overflow-wrap:normal;hyphens:none;line-height:1.06}
+/* 14/12 soir : a 3,4vw « promoteur » et « Simulateur » se coupaient encore au
+   milieu du mot sur un ecran large (1568 px) ; 2,3vw tient dans la colonne. */
 body.charte .ch-chiffres span{display:block;margin-top:14px;font-size:14.5px;color:var(--gris);max-width:22ch;line-height:1.55}
 
 /* ------------------------------------------------------------ la liste et la selection */
