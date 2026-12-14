@@ -4850,6 +4850,10 @@ body.charte .ch-villes .ha-ville::after{display:none}
 body.charte .ch-villes .ha-ville span{left:0;right:0;bottom:0;padding:18px 22px 16px;background:rgba(250,247,241,.95);color:var(--ch-encre)}
 body.charte .ch-villes .ha-ville small{color:var(--gris)}
 body.charte .ch-villes .ha-ville.ha-toutes,body.charte .ch-villes .ha-ville.sans-photo{background:var(--ch-sable)}
+/* La carte « Toutes » etait une case vide aussi sur ordinateur (audit des
+   pages partenaires, 14/12/2026) : la grande image de l'accueil, comme au
+   telephone. */
+body.charte .ch-villes .ha-ville.ha-toutes{background:url('/annuaire/charte/hero-1.jpg') center/cover}
 body.charte .ch-villes .ha-ville span::before{margin-bottom:12px}
 
 /* pied de page : sable, logo d'origine */
