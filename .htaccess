@@ -9,3 +9,6 @@ ErrorDocument 404 /404.html
     Header set Cache-Control "public, max-age=31536000"
   </FilesMatch>
 </IfModule>
+
+# Anciennes pages partenaires (adresse thehomeselect.com) : supprimees.
+RedirectMatch gone ^/annuaire/p/(blg\-immobilier|building\-partners|danyela\-weis|gad|yoan\-atali|yohan\-aouzi)(/.*)?$
