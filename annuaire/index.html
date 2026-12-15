@@ -7376,8 +7376,10 @@ function majFlottantWa(p) {
   const texte = p
     ? T('Bonjour, je suis intéressé par {nom} ({ville}).')
         .replace('{nom}', p.nom).replace('{ville}', T(p.ville))
-    : T('Bonjour {marque}, je suis intéressé, je voudrais échanger avec vous.')
-        .replace('{marque}', DONNEES.marque ? DONNEES.marque.nom : 'BH Nadlan');
+    : DONNEES.marque
+      ? T('Bonjour {marque}, je suis intéressé, je voudrais échanger avec vous.')
+          .replace('{marque}', DONNEES.marque.nom)
+      : T('Bonjour Hillel,') + '\n' + T("Je suis intéressé(e) par l'achat d'un bien en Israël.");
   bouton.href = 'https://wa.me/' + DONNEES.wa + '?text=' + encodeURIComponent(texte);
 }
 
