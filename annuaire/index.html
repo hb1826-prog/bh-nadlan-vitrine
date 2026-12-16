@@ -6434,7 +6434,8 @@ function liste() {
         + choix.map((x, i) => (x.sd ? carteSurDemande(x.p) : carte(x.p))
             .replace('class="tile', 'class="tile ch-' + formats[i])).join('')
         + '</div><p class="ch-voir-tout"><button type="button" class="ch-btn ch-btn-ligne-encre" data-ch-tout>'
-        + esc(T('Voir les {n} programmes').replace('{n}', melange.length)) + '</button></p>';
+        + esc(T('Voir les {n} programmes').replace('{n}', melange.length)) + '</button></p>'
+        + carteHTML(melange.map(x => x.p));
       poserContactBas();
       return;
     }
@@ -7559,9 +7560,10 @@ function carteHTML(vus) {
     if (!pos) return;
     const cle = p.ville;
     const g = parVille[cle] || (parVille[cle] = {
-      ville: p.ville, lat: 0, lon: 0, n: 0, prix: Infinity});
+      ville: p.ville, lat: 0, lon: 0, n: 0, prix: Infinity, progs: []});
     g.lat += pos.lat; g.lon += pos.lon; g.n++;
     if (p.prix_min < g.prix) g.prix = p.prix_min;
+    g.progs.push({nom: p.nom, href: '#/' + p.cle, prix: p.prix_min});
   });
 
   const groupes = Object.values(parVille);
@@ -7569,7 +7571,9 @@ function carteHTML(vus) {
 
   window.__gmVilles = groupes.map(g => ({
     nom: T(g.ville), lat: g.lat / g.n, lon: g.lon / g.n, n: g.n,
-    prix: shek(g.prix), href: '#/ville/' + cleVille(g.ville)}));
+    prix: isFinite(g.prix) ? shek(g.prix) : '', href: '#/ville/' + cleVille(g.ville),
+    progs: g.progs.slice(0, 8).map(q => ({nom: q.nom, href: q.href,
+      prix: q.prix ? shek(q.prix) : T('sur demande')}))}));
   // Google Maps (Hillel, 16/12/2026 : « que du Google Map, pas la carte
   // d'Israel dessinee »). Integration sans cle : une seule position par
   // carte, donc une pastille par ville qui recentre la carte.
@@ -7578,11 +7582,12 @@ function carteHTML(vus) {
     return `<span class="gm-ville">
       <button type="button" class="gm-pastille" onclick="carteGoogleVers(this,${lat},${lon})"
         aria-label="${esc(T(g.ville))} · ${g.n} ${g.n > 1 ? T('programmes') : T('programme')}">
-        <b>${esc(T(g.ville))}</b> <i>${g.n}</i> <em>${shek(g.prix)}</em></button>
+        <b>${esc(T(g.ville))}</b> <i>${g.n}</i> ${isFinite(g.prix) ? `<em>${shek(g.prix)}</em>` : ''}</button>
       <a class="gm-page" href="#/ville/${esc(cleVille(g.ville))}"
         title="${esc(T('Voir les programmes'))}">→</a></span>`;
   }).join('');
 
+  if (DONNEES.gm_cle) setTimeout(gmInit, 0);   // apres l'insertion de la carte dans la page
   return `
   <section class="carte" id="carte">
     <div class="carte-tete">
@@ -7594,8 +7599,7 @@ function carteHTML(vus) {
     <div class="gm-pastilles">${pastilles}</div>
     <div class="carte-cadre gm-cadre">
       ${DONNEES.gm_cle
-        ? `<div class="gm-carte gm-js" id="gm-js"></div>
-           <img alt="" hidden src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" onload="gmInit()">`
+        ? `<div class="gm-carte gm-js" id="gm-js"></div>`
         : `<iframe class="gm-carte" id="gm-carte" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
         src="${googleCarteSrc(null, null, 7)}" title="${esc(T('Carte des programmes'))}"
         allowfullscreen></iframe>`}
@@ -7616,7 +7620,8 @@ let gmCarte = null, gmBulle = null;
    carte ; on ne le déclenche que lorsque la carte approche de l'écran. */
 function gmInit() {
   const el = document.getElementById('gm-js');
-  if (!el || !DONNEES.gm_cle) return;
+  if (!el || !DONNEES.gm_cle || el.dataset.gm) return;
+  el.dataset.gm = '1';
   if (!('IntersectionObserver' in window)) { gmCharger(el); return; }
   const obs = new IntersectionObserver(es => {
     if (es.some(e => e.isIntersecting)) { obs.disconnect(); gmCharger(el); }
@@ -7638,8 +7643,10 @@ function gmCharger(el) {
         icon: {path: google.maps.SymbolPath.CIRCLE, scale: 15, fillColor: '#c9a227',
                fillOpacity: 1, strokeColor: '#fff', strokeWeight: 3}});
       m.addListener('click', () => {
-        gmBulle.setContent('<div style="font:14px/1.4 sans-serif"><b>' + esc(v.nom) + '</b><br>'
-          + v.n + ' · ' + esc(v.prix) + '<br><a href="' + esc(v.href) + '">' + esc(T('Voir les programmes')) + ' →</a></div>');
+        gmBulle.setContent('<div style="font:14px/1.45 sans-serif;max-width:260px"><b>' + esc(v.nom) + '</b>'
+          + '<ul style="margin:6px 0;padding-left:16px">' + v.progs.map(q =>
+              '<li><a href="' + esc(q.href) + '">' + esc(q.nom) + '</a> <span style="color:#666">· ' + esc(q.prix) + '</span></li>').join('')
+          + '</ul><a href="' + esc(v.href) + '">' + esc(T('Voir les programmes')) + ' →</a></div>');
         gmBulle.open(gmCarte, m);
       });
       limites.extend(pos);
@@ -7648,6 +7655,8 @@ function gmCharger(el) {
     else if (villes.length === 1) { gmCarte.setCenter(limites.getCenter()); gmCarte.setZoom(11); }
   };
   if (window.google && window.google.maps) { window.gmPret(); return; }
+  if (window.__gmScript) return;   // deja en cours de chargement : gmPret se lancera
+  window.__gmScript = true;
   const sc = document.createElement('script');
   sc.async = true;
   sc.src = 'https://maps.googleapis.com/maps/api/js?key=' + encodeURIComponent(DONNEES.gm_cle)
