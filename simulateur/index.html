@@ -8423,13 +8423,25 @@ raccourcis();
 (function piedVilles() {
   const zone = document.getElementById('pied-villes');
   if (!zone) return;
-  [...new Set(DONNEES.projets.map(p => p.ville))].sort().slice(0, 6)
-    .forEach(v => {
-      const a = document.createElement('a');
-      a.href = '#/ville/' + cleVille(v);
-      a.textContent = T(v);
-      zone.appendChild(a);
-    });
+  // Les grandes villes, dans l'ordre voulu par Hillel (16/12/2026) — et non
+  // les six premieres par ordre alphabetique, qui n'etaient que des « A ».
+  // Chaque entree : le nom affiche par defaut + les ecritures possibles.
+  const GRANDES = [
+    ['Jérusalem', ['jerusalem']], ['Tel Aviv', ['tel-aviv', 'tel-aviv-yafo']],
+    ['Netanya', ['netanya']], ['Bat Yam', ['bat-yam']],
+    ['Hadera', ['hadera']], ['Netivot', ['netivot']],
+    ['Ashkelon', ['ashkelon']],
+    ['Beersheva', ['beersheva', 'beer-sheva', 'be-er-sheva']],
+    ['Raanana', ['raanana', 'ra-anana']]
+  ];
+  const stock = [...new Set(DONNEES.projets.map(p => p.ville))];
+  GRANDES.forEach(([defaut, cles]) => {
+    const v = stock.find(x => cles.indexOf(cleVille(x)) >= 0) || defaut;
+    const a = document.createElement('a');
+    a.href = '#/ville/' + cleVille(v);
+    a.textContent = T(v);
+    zone.appendChild(a);
+  });
 })();
 
 
@@ -11702,6 +11714,24 @@ let POP_ANCRE = null;
 function fermerRappel() {
   if (POP) { POP.remove(); POP = null; }
   POP_ANCRE = null;
+}
+
+/* « Nos programmes » / « Tous les programmes » en pied de page : on remonte
+   en haut, au champ de recherche des programmes (Hillel, 16/12/2026). Avant,
+   le lien pointait sur la page d'accueil, donc ne faisait rien quand on y
+   etait deja. */
+function versRecherche() {
+  const aller = () => {
+    const cible = document.getElementById('entete')
+      || document.querySelector('.wrap');
+    if (cible) cible.scrollIntoView({behavior: 'smooth', block: 'start'});
+    else window.scrollTo({top: 0, behavior: 'smooth'});
+  };
+  if (location.hash && location.hash !== '#/') {
+    location.hash = '#/';
+    setTimeout(aller, 150);
+  } else aller();
+  return false;
 }
 
 function versContact(bouton) {
