@@ -6739,8 +6739,10 @@ async function ficheSurDemande(p) {
         <p class="offre-note">${T('Ces programmes viennent d’être lancés et leur promoteur ne publie pas encore ses prix. Laissez vos coordonnées : nous les obtenons pour vous.')}</p>
       </div></aside>
     </div>
-    ${rassureMini(false)}
+    ${carteProgrammeHTML(p)}
     ${quartierHTML(p.ville)}
+    ${autourHTML(p)}
+    ${rassureMini(false)}
     ${contactHTML(p, 'fiche')}`;
   wireGalerie(p);
   wireContact(p, 'fiche');
