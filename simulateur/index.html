@@ -7565,6 +7565,31 @@ function gmCharger(el) {
       mapTypeControl: false, streetViewControl: false, fullscreenControl: true});
     gmBulle = new google.maps.InfoWindow();
     const limites = new google.maps.LatLngBounds();
+    const modePoints = /[?&]points=1/.test(location.search);
+    if (modePoints) {
+      /* Apercu demande par Hillel (16/12/2026) : UN point par programme.
+         Position relevee = point dore ; sinon centre de la ville, decale un peu
+         pour ne pas empiler (point gris). */
+      const vu = {};
+      (DONNEES.projets || []).forEach(p => {
+        const pos = positionDe(p); if (!pos) return;
+        let lat = +pos.lat, lon = +pos.lon;
+        const exact = !!(DONNEES.lieux || {})[p.cle];
+        if (!exact) { const k = p.ville; vu[k] = (vu[k] || 0) + 1;
+          lat += 0.005 * Math.cos(vu[k] * 2.4) * Math.sqrt(vu[k]); lon += 0.005 * Math.sin(vu[k] * 2.4) * Math.sqrt(vu[k]); }
+        const m = new google.maps.Marker({position: {lat, lng: lon}, map: gmCarte, title: p.nom,
+          icon: {path: google.maps.SymbolPath.CIRCLE, scale: 7, fillColor: exact ? '#c9a227' : '#9a9a9a',
+                 fillOpacity: 1, strokeColor: '#fff', strokeWeight: 2}});
+        m.addListener('click', () => {
+          gmBulle.setContent('<div style="font:14px/1.45 sans-serif"><b>' + esc(p.nom) + '</b><br>' + esc(p.ville || '')
+            + '<br><a href="#/' + esc(p.cle) + '">' + esc(T('Voir le programme')) + ' →</a></div>');
+          gmBulle.open(gmCarte, m);
+        });
+        limites.extend({lat, lng: lon});
+      });
+      gmCarte.fitBounds(limites, 40);
+      return;
+    }
     villes.forEach(v => {
       const pos = {lat: v.lat, lng: v.lon};
       const m = new google.maps.Marker({position: pos, map: gmCarte, title: v.nom,
