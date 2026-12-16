@@ -3665,7 +3665,7 @@ body.fiche-sans-banniere #hero{display:none!important}
 
 /* Google Maps partout (Hillel, 16/12/2026) : plus de carte d'Israël dessinée. */
 .gm-carte{width:100%;height:340px;border:1px solid var(--trait);border-radius:var(--r);background:var(--fond-2);display:block}
-.gm-cadre .gm-carte{height:520px}
+.gm-cadre .gm-carte{height:620px}
 .gm-pastilles{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
 .gm-ville{display:inline-flex;align-items:stretch;border:1px solid var(--trait);border-radius:999px;overflow:hidden;background:var(--fond-2)}
 .gm-pastille{font:inherit;font-size:13.5px;padding:8px 12px;border:0;background:none;cursor:pointer;color:var(--encre);display:inline-flex;gap:6px;align-items:baseline}
@@ -7565,37 +7565,40 @@ function gmCharger(el) {
       mapTypeControl: false, streetViewControl: false, fullscreenControl: true});
     gmBulle = new google.maps.InfoWindow();
     const limites = new google.maps.LatLngBounds();
-    const modePoints = /[?&]points=1/.test(location.search);
-    if (modePoints) {
-      /* Apercu demande par Hillel (16/12/2026) : UN point par programme.
-         Position relevee = point dore ; sinon centre de la ville, decale un peu
-         pour ne pas empiler (point gris). */
-      const vu = {};
-      (DONNEES.projets || []).forEach(p => {
-        const pos = positionDe(p); if (!pos) return;
-        let lat = +pos.lat, lon = +pos.lon;
-        const exact = !!(DONNEES.lieux || {})[p.cle];
-        if (!exact) { const k = p.ville; vu[k] = (vu[k] || 0) + 1;
-          lat += 0.005 * Math.cos(vu[k] * 2.4) * Math.sqrt(vu[k]); lon += 0.005 * Math.sin(vu[k] * 2.4) * Math.sqrt(vu[k]); }
-        const m = new google.maps.Marker({position: {lat, lng: lon}, map: gmCarte, title: p.nom,
-          icon: {path: google.maps.SymbolPath.CIRCLE, scale: 7, fillColor: '#c9a227',
-                 fillOpacity: 1, strokeColor: '#fff', strokeWeight: 2}});
-        m.addListener('click', () => {
-          gmBulle.setContent('<div style="font:14px/1.45 sans-serif"><b>' + esc(p.nom) + '</b><br>' + esc(p.ville || '')
-            + '<br><a href="#/' + esc(p.cle) + '">' + esc(T('Voir le programme')) + ' →</a></div>');
-          gmBulle.open(gmCarte, m);
-        });
-        limites.extend({lat, lng: lon});
+    /* Mélange voulu par Hillel (16/12/2026) : pastilles par ville quand on est
+       dézoomé, un point par programme dès qu'on zoome. */
+    const ZOOM_POINTS = 10;
+    const pastilles = [], points = [];
+    const vu = {};
+    (DONNEES.projets || []).forEach(p => {
+      const pos = positionDe(p); if (!pos) return;
+      let lat = +pos.lat, lon = +pos.lon;
+      if (!(DONNEES.lieux || {})[p.cle]) { const k = p.ville; vu[k] = (vu[k] || 0) + 1;
+        lat += 0.005 * Math.cos(vu[k] * 2.4) * Math.sqrt(vu[k]); lon += 0.005 * Math.sin(vu[k] * 2.4) * Math.sqrt(vu[k]); }
+      const m = new google.maps.Marker({position: {lat, lng: lon}, map: null, title: p.nom,
+        icon: {path: google.maps.SymbolPath.CIRCLE, scale: 8, fillColor: '#c9a227',
+               fillOpacity: 1, strokeColor: '#fff', strokeWeight: 2}});
+      m.addListener('click', () => {
+        gmBulle.setContent('<div style="font:14px/1.45 sans-serif"><b>' + esc(p.nom) + '</b><br>' + esc(p.ville || '')
+          + '<br><a href="#/' + esc(p.cle) + '">' + esc(T('Voir le programme')) + ' →</a></div>');
+        gmBulle.open(gmCarte, m);
       });
-      gmCarte.fitBounds(limites, 40);
-      return;
-    }
+      points.push(m);
+    });
+    const basculer = () => {
+      const zoome = gmCarte.getZoom() >= ZOOM_POINTS;
+      pastilles.forEach(m => m.setMap(zoome ? null : gmCarte));
+      points.forEach(m => m.setMap(zoome ? gmCarte : null));
+      if (zoome !== basculer.etat) gmBulle.close();
+      basculer.etat = zoome;
+    };
     villes.forEach(v => {
       const pos = {lat: v.lat, lng: v.lon};
       const m = new google.maps.Marker({position: pos, map: gmCarte, title: v.nom,
         label: {text: String(v.n), color: '#1a1405', fontWeight: '800'},
         icon: {path: google.maps.SymbolPath.CIRCLE, scale: 15, fillColor: '#c9a227',
                fillOpacity: 1, strokeColor: '#fff', strokeWeight: 3}});
+      pastilles.push(m);
       m.addListener('click', () => {
         gmBulle.setContent('<div style="font:14px/1.45 sans-serif;max-width:260px"><b>' + esc(v.nom) + '</b>'
           + '<ul style="margin:6px 0;padding-left:16px">' + v.progs.map(q =>
@@ -7605,6 +7608,8 @@ function gmCharger(el) {
       });
       limites.extend(pos);
     });
+    gmCarte.addListener('zoom_changed', basculer);
+    gmCarte.addListener('idle', basculer);
     if (villes.length > 1) gmCarte.fitBounds(limites, 40);
     else if (villes.length === 1) { gmCarte.setCenter(limites.getCenter()); gmCarte.setZoom(11); }
   };
