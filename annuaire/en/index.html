@@ -3662,6 +3662,22 @@ body.fiche-sans-banniere #hero{display:none!important}
 .vg .vg-lecture{position:absolute;inset:0;display:grid;place-items:center;
  color:#fff;font-size:14px;text-shadow:0 1px 3px rgba(0,0,0,.7);pointer-events:none}
 
+/* Google Maps partout (Hillel, 16/12/2026) : plus de carte d'Israël dessinée. */
+.gm-carte{width:100%;height:340px;border:1px solid var(--trait);border-radius:var(--r);background:var(--fond-2);display:block}
+.gm-cadre .gm-carte{height:520px}
+.gm-pastilles{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.gm-ville{display:inline-flex;align-items:stretch;border:1px solid var(--trait);border-radius:999px;overflow:hidden;background:var(--fond-2)}
+.gm-pastille{font:inherit;font-size:13.5px;padding:8px 12px;border:0;background:none;cursor:pointer;color:var(--encre);display:inline-flex;gap:6px;align-items:baseline}
+.gm-pastille i{font-style:normal;font-weight:800;color:var(--or-fonce)}
+.gm-pastille em{font-style:normal;color:var(--gris);font-size:12.5px}
+.gm-pastille.actif{background:var(--or);color:#1a1405}
+.gm-pastille.actif i,.gm-pastille.actif em{color:#1a1405}
+.gm-page{display:flex;align-items:center;padding:0 12px;border-left:1px solid var(--trait);font-weight:800;color:var(--action);text-decoration:none}
+.carte-prog .carte-prog-titre{display:flex;gap:8px;align-items:center;font-size:18px;font-weight:750;margin:0 0 4px}
+.carte-prog .carte-osm-lien{display:block;margin-top:8px;font-size:12.5px;font-weight:700;color:var(--action);text-align:right}
+.autour-bloc{grid-template-columns:1fr}
+@media(max-width:900px){.gm-cadre .gm-carte{height:380px}.gm-carte{height:300px}}
+
 /* ============================== Eli =====================================
    L'assistant du site (docs/chatbot-site.md). Uniquement les jetons de la
    peau (--carte, --fond, --encre, --trait, --action...), chacun avec un
@@ -7424,6 +7440,7 @@ async function fiche(p) {
     </div>
     ${loyerHTML(p)}
     ${quartierHTML(p.ville)}
+    ${carteProgrammeHTML(p)}
     ${autourHTML(p)}
     ${contactHTML(p, 'fiche')}
     <div class="card">
@@ -7477,14 +7494,6 @@ function ailleurs(p) {
    Les pastilles suivent les FILTRES : chercher un trois-pieces a moins de
    deux millions redessine la carte. C'est la que la carte cesse d'etre une
    illustration pour devenir un outil. */
-function versEcran(lat, lon) {
-  const c = DONNEES.carte;
-  return [
-    (lon - c.lon_min) / (c.lon_max - c.lon_min) * c.largeur,
-    (c.lat_max - lat) / (c.lat_max - c.lat_min) * c.hauteur,
-  ];
-}
-
 /* Ou poser la pastille d'un programme : sa position relevee si on l'a, sinon
    celle de sa ville. On ne devine jamais une adresse. */
 function positionDe(p) {
@@ -7495,9 +7504,6 @@ function positionDe(p) {
 }
 
 function carteHTML(vus) {
-  const c = DONNEES.carte;
-  if (!c) return '';
-
   // Une pastille par VILLE, pas par programme : a l'echelle du pays, deux
   // immeubles de la meme ville se superposent et deviennent illisibles.
   const parVille = {};
@@ -7514,34 +7520,18 @@ function carteHTML(vus) {
   const groupes = Object.values(parVille);
   if (!groupes.length) return '';
 
+  // Google Maps (Hillel, 16/12/2026 : « que du Google Map, pas la carte
+  // d'Israel dessinee »). Integration sans cle : une seule position par
+  // carte, donc une pastille par ville qui recentre la carte.
   const pastilles = groupes.map(g => {
-    const [x, y] = versEcran(g.lat / g.n, g.lon / g.n);
-    // La taille dit le nombre de programmes, sans jamais devenir un disque
-    // qui mange la carte.
-    const r = Math.min(20, 9 + Math.sqrt(g.n) * 3);
-    return `<a class="pin" href="#/ville/${esc(cleVille(g.ville))}"
-        transform="translate(${x.toFixed(1)},${y.toFixed(1)})"
-        aria-label="${esc(T(g.ville))} · ${g.n} ${g.n > 1 ? T('programmes')
-                                                          : T('programme')}">
-      <circle class="halo" r="${(r + 7).toFixed(1)}"/>
-      <circle class="rond" r="${r.toFixed(1)}"/>
-      <text class="nb" y="4">${g.n}</text>
-      <g class="bulle" transform="translate(0,${-(r + 12)})">
-        <rect x="-72" y="-34" width="144" height="34" rx="9"/>
-        <text y="-20" class="v">${esc(T(g.ville))}</text>
-        <text y="-7" class="p">${shek(g.prix)}</text>
-      </g>
-    </a>`;
+    const lat = (g.lat / g.n).toFixed(4), lon = (g.lon / g.n).toFixed(4);
+    return `<span class="gm-ville">
+      <button type="button" class="gm-pastille" onclick="carteGoogleVers(this,${lat},${lon})"
+        aria-label="${esc(T(g.ville))} · ${g.n} ${g.n > 1 ? T('programmes') : T('programme')}">
+        <b>${esc(T(g.ville))}</b> <i>${g.n}</i> <em>${shek(g.prix)}</em></button>
+      <a class="gm-page" href="#/ville/${esc(cleVille(g.ville))}"
+        title="${esc(T('Voir les programmes'))}">→</a></span>`;
   }).join('');
-
-  // Un repere cache par une pastille n'aide personne : on ne dessine que
-  // ceux qui restent lisibles. Les villes ou Hillel a des programmes sont de
-  // toute facon nommees par la bulle de leur pastille.
-  const poses = groupes.map(g => versEcran(g.lat / g.n, g.lon / g.n));
-  const reperes = (c.reperes || []).filter(v => !poses.some(
-      pt => Math.hypot(pt[0] - v.x, pt[1] - v.y) < 42)).map(v =>
-    `<g class="repere" transform="translate(${v.x},${v.y})">
-       <circle r="2.5"/><text x="7" y="4">${esc(v.nom)}</text></g>`).join('');
 
   return `
   <section class="carte" id="carte">
@@ -7549,13 +7539,49 @@ function carteHTML(vus) {
       <h2>${T('Où sont nos programmes')}</h2>
       <p>${groupes.length} ${groupes.length > 1 ? T('villes') : T('ville')} ·
         ${vus.length} ${vus.length > 1 ? T('programmes') : T('programme')} ·
-        ${T('touchez une ville pour voir ce que nous y suivons.')}</p>
+        ${T('touchez une ville pour la voir sur la carte.')}</p>
     </div>
-    <div class="carte-cadre">
-      ${c.fond.replace('</svg>', reperes + pastilles + '</svg>')}
+    <div class="gm-pastilles">${pastilles}</div>
+    <div class="carte-cadre gm-cadre">
+      <iframe class="gm-carte" id="gm-carte" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="${googleCarteSrc(null, null, 7)}" title="${esc(T('Carte des programmes'))}"
+        allowfullscreen></iframe>
     </div>
-    <p class="carte-note">${T('Contour indicatif, destiné à situer les villes. '
-      + 'Repères géographiques d’après OpenStreetMap.')}</p>
+  </section>`;
+}
+
+/* Une carte Google Maps integree (sans cle). `lat`/`lon` nuls : tout Israel. */
+function googleCarteSrc(lat, lon, zoom) {
+  const q = (lat == null) ? 'Israel' : lat + ',' + lon;
+  return 'https://www.google.com/maps?q=' + encodeURIComponent(q)
+    + '&z=' + zoom + '&hl=' + (DONNEES.langue || 'fr') + '&output=embed';
+}
+function carteGoogleVers(btn, lat, lon) {
+  const f = document.getElementById('gm-carte');
+  if (f) f.src = googleCarteSrc(lat, lon, 12);
+  document.querySelectorAll('.gm-pastille').forEach(b => b.classList.toggle('actif', b === btn));
+}
+
+/* La position d'UN programme, sur Google Maps, visible des l'ouverture de la
+   fiche (Hillel, 16/12/2026). Position arrondie a ~1 km par `lieux.py` :
+   l'adresse exacte reste au CRM. Sans position relevee, on retombe sur la
+   ville. */
+function carteProgrammeHTML(p) {
+  const pos = positionDe(p);
+  if (!pos) return '';
+  const lat = (+pos.lat).toFixed(4), lon = (+pos.lon).toFixed(4);
+  const zoom = (DONNEES.lieux || {})[p.cle] ? 14 : 12;
+  return `
+  <section class="card carte-prog" id="carte-prog">
+    <div class="pad">
+      <h2 class="carte-prog-titre">${picto('quartier')}<span>${T('Où se trouve ce programme')}</span></h2>
+      <p class="dim" style="margin:0 0 10px">${esc(T(p.ville))} · ${T('emplacement approximatif du quartier')}</p>
+      <iframe class="gm-carte" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="${googleCarteSrc(lat, lon, zoom)}" title="${esc(T('Carte du quartier'))}"
+        allowfullscreen></iframe>
+      <a class="carte-osm-lien" href="https://www.google.com/maps/search/?api=1&query=${lat},${lon}"
+        target="_blank" rel="noopener">${T('Voir en plein écran →')}</a>
+    </div>
   </section>`;
 }
 
@@ -7627,18 +7653,12 @@ function autourHTML(p) {
       <span>${esc(T(a.quoi))}</span>
       <em>${a.minutes ? esc(a.minutes + ' ' + T('min à pied')) : ''}</em>
     </div>`).join('');
-  // La carte (OpenStreetMap, zoomable) est volontairement cadree large et
-  // SANS repere : sa position est arrondie a ~1 km par `lieux.py`. Hillel,
-  // 04/11/2026 : l'adresse exacte reste au CRM, la page ne doit pas
-  // permettre de la retrouver.
-  const bbox = bboxAutour(l.lat, l.lon, 3200);
   // L'acces a Tel-Aviv (Hillel, 04/11/2026), visible sans deplier : trajet
   // voiture OSRM hors embouteillages, distance arrondie (autour_programmes.py).
   const tlv = l.tel_aviv;
   const gare = (l.reperes || []).find(a => a.quoi === 'gare');
   const ligneTlv = (tlv && tlv.metres && tlv.voiture_min) ? `
   <p class="tlv-ligne"><b>${T('Tel-Aviv (tours Azrieli)')}</b> · ${esc(distanceArrondie(tlv.metres))} · ${esc(T('{n} min en voiture, route dégagée').replace('{n}', tlv.voiture_min))}${gare ? ` · ${esc(T('gare à {d}').replace('{d}', distanceArrondie(gare.metres)))}` : ''}</p>` : '';
-  const carteHref = `https://www.openstreetmap.org/#map=14/${l.lat}/${l.lon}`;
   return `${ligneTlv}
   <details class="repli-carte">
     <summary>${picto('quartier')}<span>${T('Ce qu’il y a autour')}${aide('quartier')}</span>${CHEV}</summary>
@@ -7651,12 +7671,6 @@ function autourHTML(p) {
       ${lignes ? `<div class="cm-grille">${lignes}</div>` : ''}
       ${reperes ? `<p class="dim" style="margin-top:10px">${T('Plus loin')}</p><div class="cm-grille">${reperes}</div>` : ''}
       <p class="dim" style="font-size:12px;margin-top:8px">${T('Source :')} <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© ${T('contributeurs OpenStreetMap')}</a></p>
-    </div>
-    <div class="autour-carte">
-      <iframe class="carte-osm" loading="lazy"
-        src="https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik"
-        title="${esc(T('Carte du quartier'))}"></iframe>
-      <a class="carte-osm-lien" href="${carteHref}" target="_blank" rel="noopener">${T('Voir en plein écran →')}</a>
     </div>
   </section>
   </details>`;

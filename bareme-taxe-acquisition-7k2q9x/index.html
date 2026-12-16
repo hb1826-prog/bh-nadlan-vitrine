@@ -3619,6 +3619,22 @@ body.fiche-sans-banniere #hero{display:none!important}
 .vg .vg-lecture{position:absolute;inset:0;display:grid;place-items:center;
  color:#fff;font-size:14px;text-shadow:0 1px 3px rgba(0,0,0,.7);pointer-events:none}
 
+/* Google Maps partout (Hillel, 16/12/2026) : plus de carte d'Israël dessinée. */
+.gm-carte{width:100%;height:340px;border:1px solid var(--trait);border-radius:var(--r);background:var(--fond-2);display:block}
+.gm-cadre .gm-carte{height:520px}
+.gm-pastilles{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.gm-ville{display:inline-flex;align-items:stretch;border:1px solid var(--trait);border-radius:999px;overflow:hidden;background:var(--fond-2)}
+.gm-pastille{font:inherit;font-size:13.5px;padding:8px 12px;border:0;background:none;cursor:pointer;color:var(--encre);display:inline-flex;gap:6px;align-items:baseline}
+.gm-pastille i{font-style:normal;font-weight:800;color:var(--or-fonce)}
+.gm-pastille em{font-style:normal;color:var(--gris);font-size:12.5px}
+.gm-pastille.actif{background:var(--or);color:#1a1405}
+.gm-pastille.actif i,.gm-pastille.actif em{color:#1a1405}
+.gm-page{display:flex;align-items:center;padding:0 12px;border-left:1px solid var(--trait);font-weight:800;color:var(--action);text-decoration:none}
+.carte-prog .carte-prog-titre{display:flex;gap:8px;align-items:center;font-size:18px;font-weight:750;margin:0 0 4px}
+.carte-prog .carte-osm-lien{display:block;margin-top:8px;font-size:12.5px;font-weight:700;color:var(--action);text-align:right}
+.autour-bloc{grid-template-columns:1fr}
+@media(max-width:900px){.gm-cadre .gm-carte{height:380px}.gm-carte{height:300px}}
+
 .tx{max-width:880px;margin:0 auto;padding:28px 18px 80px;line-height:1.6}
 .tx .marque{display:block;width:132px;margin:0 auto 8px}
 .tx h1{font-size:28px;text-align:center;margin:18px 0 6px}
