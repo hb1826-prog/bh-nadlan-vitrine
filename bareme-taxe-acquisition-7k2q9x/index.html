@@ -3635,6 +3635,17 @@ body.fiche-sans-banniere #hero{display:none!important}
 .autour-bloc{grid-template-columns:1fr}
 @media(max-width:900px){.gm-cadre .gm-carte{height:380px}.gm-carte{height:300px}}
 
+/* Fiche programme, ordinateur (Hillel, 16/12/2026) : le bas des vignettes
+   tombe au meme niveau que le bas du bloc du prix. La grande image prend la
+   hauteur qui reste ; la mention « vues d'artiste » pend sous la colonne. */
+@media(min-width:981px){
+ .fiche-tete{align-items:stretch;grid-template-columns:minmax(0,1.7fr) minmax(330px,1fr);margin-bottom:34px}
+ .fiche-tete .galerie{display:flex;flex-direction:column;position:relative}
+ .fiche-tete .galerie .grand{flex:1 1 auto;aspect-ratio:auto;min-height:380px}
+ .fiche-tete .galerie .vignettes{flex:none}
+ .fiche-tete .galerie .g-note{position:absolute;left:2px;top:100%;margin:8px 0 0}
+}
+
 .tx{max-width:880px;margin:0 auto;padding:28px 18px 80px;line-height:1.6}
 .tx .marque{display:block;width:132px;margin:0 auto 8px}
 .tx h1{font-size:28px;text-align:center;margin:18px 0 6px}

@@ -3651,6 +3651,17 @@ body.fiche-sans-banniere #hero{display:none!important}
 .autour-bloc{grid-template-columns:1fr}
 @media(max-width:900px){.gm-cadre .gm-carte{height:380px}.gm-carte{height:300px}}
 
+/* Fiche programme, ordinateur (Hillel, 16/12/2026) : le bas des vignettes
+   tombe au meme niveau que le bas du bloc du prix. La grande image prend la
+   hauteur qui reste ; la mention « vues d'artiste » pend sous la colonne. */
+@media(min-width:981px){
+ .fiche-tete{align-items:stretch;grid-template-columns:minmax(0,1.7fr) minmax(330px,1fr);margin-bottom:34px}
+ .fiche-tete .galerie{display:flex;flex-direction:column;position:relative}
+ .fiche-tete .galerie .grand{flex:1 1 auto;aspect-ratio:auto;min-height:380px}
+ .fiche-tete .galerie .vignettes{flex:none}
+ .fiche-tete .galerie .g-note{position:absolute;left:2px;top:100%;margin:8px 0 0}
+}
+
 @font-face{font-family:'Cormorant';src:url('/annuaire/charte/cormorant-latin.woff2') format('woff2');font-weight:300 700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Cormorant';src:url('/annuaire/charte/cormorant-latin-ext.woff2') format('woff2');font-weight:300 700;font-display:swap;unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Cormorant';src:url('/annuaire/charte/cormorant-cyrillic.woff2') format('woff2');font-weight:300 700;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:'Cormorant';font-style:italic;src:url('/annuaire/charte/cormorant-italic-latin.woff2') format('woff2');font-weight:300 700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Frank Ruhl';src:url('/annuaire/charte/frank-ruhl-hebrew.woff2') format('woff2');font-weight:300 900;font-display:swap;unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
 :root:root:root{
  --or:#C9A227;
