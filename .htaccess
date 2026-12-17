@@ -10,6 +10,12 @@ ErrorDocument 404 /404.html
   </FilesMatch>
 </IfModule>
 
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_HOST} ^www\.bh-nadlan\.com$ [NC]
+  RewriteRule ^(.*)$ https://bh-nadlan.com/$1 [R=301,L]
+</IfModule>
+
 # Anciennes pages partenaires -> leur page thehomeselect.com
 RedirectMatch 302 ^/annuaire/p/blg\-immobilier(/.*)?$ https://thehomeselect.com/bi666590/
 RedirectMatch 302 ^/annuaire/p/building\-partners(/.*)?$ https://thehomeselect.com/bp611403/
