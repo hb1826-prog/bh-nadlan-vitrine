@@ -4548,6 +4548,14 @@ html[lang=en] body.charte .ch-temoin blockquote::before,html[lang=he] body.chart
 html[lang=pt] body.charte .ch-temoin blockquote::before{content:"“"}
 html[lang=ru] body.charte .ch-temoin blockquote::before,html[lang=es] body.charte .ch-temoin blockquote::before{content:"«"}
 body.charte .ch-temoin figcaption{margin-top:22px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--gris)}
+/* Temoignages propres a un partenaire (17/12/2026) : textes plus longs, donc
+   plus petits ; la capture de la publication d'origine en vignette cliquable. */
+body.charte .ch-temoin-propre{display:flex;flex-direction:column;background:#fff;padding:clamp(24px,3vw,40px);border-radius:4px}
+body.charte .ch-temoin-propre blockquote{font-size:clamp(18px,1.3vw,21px);line-height:1.5}
+body.charte .ch-temoin-capture{display:flex;align-items:center;gap:16px;margin-top:22px;color:var(--ch-encre);text-decoration:none;font-size:13px;letter-spacing:.04em}
+body.charte .ch-temoin-capture img{width:96px;height:120px;object-fit:cover;object-position:top;border-radius:3px;box-shadow:0 2px 10px rgba(0,0,0,.12);flex:none}
+body.charte .ch-temoin-capture span{text-decoration:underline;text-underline-offset:3px}
+body.charte .ch-temoin-capture:hover img{box-shadow:0 4px 18px rgba(0,0,0,.2)}
 
 /* ------------------------------------------------------------ EliA */
 body.charte .ch-elia{padding:clamp(80px,9vw,130px) 0}
@@ -8028,6 +8036,22 @@ function quiAvis(qui) {
 function avisHTML() {
   const avis = DONNEES.avis || [];
   if (!avis.length) return '';
+  /* Les temoignages PROPRES a un partenaire (17/12/2026) : sa parole a lui,
+     dans la langue de ses clients, avec la capture de la publication
+     d'origine a cote du texte recopie. */
+  if (avis[0].propre) return `
+  <section class="avis ch-temoins ch-temoins-propres ch-bloc" id="avis"><div class="ch-wrap">
+    <div class="ch-tete-section"><div class="ch-apparait"><p class="ch-overline">${T('Témoignages')}</p>
+      <h2>${T('Ce qu’en disent')} <em>${T('nos clients.')}</em></h2></div></div>
+    <div class="ch-grille">${avis.map(a => `
+      <figure class="ch-temoin ch-temoin-propre ch-apparait">
+        <blockquote${a.langue ? ` lang="${esc(a.langue)}"` : ''}>${esc(a.texte)}</blockquote>
+        <figcaption>${esc(a.qui)}${a.ou ? ' · ' + esc(a.ou) : ''}</figcaption>${a.image ? `
+        <a class="ch-temoin-capture" href="${esc(a.image)}" target="_blank" rel="noopener">
+          <img src="${esc(a.image)}" alt="${esc(T('Publication d’origine') + ' · ' + a.qui)}" loading="lazy" decoding="async">
+          <span>${T('Voir la publication d’origine')}</span></a>` : ''}
+      </figure>`).join('')}</div>
+  </div></section>`;
   if (DONNEES.charte) return `
   <section class="avis ch-temoins ch-bloc" id="avis"><div class="ch-wrap">
     <div class="ch-tete-section"><div class="ch-apparait"><p class="ch-overline">${T('Ils ont acheté avec nous')}</p>
