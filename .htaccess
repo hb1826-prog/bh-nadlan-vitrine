@@ -19,7 +19,7 @@ ErrorDocument 404 /404.html
 # Anciennes pages partenaires -> leur page thehomeselect.com
 RedirectMatch 302 ^/annuaire/p/blg\-immobilier(/.*)?$ https://thehomeselect.com/bi666590/
 RedirectMatch 302 ^/annuaire/p/building\-partners(/.*)?$ https://thehomeselect.com/bp611403/
-RedirectMatch 302 ^/annuaire/p/danyela\-weis(/.*)?$ https://thehomeselect.com/dw516658/
+RedirectMatch 302 ^/annuaire/p/danyela\-weis(/.*)?$ https://thehomeselect.com/habayta-israel/
 RedirectMatch 302 ^/annuaire/p/gad(/.*)?$ https://thehomeselect.com/ga699220/
 RedirectMatch 302 ^/annuaire/p/yoan\-atali(/.*)?$ https://thehomeselect.com/ya585110/
 RedirectMatch 302 ^/annuaire/p/yohan\-aouzi(/.*)?$ https://thehomeselect.com/yeh636966/
