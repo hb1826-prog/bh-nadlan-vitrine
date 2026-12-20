@@ -352,7 +352,7 @@ input::placeholder{color:var(--gris);opacity:.4;font-weight:400}
         <div class="lab">Réglages d'Hillel</div>
         <div class="reste" style="margin:0">Montants saisis hors taxe : la TVA de 18 % est ajoutée, tout est affiché TTC. Frais de conseil et d'accompagnement modifiables dans le chiffrage.</div>
         <label class="lab" for="courtier-mois">Courtier payé à S + … mois <span class="fac">(facultatif)</span></label>
-        <input id="courtier-mois" class="pct" inputmode="numeric" autocomplete="off" placeholder="ex. 36">
+        <input id="courtier-mois" class="pct" inputmode="numeric" autocomplete="off" placeholder="défaut : 6 mois avant la livraison">
         <label class="lab" for="av-promo">Avocat du promoteur (offert, avancé puis déduit), en ₪ TTC <span class="fac">(facultatif, neuf)</span></label>
         <input id="av-promo" class="pct" inputmode="numeric" autocomplete="off" placeholder="ex. 6 950">
         <div class="aide-champ">Avancé à la signature, déduit du dernier paiement : le total ne change pas.</div>
@@ -577,7 +577,7 @@ function peindreCalendrier(c){
     });
     const finPct = Math.max(100 - fin, 0);
     if (finPct > 0.001) poser(1e6, 'À la livraison', S.liv ? MOIS_FR[S.liv.m - 1] + ' ' + S.liv.a : '', fp(finPct) + ' % du prix (solde)', part(finPct), true);
-    posCourtier(1e6 - 0.5, 'À la mise en place du crédit');
+    posCourtier(1e6 - 180, '6 mois avant la livraison · mise en place du crédit');
   }
   G.sort((a, b) => a.k - b.k);
   const dernier = G.filter(g => g.prix).pop();
