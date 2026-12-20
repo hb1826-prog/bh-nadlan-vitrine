@@ -379,13 +379,13 @@ input::placeholder{color:var(--gris);opacity:.4;font-weight:400}
         <div class="annexes">
           <div class="an-titre">Frais annexes</div>
           <div class="an-grille">
-            <div class="an-c"><div class="nom">Frais de conseil et d'accompagnement<small id="n-frais">1 % + TVA · affiché TTC</small></div><div class="val" id="v-frais">—</div>
-              <div class="edit" id="ed-frais" hidden><input inputmode="decimal" autocomplete="off" placeholder="1" aria-label="Frais de conseil et d'accompagnement, hors taxe"><div class="un"><button type="button" data-u="pct" aria-pressed="true">%</button><button type="button" data-u="mt" aria-pressed="false">₪</button></div></div></div>
             <div class="an-c"><div class="nom">Taxe d'acquisition<small id="n-taxe">selon votre situation</small></div><div class="val" id="v-taxe">—</div></div>
             <div class="an-c"><div class="nom">Avocat<small id="n-avocat">0,5 % + TVA · affiché TTC</small></div><div class="val" id="v-avocat">—</div>
               <div class="edit" id="ed-avocat"><input inputmode="decimal" autocomplete="off" placeholder="0,5" aria-label="Honoraires d'avocat"><div class="un"><button type="button" data-u="pct" aria-pressed="true">%</button><button type="button" data-u="mt" aria-pressed="false">₪</button></div></div></div>
-            <div class="an-c an-large" id="l-courtier"><div class="nom">Courtier en crédit<small id="n-courtier">1 % du montant emprunté + TVA · affiché TTC</small></div><div class="val" id="v-courtier">—</div>
+            <div class="an-c" id="l-courtier"><div class="nom">Courtier en crédit<small id="n-courtier">1 % du montant emprunté + TVA · affiché TTC</small></div><div class="val" id="v-courtier">—</div>
               <div class="edit" id="ed-courtier"><input inputmode="decimal" autocomplete="off" placeholder="1" aria-label="Honoraires du courtier"><div class="un"><button type="button" data-u="pct" aria-pressed="true">%</button><button type="button" data-u="mt" aria-pressed="false">₪</button></div></div></div>
+            <div class="an-c an-large"><div class="nom">Frais de conseil et d'accompagnement<small id="n-frais">1 % + TVA · affiché TTC</small></div><div class="val" id="v-frais">—</div>
+              <div class="edit" id="ed-frais" hidden><input inputmode="decimal" autocomplete="off" placeholder="1" aria-label="Frais de conseil et d'accompagnement, hors taxe"><div class="un"><button type="button" data-u="pct" aria-pressed="true">%</button><button type="button" data-u="mt" aria-pressed="false">₪</button></div></div></div>
           </div>
           <details class="pq"><summary>Pourquoi prendre un avocat ?</summary>
             <p>En Israël, l'avocat vérifie le promoteur, le contrat et les garanties bancaires avant que vous ne versiez quoi que ce soit, puis enregistre le bien à votre nom. C'est lui qui vous protège si le chantier prend du retard ou si les conditions changent.</p>
@@ -447,10 +447,10 @@ input::placeholder{color:var(--gris);opacity:.4;font-weight:400}
 <script>
 /* Les chiffres viennent du Python à chaque fabrication (build/simulateur-direct/fabriquer.py) :
    barèmes et TVA de fiscalite.py, taux et durées de credit.py, cours de change.py. Rien n'est recopié ici. */
-const D = {"hillel": false, "page": "simulateur", "tva": 0.18, "avocat_pct": 0.5, "accompagnement_pct": 1.0, "courtier_pct": 1.0, "taux": 4.5, "durees": [10, 15, 20, 25, 30], "duree_defaut": 25, "profils": {"etranger": {"plafond": 50, "tr": [[6055070, 0.08], [null, 0.1]]}, "oleh": {"plafond": 75, "tr": [[1978745, 0], [6055070, 0.005], [20183565, 0.08], [null, 0.1]]}, "israelien_second": {"plafond": 50, "tr": [[6055070, 0.08], [null, 0.1]]}, "israelien_unique": {"plafond": 75, "tr": [[1978745, 0], [2347040, 0.035], [6055070, 0.05], [20183565, 0.08], [null, 0.1]]}}, "cours": {"EUR": 3.5607, "USD": 3.321, "date": "18/12/2026"}, "guichet": "https://api.bh-nadlan.com", "calendly": "https://calendly.com/hb1826/30min"};
+const D = {"hillel": false, "page": "simulateur", "tva": 0.18, "avocat_pct": 0.5, "accompagnement_pct": 1.0, "accompagnement_revente_pct": 2.0, "courtier_pct": 1.0, "taux": 4.5, "durees": [10, 15, 20, 25, 30], "duree_defaut": 25, "profils": {"etranger": {"plafond": 50, "tr": [[6055070, 0.08], [null, 0.1]]}, "oleh": {"plafond": 75, "tr": [[1978745, 0], [6055070, 0.005], [20183565, 0.08], [null, 0.1]]}, "israelien_second": {"plafond": 50, "tr": [[6055070, 0.08], [null, 0.1]]}, "israelien_unique": {"plafond": 75, "tr": [[1978745, 0], [2347040, 0.035], [6055070, 0.05], [20183565, 0.08], [null, 0.1]]}}, "cours": {"EUR": 3.5607, "USD": 3.321, "date": "18/12/2026"}, "guichet": "https://api.bh-nadlan.com", "calendly": "https://calendly.com/hb1826/30min"};
 const COURS = {ILS: 1, EUR: D.cours.EUR, USD: D.cours.USD};
 const SYMB = {ILS: '₪', EUR: '€', USD: '$'};
-const TVA = D.tva, AVOCAT_PCT = D.avocat_pct, ACCOMP_PCT = D.accompagnement_pct, COURTIER_PCT = D.courtier_pct, TAUX_CREDIT = D.taux;
+const TVA = D.tva, AVOCAT_PCT = D.avocat_pct, ACCOMP_NEUF = D.accompagnement_pct, ACCOMP_ANCIEN = D.accompagnement_revente_pct, COURTIER_PCT = D.courtier_pct, TAUX_CREDIT = D.taux;
 const INF = Infinity;
 const COURTS = {etranger: 'Investisseur étranger', oleh: 'Oleh Hadash (nouvel immigrant)', israelien_second: 'Israélien · 2e bien', israelien_unique: 'Israélien · 1er bien'};
 const PROFILS = {};
@@ -458,9 +458,9 @@ Object.keys(COURTS).forEach(k => { PROFILS[k] = {court: COURTS[k], plafond: D.pr
 const TAUX_TXT = String(TAUX_CREDIT.toFixed(2)).replace('.', ',') + ' %';
 const SIG_ANCIEN = 10;   // seconde main : 10 % à la signature du contrat, 90 % dans le mois
 const PP = () => S.pp && S.type === 'neuf';
-/* Avec une Alvaat Kablan, il y a TOUJOURS une mashkanta (Hillel, 20/12/2026) : elle solde l'Alvaat Kablan avant la livraison.
-   Par défaut (S.ltv = -2) son montant = celui de l'Alvaat Kablan, dans la limite du plafond de financement ; jamais « sans prêt ». */
-const LTV_EFF = () => (PP() && S.ltv <= 0) ? Math.min(S.ppPct || 0, PROFILS[S.profil].plafond) : Math.max(S.ltv, 0);
+/* La mashkanta (crédit immobilier) = le montant SAISI, ou la part choisie, y compris avec une Alvaat Kablan (modèle Mezrahi,
+   Hillel 20/12/2026) : elle rembourse une partie de l'Alvaat Kablan 90 jours avant la livraison, le reste sur les fonds propres. */
+const LTV_EFF = () => Math.max(S.ltv, 0);
 const AVEC_PRET = () => S.emprunt > 0 || LTV_EFF() > 0;
 const PRET = (p) => S.emprunt > 0 ? Math.min(S.emprunt, p) : Math.round(p * LTV_EFF() / 100);
 const LTV = () => S.ltv;   // part du prix financée : prêt promoteur saisi, ou prêt bancaire choisi
@@ -468,7 +468,7 @@ const LTV = () => S.ltv;   // part du prix financée : prêt promoteur saisi, ou
    Sur le site, jamais : un « ?hillel » tapé dans l'adresse ne change rien. */
 const HILLEL = D.hillel === true;
 /* Un courtier dès qu'il y a un crédit : prêt bancaire, ou crédit promoteur (Alvaat Kablan). */
-const AVEC_COURTIER = () => AVEC_PRET() || (PP() && S.ppPct > 0);
+const AVEC_COURTIER = () => AVEC_PRET();   // 1 % de la mashkanta, jamais de l'Alvaat Kablan
 const LTVS = [25, 40, 50, 60, 70, 75].filter(v => v <= 75), DUREES = D.durees;
 const S = {loyer: 0, mode: 'prix', saisie: 0, prix: 0, devise: 'ILS', profil: 'etranger', ltv: 50, emprunt: 0, avocat: {u: 'pct', v: 0}, courtier: {u: 'pct', v: 0}, frais: {u: 'pct', v: 0}, courtierMois: 0, duree: D.duree_defaut, canal: 'wa', indexation: null, type: 'neuf', sig: null, solde: 'fin', mois: 0, etapes: [], liv: null, ppJours: 60, ppPct: null, ppFin: 5, pp: false, ouvert: true, envoye: false};
 const $ = (i) => document.getElementById(i);
@@ -489,8 +489,9 @@ function calcul(p){
   const t = taxe(p, S.profil);
   const honor = (st, base, def) => st.v > 0 ? (st.u === 'pct' ? Math.round(base * st.v / 100 * (1 + TVA)) : Math.round(st.v * (1 + TVA))) : Math.round(base * def / 100 * (1 + TVA));
   const avocat = honor(S.avocat, p, AVOCAT_PCT);
+  const ACCOMP_PCT = S.type === 'ancien' ? ACCOMP_ANCIEN : ACCOMP_NEUF;   // 1 % HT neuf, 2 % HT seconde main (fiscalite.py)
   const frais = HILLEL ? honor(S.frais, p, ACCOMP_PCT) : Math.round(p * ACCOMP_PCT / 100 * (1 + TVA));
-  const baseCourtier = emprunt > 0 ? emprunt : (PP() && S.ppPct > 0 ? Math.round(p * S.ppPct / 100) : 0);
+  const baseCourtier = emprunt;
   const courtier = baseCourtier > 0 ? honor(S.courtier, baseCourtier, COURTIER_PCT) : 0;
   const total = t + avocat + frais + courtier, cout = p + total;
   const mens = mensualite(emprunt, TAUX_CREDIT, S.duree);
@@ -583,7 +584,7 @@ function peindreCalendrier(c){
   const part = (pct) => Math.round(p * pct / 100);
   let h = '<h3>Calendrier de paiement</h3>' + (S.type === 'neuf' && S.indexation ? '<div class="reste" style="margin:-2px 0 6px">' + (S.indexation === 'sans' ? 'Paiements sans indexation.' : 'Avec indexation : montants avant indexation, à titre indicatif.') + '</div>' : '');
   /* Chaque date regroupe tout ce qui se paie à ce moment-là (prix, frais, taxe, courtier) : la somme du calendrier = le coût total. */
-  const G = [];
+  const G = [], INFOS = [];
   const poser = (k, titre, sous, lib, m, prix) => {
     let g = G.find(x => x.k === k);
     if (!g){ g = {k, titre, sous, items: [], prix: false}; G.push(g); }
@@ -612,10 +613,22 @@ function peindreCalendrier(c){
     const finPct = Math.max(100 - fin, 0);
     if (finPct > 0.001) poser(1e6, 'À la livraison', S.liv ? MOIS_FR[S.liv.m - 1] + ' ' + S.liv.a : '', fp(finPct) + ' % du prix (solde)', part(finPct), true);
     posCourtier(1e6 - 180, '6 mois avant la livraison · mise en place du crédit');
+    if (PP() && S.ppPct > 0){
+      const ak = part(S.ppPct), mk = Math.min(PRET(p), ak);
+      const txt = mk > 0 ? 'La mashkanta de ' + fmt(mk) + ' ₪ rembourse ' + (mk < ak ? 'une partie de l\'Alvaat Kablan, le reste (' + fmt(ak - mk) + ' ₪) sur vos fonds propres' : 'l\'Alvaat Kablan')
+                         : 'L\'Alvaat Kablan (' + fmt(ak) + ' ₪) est remboursée sur vos fonds propres';
+      INFOS.push({k: 1e6 - 90, titre: '90 jours avant la livraison', sous: S.liv ? dateVers(90) : '', txt: txt + ' (pour information, déjà compté dans le prix)'});
+    }
   }
   G.sort((a, b) => a.k - b.k);
+  INFOS.forEach(x => { let i = G.findIndex(g => g.k > x.k); if (i < 0) i = G.length; G.splice(i, 0, {k: x.k, titre: x.titre, sous: x.sous, items: [[x.txt, 0]], info: true}); });
   let paye = 0;
   G.forEach(g => {
+    if (g.info){
+      CAL.groupes.push({titre: g.titre, sous: g.sous || '', items: [[g.items[0][0], 0]], somme: 0, info: true});
+      h += '<div class="cal-l" style="color:var(--gris)"><span>' + g.titre + (g.sous ? ' <span style="font-size:12px">(' + g.sous + ')</span>' : '') + '<small>' + g.items[0][0] + '</small></span><b></b></div>';
+      return;
+    }
     const somme = g.items.reduce((a, [, m]) => a + m, 0); paye += somme;
     CAL.groupes.push({titre: g.titre, sous: g.sous || '', items: g.items.map(([l, m]) => [l, Math.round(m)]), somme: Math.round(somme)});
     const det = g.items.length > 1 ? g.items.map(([l, m]) => '<small>• ' + l + ' : ' + fmt(m) + ' ₪</small>').join('') : '<small>' + g.items[0][0] + '</small>';
@@ -626,12 +639,7 @@ function peindreCalendrier(c){
   if (fin <= 100.001 || ancien) h += '<div class="cal-l" style="border-bottom:2px solid var(--encre)"><span><b style="font:600 16px var(--sans);text-align:left">Total payé</b><small>prix, taxe et frais compris</small></span><b>' + montant(paye) + '</b></div>';
   if (!ancien && Math.max(100 - fin, 0) <= 0.001 && S.liv) h += '<div class="reste" style="margin:8px 0 0">Livraison prévue : ' + MOIS_FR[S.liv.m - 1] + ' ' + S.liv.a + '.</div>';
   if (ancien){ z.innerHTML = h; return; }
-  if (PP() && S.ppPct > 0){
-    const ak = part(S.ppPct), mk = Math.min(PRET(p), ak);
-    h += ligne('90 jours avant la livraison · remboursement de l\'Alvaat Kablan par le crédit immobilier (mashkanta)',
-      fp(S.ppPct) + ' % du prix' + (ak - mk > 0 ? ' · dont crédit immobilier ' + fmt(mk) + ' ₪, dont votre apport ' + fmt(ak - mk) + ' ₪' : '') + ' · pour information, déjà compté dans le prix', ak);
-  }
-  if (AVEC_PRET()) h += ligne(PP() ? 'Crédit immobilier (mashkanta)' : 'Prêt', (PP() ? 'rembourse l\'Alvaat Kablan 90 jours avant la livraison · mensualité ' + fmt(mensualite(PRET(p), TAUX_CREDIT, S.duree)) + ' ₪ sur ' + S.duree + ' ans · ' : 'sert à payer le solde · ') + fp(PRET(p) / p * 100) + ' % du prix', PRET(p));
+  if (AVEC_PRET()) h += ligne(PP() ? 'Mashkanta (crédit immobilier)' : 'Prêt', (PP() ? 'rembourse une partie de l\'Alvaat Kablan 90 jours avant la livraison · mensualité ' + fmt(mensualite(PRET(p), TAUX_CREDIT, S.duree)) + ' ₪ sur ' + S.duree + ' ans · ' : 'sert à payer le solde · ') + fp(PRET(p) / p * 100) + ' % du prix', PRET(p));
   h += '<details class="pq"><summary>Et si la livraison a du retard ?</summary><p>En Israël, la loi vous oblige à tenir les échéances de paiement indiquées au contrat, même si le promoteur a du retard.</p><p>Le promoteur s\'engage de son côté à payer des indemnités de retard. À titre indicatif : jusqu\'à 30 jours de retard, il y a droit, sans indemnité. Au-delà, le deuxième mois, il paie rétroactivement 75 % du loyer (dans un périmètre de 5 km), 100 % le troisième mois, puis 125 % chaque mois suivant.</p></details>';
   z.innerHTML = h;
 }
@@ -715,7 +723,7 @@ function peindre(){
   ['avocat', 'courtier', 'frais'].forEach((k) => {
     const st = S[k], z = $('ed-' + k);
     z.querySelectorAll('.un button').forEach((bt) => bt.setAttribute('aria-pressed', bt.dataset.u === st.u));
-    const def = {avocat: '0,5 % + TVA · affiché TTC', courtier: '1 % du montant emprunté + TVA · affiché TTC', frais: '1 % + TVA · affiché TTC'}[k];
+    const def = {avocat: '0,5 % + TVA · affiché TTC', courtier: '1 % du montant emprunté + TVA · affiché TTC', frais: (S.type === 'ancien' ? String(ACCOMP_ANCIEN) : String(ACCOMP_NEUF)).replace('.', ',') + ' % + TVA · affiché TTC'}[k];
     if (k === 'frais' && !HILLEL){ $('n-frais').textContent = def; return; }
     $('n-' + k).textContent = st.v > 0 ? (st.u === 'pct' ? fp(st.v) + ' %' + (k === 'courtier' ? ' du montant emprunté' : '') + ' + TVA · affiché TTC' : fmt(st.v) + ' ₪ HT + TVA · affiché TTC') : def + ' · modifiable';
   });
@@ -781,12 +789,12 @@ function puces(id, items, get, set){
 }
 function dessinerPuces(){
   puces('type', [['neuf', 'Neuf (promoteur)'], ['ancien', 'Seconde main']], () => S.type, (v) => { S.type = v; });
-  puces('pp', [[false, 'Sans Alvaat Kablan'], [true, 'Avec Alvaat Kablan (prêt promoteur)']], () => S.pp, (v) => { S.pp = v; if (v && !S.indexation) S.indexation = 'sans'; if (v && !S.emprunt) S.ltv = -2; if (!v && S.ltv === -2) S.ltv = 50; });
+  puces('pp', [[false, 'Sans Alvaat Kablan'], [true, 'Avec Alvaat Kablan (prêt promoteur)']], () => S.pp, (v) => { S.pp = v; if (v && !S.indexation) S.indexation = 'sans';  });
   puces('indexation', [['sans', 'Sans indexation'], ['avec', 'Avec indexation']], () => S.indexation, (v) => { S.indexation = v; });
   puces('profil', Object.entries(PROFILS).map(([k, p]) => [k, p.court]), () => S.profil, (v) => { S.profil = v; });
   const plafond = PROFILS[S.profil].plafond;
   if (S.ltv > plafond) S.ltv = plafond;
-  puces('ltv', [...(PP() ? [[-2, 'Montant de l\'Alvaat Kablan' + (S.ppPct ? ' (' + String(LTV_EFF()).replace('.', ',') + ' %)' : '')]] : [[0, 'Sans prêt']]), ...LTVS.filter(v => v <= plafond).map(v => [v, v + ' %'])], () => S.emprunt > 0 ? -1 : S.ltv, (v) => { S.ltv = v; S.emprunt = 0; $('emprunt').value = ''; });
+  puces('ltv', [[0, PP() ? 'Sans mashkanta' : 'Sans prêt'], ...LTVS.filter(v => v <= plafond).map(v => [v, v + ' %'])], () => S.emprunt > 0 ? -1 : S.ltv, (v) => { S.ltv = v; S.emprunt = 0; $('emprunt').value = ''; });
   puces('duree', DUREES.map(d => [d, d + ' ans']), () => S.duree, (v) => { S.duree = v; });
 }
 groupe('mode','mode'); groupe('canal','canal');
@@ -836,14 +844,15 @@ function rapport(nom){
     if (S.liv) projet.push(['Livraison prévue', MOIS_FR[S.liv.m - 1] + ' ' + S.liv.a]);
     if (S.indexation) projet.push(['Indexation', S.indexation === 'sans' ? 'Sans indexation' : 'Avec indexation']);
   }
-  projet.push([PP() ? 'Crédit immobilier (mashkanta)' : 'Prêt', AVEC_PRET() ? fmt(PRET(S.prix)) + ' ₪ (' + fp(PRET(S.prix) / S.prix * 100) + ' % du prix), sur ' + S.duree + ' ans' : 'Sans prêt']);
+  projet.push([PP() ? 'Mashkanta (crédit immobilier)' : 'Prêt', AVEC_PRET() ? fmt(PRET(S.prix)) + ' ₪ (' + fp(PRET(S.prix) / S.prix * 100) + ' % du prix), sur ' + S.duree + ' ans' + (PP() ? ', rembourse une partie de l\'Alvaat Kablan' : '') : (PP() ? 'Sans mashkanta' : 'Sans prêt')]);
   if (S.loyer) projet.push(['Loyer indiqué', fmt(S.loyer) + ' ₪ par mois']);
   const credit = [];
   if (AVEC_PRET()) credit.push([txt('n-mens').replace(sous('n-mens'), '').trim(), sous('n-mens'), Math.round(c.mens), ' / mois']);
   if (S.loyer) credit.push(['Prêt payé par le loyer', 'emprunt maximal pour une mensualité égale au loyer', Math.round(c.emp), '']);
   const verdict = AVEC_PRET() && S.loyer > 0 && c.mens > 0 ? txt('vd-msg') : '';
-  const annexes = [["Frais de conseil et d'accompagnement", $('n-frais').textContent, c.frais], ["Taxe d'acquisition", $('n-taxe').textContent, c.taxe], ['Avocat', $('n-avocat').textContent, c.avocat]];
+  const annexes = [["Taxe d'acquisition", $('n-taxe').textContent, c.taxe], ['Avocat', $('n-avocat').textContent, c.avocat]];
   if (AVEC_COURTIER()) annexes.push(['Courtier en crédit', $('n-courtier').textContent, c.courtier]);
+  annexes.push(["Frais de conseil et d'accompagnement", $('n-frais').textContent, c.frais]);
   const fin = [['Coût total du projet', '', c.total], [txt('n-top').replace(sous('n-top'), '').trim(), sous('n-top'), S.mode === 'apport' ? S.prix : c.sign]];
   const renta = S.loyer ? [['Rentabilité brute', 'loyer annuel / prix', c.rb], ['Rentabilité nette', "loyer annuel / coût total, frais d'achat compris", c.rn]] : [];
   return {nom: (nom || '').slice(0, 80), projet_nom: (q.get('projet') || '').slice(0, 90), cle: (q.get('cle') || '').slice(0, 90),
