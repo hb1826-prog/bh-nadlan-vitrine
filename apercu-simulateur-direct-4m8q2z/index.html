@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" dir="ltr">
 <head>
 <meta charset="utf-8">
 <!--bh-shabbat--><style>
@@ -106,7 +106,7 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden)veri
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Simulateur d'achat · BH Nadlan</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Simulez l'achat d'un bien en Israël : taxe d'acquisition, frais, crédit, calendrier de paiement. Calcul en direct.">
+<meta name="description" content="Simulez l&#x27;achat d&#x27;un bien en Israël : taxe d&#x27;acquisition, frais, crédit, calendrier de paiement. Calcul en direct.">
 <link rel="icon" href="/annuaire/favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -350,7 +350,7 @@ input::placeholder{color:var(--gris);opacity:.4;font-weight:400}
       </div>
 
       <div class="verdict" id="verdict" hidden>
-        <div><small>Votre mensualité de crédit</small><div class="v" id="vd-mens">—</div></div>
+        <div><small>Votre mensualité de crédit, à titre indicatif</small><div class="v" id="vd-mens">—</div></div>
         <div><small>Loyer que vous indiquez</small><div class="v l" id="vd-loyer">—</div></div>
         <div class="msg" id="vd-msg"></div>
       </div>
@@ -448,7 +448,7 @@ input::placeholder{color:var(--gris);opacity:.4;font-weight:400}
 <script>
 /* Les chiffres viennent du Python à chaque fabrication (build/simulateur-direct/fabriquer.py) :
    barèmes et TVA de fiscalite.py, taux et durées de credit.py, cours de change.py. Rien n'est recopié ici. */
-const D = {"hillel": false, "page": "simulateur", "tva": 0.18, "avocat_pct": 0.5, "accompagnement_pct": 1.0, "accompagnement_revente_pct": 2.0, "courtier_pct": 1.0, "taux": 4.5, "durees": [10, 15, 20, 25, 30], "duree_defaut": 25, "profils": {"etranger": {"plafond": 50, "tr": [[6055070, 0.08], [null, 0.1]]}, "oleh": {"plafond": 75, "tr": [[1978745, 0], [6055070, 0.005], [20183565, 0.08], [null, 0.1]]}, "israelien_second": {"plafond": 50, "tr": [[6055070, 0.08], [null, 0.1]]}, "israelien_unique": {"plafond": 75, "tr": [[1978745, 0], [2347040, 0.035], [6055070, 0.05], [20183565, 0.08], [null, 0.1]]}}, "cours": {"EUR": 3.5607, "USD": 3.321, "date": "18/12/2026"}, "guichet": "https://api.bh-nadlan.com", "calendly": "https://calendly.com/hb1826/30min"};
+const D = {"hillel": false, "page": "simulateur", "tva": 0.18, "avocat_pct": 0.5, "accompagnement_pct": 1.0, "accompagnement_revente_pct": 2.0, "courtier_pct": 1.0, "taux": 4.5, "durees": [10, 15, 20, 25, 30], "duree_defaut": 25, "profils": {"etranger": {"plafond": 50, "tr": [[6055070, 0.08], [null, 0.1]]}, "oleh": {"plafond": 75, "tr": [[1978745, 0], [6055070, 0.005], [20183565, 0.08], [null, 0.1]]}, "israelien_second": {"plafond": 50, "tr": [[6055070, 0.08], [null, 0.1]]}, "israelien_unique": {"plafond": 75, "tr": [[1978745, 0], [2347040, 0.035], [6055070, 0.05], [20183565, 0.08], [null, 0.1]]}}, "cours": {"EUR": 3.5607, "USD": 3.321, "date": "18/12/2026"}, "guichet": "https://api.bh-nadlan.com", "calendly": "https://calendly.com/hb1826/30min", "langue": "fr", "locale": "fr-FR"};
 const COURS = {ILS: 1, EUR: D.cours.EUR, USD: D.cours.USD};
 const SYMB = {ILS: '₪', EUR: '€', USD: '$'};
 const TVA = D.tva, AVOCAT_PCT = D.avocat_pct, ACCOMP_NEUF = D.accompagnement_pct, ACCOMP_ANCIEN = D.accompagnement_revente_pct, COURTIER_PCT = D.courtier_pct, TAUX_CREDIT = D.taux;
@@ -526,16 +526,19 @@ function apercuPct(x){
   return '<span>' + t.slice(0, tete) + '</span><span class="fl">' + t.slice(tete).replace(/\d/g, () => Math.floor(Math.random() * 10)) + ' %</span>';
 }
 function nombre(v){ const x = parseFloat(String(v).replace(/\s/g, '').replace(',', '.')); return isFinite(x) && x > 0 ? x : null; }
-const MOIS_FR = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+/* T('…') marque un mot isolé à traduire (fabriquer.py) ; le reste des phrases est repéré seul. */
+const T = (s) => s;
+const MOIS_FR = Array.from({length: 12}, (_, i) => new Intl.DateTimeFormat(D.locale || 'fr-FR', {month: 'long'}).format(new Date(2026, i, 15)));
+const UNITES = {jours: T('jours'), mois: T('mois')};
 function jours(e){ return (e.n || 0) * (e.unite === 'mois' ? 30 : 1); }
 function libelleEtape(e){
   const n = e.n ? e.n + ' ' : '… ';
-  return n + e.unite + (e.ref === 'sig' ? ' après la signature' : ' avant la livraison');
+  return n + UNITES[e.unite] + (e.ref === 'sig' ? ' après la signature' : T(' avant la livraison'));
 }
 function dateVers(retrancher){
   if (!S.liv) return '';
   const d = new Date(S.liv.a, S.liv.m - 1, 15); d.setDate(d.getDate() - retrancher);
-  return 'vers ' + MOIS_FR[d.getMonth()] + ' ' + d.getFullYear();
+  return T('vers ') + MOIS_FR[d.getMonth()] + ' ' + d.getFullYear();
 }
 /* Tous les paiements avant la livraison, dans l'ordre du temps. */
 function echeances(){
@@ -594,7 +597,7 @@ function peindreCalendrier(c){
     g.items.push([lib, m]); if (prix) g.prix = true;
   };
   const courtierK = S.courtierMois > 0 ? S.courtierMois * 30 : null;
-  const posCourtier = (kDefaut, titreDefaut) => { if (c.courtier > 0) poser(courtierK !== null ? courtierK : kDefaut, courtierK !== null ? S.courtierMois + ' mois après la signature' : titreDefaut, courtierK !== null ? 'S + ' + S.courtierMois + ' mois' : '', 'Courtier en crédit (TTC)', c.courtier); };
+  const posCourtier = (kDefaut, titreDefaut) => { if (c.courtier > 0) poser(courtierK !== null ? courtierK : kDefaut, courtierK !== null ? S.courtierMois + ' mois après la signature' : titreDefaut, courtierK !== null ? 'S + ' + S.courtierMois + T(' mois') : '', 'Courtier en crédit (TTC)', c.courtier); };
   const signature = (pct) => {
     poser(0, 'À la signature', '', fp(pct) + ' % du prix' + (S.type === 'neuf' ? ', versé au promoteur' : ''), part(pct), true);
     poser(0, '', '', 'Frais d\'avocat (TTC)', c.avocat);
@@ -610,7 +613,7 @@ function peindreCalendrier(c){
     signature(S.sig);
     poser(60, 'Dans les 60 jours après la signature', 'S + 60 jours', 'Taxe d\'acquisition · ' + PROFILS[S.profil].court, c.taxe);
     ech.forEach(x => {
-      if (x.credit) poser(x.k, S.ppJours + ' jours après la signature', 'S + ' + S.ppJours + ' jours', fp(x.pct) + ' % du prix au promoteur · crédit à votre nom (Alvaat Kablan, prêt promoteur), intérêts et frais à sa charge', part(x.pct), true);
+      if (x.credit) poser(x.k, S.ppJours + ' jours après la signature', 'S + ' + S.ppJours + T(' jours'), fp(x.pct) + ' % du prix au promoteur · crédit à votre nom (Alvaat Kablan, prêt promoteur), intérêts et frais à sa charge', part(x.pct), true);
       else poser(x.k, (x.solde ? 'Solde · ' : '') + libelleEtape(x.e), x.e.ref === 'liv' ? dateVers(jours(x.e)) : '', fp(x.pct) + ' % du prix' + (x.auto ? ' · montant calculé' : ''), part(x.pct), true);
     });
     const finPct = Math.max(100 - fin, 0);
@@ -620,7 +623,7 @@ function peindreCalendrier(c){
       const ak = part(S.ppPct), mk = Math.min(PRET(p), ak);
       const txt = mk > 0 ? 'La mashkanta de ' + fmt(mk) + ' ₪ rembourse ' + (mk < ak ? 'une partie de l\'Alvaat Kablan, le reste (' + fmt(ak - mk) + ' ₪) sur vos fonds propres' : 'l\'Alvaat Kablan')
                          : 'L\'Alvaat Kablan (' + fmt(ak) + ' ₪) est remboursée sur vos fonds propres';
-      INFOS.push({k: 1e6 - 90, titre: '90 jours avant la livraison', sous: S.liv ? dateVers(90) : '', txt: txt + ' (pour information, déjà compté dans le prix)'});
+      INFOS.push({k: 1e6 - 90, titre: T('90 jours avant la livraison'), sous: S.liv ? dateVers(90) : '', txt: txt + ' (pour information, déjà compté dans le prix)'});
     }
   }
   G.sort((a, b) => a.k - b.k);
@@ -664,13 +667,13 @@ function dessinerEtapes(){
 $('ajout-etape').onclick = () => { S.etapes.push({ref: 'sig', n: 0, unite: 'jours', pct: null}); dessinerEtapes(); peindre(); };
 $('sig').addEventListener('input', () => { S.sig = nombre($('sig').value); peindre(); });
 const selM = $('liv-m'), selA = $('liv-a');
-selM.innerHTML = '<option value="">Mois</option>' + MOIS_FR.map((m, i) => '<option value="' + (i + 1) + '">' + m.charAt(0).toUpperCase() + m.slice(1) + '</option>').join('');
+selM.innerHTML = '<option value="">' + T('Mois') + '</option>' + MOIS_FR.map((m, i) => '<option value="' + (i + 1) + '">' + m.charAt(0).toUpperCase() + m.slice(1) + '</option>').join('');
 const an0 = new Date().getFullYear();
 selA.innerHTML = '<option value="">Année</option>' + Array.from({length: 11}, (_, i) => '<option value="' + (an0 + i) + '">' + (an0 + i) + '</option>').join('');
 function lireLivraison(){ S.liv = selM.value && selA.value ? {m: +selM.value, a: +selA.value} : null; peindre(); }
 selM.onchange = selA.onchange = lireLivraison;
 // raccourcis : « dans 3 ans et demi » remplit le mois et l'année
-[['dans 2 ans', 24], ['dans 2 ans et demi', 30], ['dans 3 ans', 36], ['dans 3 ans et demi', 42], ['dans 4 ans', 48]].forEach(([lib, mois]) => {
+[[T('dans 2 ans'), 24], [T('dans 2 ans et demi'), 30], [T('dans 3 ans'), 36], [T('dans 3 ans et demi'), 42], [T('dans 4 ans'), 48]].forEach(([lib, mois]) => {
   const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = lib; b.setAttribute('aria-pressed', 'false');
   b.onclick = () => { const d = new Date(); d.setMonth(d.getMonth() + mois); selM.value = d.getMonth() + 1; selA.value = d.getFullYear(); lireLivraison(); };
   $('liv-rapide').appendChild(b);
@@ -695,13 +698,13 @@ function peindre(){
   $('lab-sig').textContent = PP() ? 'Mon apport (%)' : 'Versement à la signature (% du prix)';
   const sousTop = !neuf ? '10 % du prix à la signature, avocat et accompagnement compris' : (S.sig > 0 ? 'versement au promoteur, avocat et accompagnement compris' : 'avocat et accompagnement, sans le versement au promoteur (à indiquer)');
   $('n-top').innerHTML = S.mode === 'prix' ? 'À sortir à la signature<small>' + sousTop + '</small>' : 'Prix maximum du bien<small>avec cet apport, taxe et frais compris</small>';
-  $('n-mens').innerHTML = PP() ? 'Mensualité du crédit immobilier<small>mis en place avant la livraison · taux moyen ' + TAUX_TXT + '</small>' : 'Mensualité du prêt<small>taux moyen ' + TAUX_TXT + '</small>';
-  $('lab-fin').textContent = PP() ? 'Étape 1 · Prêt promoteur (Alvaat Kablan)' : 'Financement';
+  $('n-mens').innerHTML = PP() ? 'Mensualité du crédit immobilier<small>à titre indicatif · mis en place avant la livraison · taux moyen ' + TAUX_TXT + '</small>' : 'Mensualité du prêt<small>à titre indicatif · taux moyen ' + TAUX_TXT + '</small>';
+  $('lab-fin').textContent = PP() ? 'Étape 1 · Prêt promoteur (Alvaat Kablan)' : T('Financement');
   $('aide-ltv').hidden = !PP();
   $('lab-ltv').textContent = PP() ? 'Étape 2 · Solde du prêt promoteur et crédit immobilier' : 'Part financée par un prêt';
   $('pp-extra').hidden = !PP();
   const aLoyer = S.loyer > 0;
-  $('equiv-loyer').textContent = aLoyer ? 'À titre indicatif : ' + equiv(S.loyer) + ' par mois' : '';
+  $('equiv-loyer').textContent = aLoyer ? 'À titre indicatif : ' + equiv(S.loyer) + T(' par mois') : '';
   $('l-rb').hidden = $('l-rn').hidden = !aLoyer;
   $('l-emp').hidden = !aLoyer;
   $('l-mens').hidden = !AVEC_PRET();
@@ -735,7 +738,7 @@ function peindre(){
   if (S.emprunt > 0){
     const pct = S.emprunt / S.prix * 100;
     ea.style.color = pct > plaf + 0.001 ? '#B3261E' : '';
-    ea.textContent = pct > plaf + 0.001 ? 'Soit ' + fp(pct) + ' % du prix : au-delà de ' + plaf + ' %, plafond de financement (soit ' + fmt(S.prix * plaf / 100) + ' ₪ au maximum).' : 'Soit ' + fp(pct) + ' % du prix' + (pct > PROFILS[S.profil].banque + 0.001 ? ', sous réserve d\'accord de la banque.' : '.');
+    ea.textContent = pct > plaf + 0.001 ? T('Soit ') + fp(pct) + ' % du prix : au-delà de ' + plaf + ' %, plafond de financement (soit ' + fmt(S.prix * plaf / 100) + ' ₪ au maximum).' : T('Soit ') + fp(pct) + ' % du prix' + (pct > PROFILS[S.profil].banque + 0.001 ? ', sous réserve d\'accord de la banque.' : '.');
   } else { ea.style.color = ''; ea.textContent = S.ltv > PROFILS[S.profil].banque ? 'Sous réserve d\'accord de la banque.' : ''; }
   const vd = $('verdict'), aCredit = AVEC_PRET() && c.mens > 0;
   vd.hidden = !aCredit;
@@ -799,7 +802,7 @@ function dessinerPuces(){
   const plafond = PROFILS[S.profil].plafond;
   if (S.ltv > plafond) S.ltv = plafond;
   puces('ltv', [[0, PP() ? 'Sans mashkanta' : 'Sans prêt'], ...LTVS.filter(v => v <= plafond).map(v => [v, v + ' %'])], () => S.emprunt > 0 ? -1 : S.ltv, (v) => { S.ltv = v; S.emprunt = 0; $('emprunt').value = ''; });
-  puces('duree', DUREES.map(d => [d, d + ' ans']), () => S.duree, (v) => { S.duree = v; });
+  puces('duree', DUREES.map(d => [d, d + T(' ans')]), () => S.duree, (v) => { S.duree = v; });
 }
 groupe('mode','mode'); groupe('canal','canal');
 [['courtier-mois', 'courtierMois']].forEach(([id, cle]) => $(id).addEventListener('input', () => {
@@ -843,18 +846,18 @@ function rapport(nom){
   const sous = (id) => { const e = $(id); const s = e && e.querySelector('small'); return s ? s.textContent.trim() : ''; };
   const projet = [['Prix du bien', fmt(S.prix) + ' ₪'], ['Type de bien', S.type === 'neuf' ? 'Neuf (promoteur)' : 'Seconde main'], ['Votre situation', PROFILS[S.profil].court]];
   if (S.type === 'neuf'){
-    if (PP()) projet.push(['Financement', 'Alvaat Kablan (prêt promoteur)' + (S.ppPct ? ', ' + fp(S.ppPct) + ' % du prix' : '')]);
+    if (PP()) projet.push([T('Financement'), 'Alvaat Kablan (prêt promoteur)' + (S.ppPct ? ', ' + fp(S.ppPct) + ' % du prix' : '')]);
     if (S.sig) projet.push([PP() ? 'Mon apport à la signature' : 'Versement à la signature', fp(S.sig) + ' % du prix']);
     if (S.liv) projet.push(['Livraison prévue', MOIS_FR[S.liv.m - 1] + ' ' + S.liv.a]);
-    if (S.indexation) projet.push(['Indexation', S.indexation === 'sans' ? 'Sans indexation' : 'Avec indexation']);
+    if (S.indexation) projet.push([T('Indexation'), S.indexation === 'sans' ? 'Sans indexation' : 'Avec indexation']);
   }
-  projet.push([PP() ? 'Mashkanta (crédit immobilier)' : 'Prêt', AVEC_PRET() ? fmt(PRET(S.prix)) + ' ₪ (' + fp(PRET(S.prix) / S.prix * 100) + ' % du prix), sur ' + S.duree + ' ans' + (PP() ? ', rembourse une partie de l\'Alvaat Kablan' : '') : (PP() ? 'Sans mashkanta' : 'Sans prêt')]);
+  projet.push([PP() ? 'Mashkanta (crédit immobilier)' : 'Prêt', AVEC_PRET() ? fmt(PRET(S.prix)) + ' ₪ (' + fp(PRET(S.prix) / S.prix * 100) + ' % du prix), sur ' + S.duree + T(' ans') + (PP() ? ', rembourse une partie de l\'Alvaat Kablan' : '') : (PP() ? 'Sans mashkanta' : 'Sans prêt')]);
   if (S.loyer) projet.push(['Loyer indiqué', fmt(S.loyer) + ' ₪ par mois']);
   const credit = [];
   if (AVEC_PRET()) credit.push([txt('n-mens').replace(sous('n-mens'), '').trim(), sous('n-mens'), Math.round(c.mens), ' / mois']);
   if (S.loyer) credit.push(['Prêt payé par le loyer', 'emprunt maximal pour une mensualité égale au loyer', Math.round(c.emp), '']);
   const verdict = AVEC_PRET() && S.loyer > 0 && c.mens > 0 ? txt('vd-msg') : '';
-  const annexes = [["Taxe d'acquisition", $('n-taxe').textContent, c.taxe], ['Avocat', $('n-avocat').textContent, c.avocat]];
+  const annexes = [["Taxe d'acquisition", $('n-taxe').textContent, c.taxe], [T('Avocat'), $('n-avocat').textContent, c.avocat]];
   if (AVEC_COURTIER()) annexes.push(['Courtier en crédit', $('n-courtier').textContent, c.courtier]);
   annexes.push(["Frais de conseil et d'accompagnement", $('n-frais').textContent, c.frais]);
   const fin = [['Coût total du projet', '', c.total], [txt('n-top').replace(sous('n-top'), '').trim(), sous('n-top'), S.mode === 'apport' ? S.prix : c.sign]];
@@ -873,6 +876,7 @@ function porteValide(){
 ['nom','tel','mail'].forEach(i => $(i).addEventListener('input', porteValide));
 $('canal').addEventListener('click', () => setTimeout(porteValide, 0));
 /* Le résumé de la simulation, en note sur la fiche du CRM (le guichet garde 600 caractères). */
+/*SANS-TRADUCTION*/
 function resume(){
   const c = calcul(), f = (n) => fmt(n) + ' ₪';
   const l = ['Simulateur en direct', (S.type === 'neuf' ? 'neuf' : 'seconde main') + ', ' + f(S.prix), PROFILS[S.profil].court];
@@ -887,32 +891,33 @@ function resume(){
   l.push('à la signature ' + f(c.sign), 'coût total ' + f(c.total));
   return l.join(' · ');
 }
+/*FIN-SANS-TRADUCTION*/
 function provenance(){
   const q = new URLSearchParams(location.search), pv = {};
   if (q.get('utm_source')){ pv.source = q.get('utm_source'); pv.support = q.get('utm_medium') || 'lien';
     ['campagne:utm_campaign','contenu:utm_content','fbclid:fbclid','gclid:gclid'].forEach(x => { const [k, v] = x.split(':'); if (q.get(v)) pv[k] = q.get(v); }); }
   return pv;
 }
-async function envoyerLead(raison){
+async function envoyerLead(raison, avecEtat){
   const brut = $('nom').value.trim().split(/\s+/), q = new URLSearchParams(location.search);
   const corps = {prenom: brut[0] || '', nom: brut.slice(1).join(' '), tel: $('tel').value.trim(), mail: $('mail').value.trim(),
     mot: (raison ? raison + ' — ' : '') + resume(), societe: $('pot').value, projet: (q.get('projet') || '').slice(0, 90),
     budget: S.prix > 0 ? String(Math.round(S.prix)) : '', page: q.get('source') === 'fiche' ? 'fiche-simulateur' : (D.page || 'simulateur'), profil: S.profil,
     emprunt_pct: AVEC_PRET() && S.prix > 0 ? Math.round(PRET(S.prix) / S.prix * 100) : 0, emprunt_duree: AVEC_PRET() ? S.duree : '',
-    revente: S.type === 'ancien' ? '1' : '', langue: 'fr', provenance: provenance(), url: location.href.slice(0, 500),
+    revente: S.type === 'ancien' ? '1' : '', provenance: provenance(), url: location.href.slice(0, 500),
     fuseau: (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; } })(),
     test: q.get('test') === '1' ? 1 : 0, t: Date.now() - DEPART,
-    etat: raison && raison.indexOf('Recevoir') === 0 ? etatCourant() : undefined};
+    langue: D.langue || 'fr', etat: avecEtat ? etatCourant() : undefined};
   const r = await fetch(D.guichet + '/lead', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(corps)});
   if (!r.ok) throw new Error('refus ' + r.status);
 }
 $('debloquer').onclick = async () => {
   $('debloquer').disabled = true; $('porte-erreur').hidden = true;
-  try { await envoyerLead('Recevoir ma simulation en PDF'); S.envoye = true; peindre(); }
+  try { await envoyerLead(/*SANS-TRADUCTION*/'Recevoir ma simulation en PDF'/*FIN-SANS-TRADUCTION*/, true); S.envoye = true; peindre(); }
   catch (e) { $('porte-erreur').hidden = false; porteValide(); }
 };
-$('zoom').href = D.calendly;
-$('zoom').addEventListener('click', () => { if (porteValide() && !S.envoye) envoyerLead('Zoom demandé (Calendly ouvert)').catch(() => {}); });
+if (D.calendly) $('zoom').href = D.calendly; else { $('zoom').remove(); document.querySelector('#porte .ou').remove(); }
+$('zoom').addEventListener('click', () => { if (porteValide() && !S.envoye) envoyerLead(/*SANS-TRADUCTION*/'Zoom demandé (Calendly ouvert)'/*FIN-SANS-TRADUCTION*/).catch(() => {}); });
 /* Version d'Hillel : pas de porte (il n'est pas un visiteur) ; l'envoi d'un mini-site reste sur l'ancien simulateur. */
 if (HILLEL){
   $('porte').style.display = 'none'; $('ouvert').style.display = 'none';
@@ -955,7 +960,7 @@ if (HILLEL){
     const tel = E.client ? (E.client.phone || '') : $('env-tel').value.trim(), mail = E.client ? (E.client.email || '') : $('env-mail').value.trim();
     if (!E.client && !$('env-prenom').value.trim()) return etatEnv('Il faut le prénom (avec le téléphone).', false);
     if (!tel && !mail) return etatEnv('Il faut un téléphone.', false);
-    if (!confirm('Envoyer la simulation à ' + qui + (tel ? ' au ' + tel : '') + (mail ? (tel ? ' et ' : ' ') + 'à ' + mail : '') + ' ?')) return;
+    if (!confirm('Envoyer la simulation à ' + qui + (tel ? T(' au ') + tel : '') + (mail ? (tel ? T(' et ') : ' ') + 'à ' + mail : '') + ' ?')) return;
     $('env-go').disabled = true; etatEnv('Envoi en cours…');
     try {
       const r = await poster();
@@ -997,7 +1002,7 @@ function etatCourant(){ const e = {}; CLES_ETAT.forEach(k => { e[k] = S[k]; }); 
 /* Côté serveur (fabriquer.page(..., etat=...)) : la page se remplit avec ces réglages et écrit son rapport, que le serveur lit. */
 if (D.etat){ CLES_ETAT.forEach(k => { if (k in D.etat) S[k] = D.etat[k]; }); }
 $('cours').textContent = 'Cours réels de la Banque d\'Israël au ' + D.cours.date + ' : 1 € = ' + D.cours.EUR.toFixed(4).replace('.', ',') + ' ₪ · 1 $ = ' + D.cours.USD.toFixed(4).replace('.', ',') + ' ₪';
-document.querySelectorAll('.taux-moyen').forEach(x => { x.textContent = 'taux moyen ' + TAUX_TXT; });
+document.querySelectorAll('.taux-moyen').forEach(x => { x.textContent = T('taux moyen ') + TAUX_TXT; });
 peindre();
 if (D.etat){ const pre = document.createElement('pre'); pre.id = 'rapport-serveur'; pre.textContent = JSON.stringify(rapport(D.etat_nom || '')); document.body.appendChild(pre); }
 /* Intégré dans une fiche programme (iframe) : la page dit sa hauteur à la fiche. */
