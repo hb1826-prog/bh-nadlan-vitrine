@@ -458,8 +458,11 @@ Object.keys(COURTS).forEach(k => { PROFILS[k] = {court: COURTS[k], plafond: D.pr
 const TAUX_TXT = String(TAUX_CREDIT.toFixed(2)).replace('.', ',') + ' %';
 const SIG_ANCIEN = 10;   // seconde main : 10 % à la signature du contrat, 90 % dans le mois
 const PP = () => S.pp && S.type === 'neuf';
-const AVEC_PRET = () => S.emprunt > 0 || S.ltv > 0;
-const PRET = (p) => S.emprunt > 0 ? Math.min(S.emprunt, p) : Math.round(p * S.ltv / 100);
+/* Avec une Alvaat Kablan, il y a TOUJOURS une mashkanta (Hillel, 20/12/2026) : elle solde l'Alvaat Kablan avant la livraison.
+   Par défaut (S.ltv = -2) son montant = celui de l'Alvaat Kablan, dans la limite du plafond de financement ; jamais « sans prêt ». */
+const LTV_EFF = () => (PP() && S.ltv <= 0) ? Math.min(S.ppPct || 0, PROFILS[S.profil].plafond) : Math.max(S.ltv, 0);
+const AVEC_PRET = () => S.emprunt > 0 || LTV_EFF() > 0;
+const PRET = (p) => S.emprunt > 0 ? Math.min(S.emprunt, p) : Math.round(p * LTV_EFF() / 100);
 const LTV = () => S.ltv;   // part du prix financée : prêt promoteur saisi, ou prêt bancaire choisi
 /* Version d'Hillel (fabriquée à part, servie derrière son lien secret) : frais de conseil et d'accompagnement modifiables, mois du courtier.
    Sur le site, jamais : un « ?hillel » tapé dans l'adresse ne change rien. */
@@ -623,8 +626,12 @@ function peindreCalendrier(c){
   if (fin <= 100.001 || ancien) h += '<div class="cal-l" style="border-bottom:2px solid var(--encre)"><span><b style="font:600 16px var(--sans);text-align:left">Total payé</b><small>prix, taxe et frais compris</small></span><b>' + montant(paye) + '</b></div>';
   if (!ancien && Math.max(100 - fin, 0) <= 0.001 && S.liv) h += '<div class="reste" style="margin:8px 0 0">Livraison prévue : ' + MOIS_FR[S.liv.m - 1] + ' ' + S.liv.a + '.</div>';
   if (ancien){ z.innerHTML = h; return; }
-  if (PP() && S.ppPct > 0) h += ligne('À la livraison · remboursement du crédit promoteur', fp(S.ppPct) + ' % du prix · réglé avec votre crédit immobilier et votre apport', part(S.ppPct));
-  if (AVEC_PRET()) h += ligne(PP() ? 'Crédit immobilier (mashkanta)' : 'Prêt', (PP() ? 'solde le prêt promoteur et le reste à payer · ' : 'sert à payer le solde · ') + fp(PRET(p) / p * 100) + ' % du prix', PRET(p));
+  if (PP() && S.ppPct > 0){
+    const ak = part(S.ppPct), mk = Math.min(PRET(p), ak);
+    h += ligne('90 jours avant la livraison · remboursement de l\'Alvaat Kablan par le crédit immobilier (mashkanta)',
+      fp(S.ppPct) + ' % du prix' + (ak - mk > 0 ? ' · dont crédit immobilier ' + fmt(mk) + ' ₪, dont votre apport ' + fmt(ak - mk) + ' ₪' : '') + ' · pour information, déjà compté dans le prix', ak);
+  }
+  if (AVEC_PRET()) h += ligne(PP() ? 'Crédit immobilier (mashkanta)' : 'Prêt', (PP() ? 'rembourse l\'Alvaat Kablan 90 jours avant la livraison · mensualité ' + fmt(mensualite(PRET(p), TAUX_CREDIT, S.duree)) + ' ₪ sur ' + S.duree + ' ans · ' : 'sert à payer le solde · ') + fp(PRET(p) / p * 100) + ' % du prix', PRET(p));
   h += '<details class="pq"><summary>Et si la livraison a du retard ?</summary><p>En Israël, la loi vous oblige à tenir les échéances de paiement indiquées au contrat, même si le promoteur a du retard.</p><p>Le promoteur s\'engage de son côté à payer des indemnités de retard. À titre indicatif : jusqu\'à 30 jours de retard, il y a droit, sans indemnité. Au-delà, le deuxième mois, il paie rétroactivement 75 % du loyer (dans un périmètre de 5 km), 100 % le troisième mois, puis 125 % chaque mois suivant.</p></details>';
   z.innerHTML = h;
 }
@@ -774,12 +781,12 @@ function puces(id, items, get, set){
 }
 function dessinerPuces(){
   puces('type', [['neuf', 'Neuf (promoteur)'], ['ancien', 'Seconde main']], () => S.type, (v) => { S.type = v; });
-  puces('pp', [[false, 'Sans Alvaat Kablan'], [true, 'Avec Alvaat Kablan (prêt promoteur)']], () => S.pp, (v) => { S.pp = v; if (v && !S.indexation) S.indexation = 'sans'; });
+  puces('pp', [[false, 'Sans Alvaat Kablan'], [true, 'Avec Alvaat Kablan (prêt promoteur)']], () => S.pp, (v) => { S.pp = v; if (v && !S.indexation) S.indexation = 'sans'; if (v && !S.emprunt) S.ltv = -2; if (!v && S.ltv === -2) S.ltv = 50; });
   puces('indexation', [['sans', 'Sans indexation'], ['avec', 'Avec indexation']], () => S.indexation, (v) => { S.indexation = v; });
   puces('profil', Object.entries(PROFILS).map(([k, p]) => [k, p.court]), () => S.profil, (v) => { S.profil = v; });
   const plafond = PROFILS[S.profil].plafond;
   if (S.ltv > plafond) S.ltv = plafond;
-  puces('ltv', [[0, 'Sans prêt'], ...LTVS.filter(v => v <= plafond).map(v => [v, v + ' %'])], () => S.emprunt > 0 ? -1 : S.ltv, (v) => { S.ltv = v; S.emprunt = 0; $('emprunt').value = ''; });
+  puces('ltv', [...(PP() ? [[-2, 'Montant de l\'Alvaat Kablan' + (S.ppPct ? ' (' + String(LTV_EFF()).replace('.', ',') + ' %)' : '')]] : [[0, 'Sans prêt']]), ...LTVS.filter(v => v <= plafond).map(v => [v, v + ' %'])], () => S.emprunt > 0 ? -1 : S.ltv, (v) => { S.ltv = v; S.emprunt = 0; $('emprunt').value = ''; });
   puces('duree', DUREES.map(d => [d, d + ' ans']), () => S.duree, (v) => { S.duree = v; });
 }
 groupe('mode','mode'); groupe('canal','canal');
