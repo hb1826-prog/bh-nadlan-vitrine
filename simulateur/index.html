@@ -404,25 +404,40 @@ input::placeholder{color:var(--gris);opacity:.4;font-weight:400}
 
       <button type="button" class="cta" id="pdf" hidden style="margin-top:16px">PDF</button>
       <div class="reste" id="pdf-etat" hidden></div>
+      <div class="sous-bloc" id="envoi" hidden style="margin-top:14px">
+        <div class="lab" style="margin-top:0">Envoyer au client</div>
+        <input id="env-cherche" class="champ-loyer" autocomplete="off" placeholder="Client du CRM : nom ou téléphone" aria-label="Chercher un client du CRM">
+        <div id="env-liste"></div>
+        <div id="env-choisi" class="reste" hidden></div>
+        <div class="duo2" id="env-direct" style="margin-top:8px">
+          <div><input id="env-prenom" class="champ-loyer" autocomplete="off" placeholder="Prénom" aria-label="Prénom"></div>
+          <div><input id="env-tel" class="champ-loyer" type="tel" autocomplete="off" placeholder="Téléphone" aria-label="Téléphone"></div>
+          <div><input id="env-nom" class="champ-loyer" autocomplete="off" placeholder="Nom (facultatif)" aria-label="Nom"></div>
+          <div><input id="env-mail" class="champ-loyer" type="email" autocomplete="off" placeholder="Mail (facultatif)" aria-label="Mail"></div>
+        </div>
+        <div class="aide-champ">Prénom et téléphone suffisent : le PDF part sur WhatsApp, et aussi par mail si un mail est donné.</div>
+        <button type="button" class="cta" id="env-go" style="margin-top:10px">Envoyer</button>
+        <div class="reste" id="env-etat" hidden></div>
+      </div>
       <div class="porte" id="porte" hidden>
-        <p>Recevez cette simulation par WhatsApp ou par mail, à garder ou à partager.</p>
-        <div class="canal" id="canal">
+        <p>Recevez cette simulation en PDF sur WhatsApp (et par mail si vous le souhaitez), à garder ou à partager.</p>
+        <div class="canal" id="canal" hidden>
           <button type="button" class="chip" data-v="wa" aria-pressed="true">Par WhatsApp</button>
           <button type="button" class="chip" data-v="mail" aria-pressed="false">Par mail</button>
         </div>
         <div class="champs">
           <input id="nom" autocomplete="name" placeholder="Nom et prénom" aria-label="Nom et prénom">
           <input id="tel" type="tel" autocomplete="tel" placeholder="Téléphone" aria-label="Téléphone">
-          <input id="mail" type="email" autocomplete="email" placeholder="E-mail" aria-label="E-mail" style="grid-column:1/-1">
+          <input id="mail" type="email" autocomplete="email" placeholder="E-mail (facultatif)" aria-label="E-mail" style="grid-column:1/-1">
           <input id="pot" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         </div>
-        <div class="aide-champ" id="porte-aide">Nom et prénom, puis votre téléphone (WhatsApp) ou votre e-mail.</div>
+        <div class="aide-champ" id="porte-aide">Nom et prénom, puis votre téléphone (WhatsApp). L'e-mail est facultatif.</div>
         <button type="button" class="cta" id="debloquer" disabled>Recevoir ma simulation</button>
         <p class="ou">ou, pour en parler de vive voix</p>
         <a class="cta cta2" id="zoom" href="#" target="_blank" rel="noopener">Réserver un Zoom de 30 minutes</a>
 
       </div>
-      <div class="ouvert" id="ouvert">Merci, c'est bien reçu : nous vous envoyons votre simulation très vite. Changez le prix ou la situation, les chiffres suivent en direct.</div>
+      <div class="ouvert" id="ouvert">Merci, c'est envoyé : votre simulation complète en PDF arrive dans un instant sur votre WhatsApp (et par mail si vous l'avez indiqué). Changez le prix ou la situation, les chiffres suivent en direct.</div>
       <div class="reste" id="porte-erreur" hidden style="color:#B3261E">L'envoi n'a pas abouti. Réessayez dans un instant, ou réservez directement un Zoom.</div>
       <p class="avert">Estimation indicative. Le taux réel dépend de votre situation, du montant emprunté et de la durée.</p>
     </section>
@@ -831,7 +846,7 @@ function rapport(nom){
 function porteValide(){
   const nom = $('nom').value.trim().length > 1;
   const tel = $('tel').value.replace(/\D/g,'').length >= 8, mail = /\S+@\S+\.\S+/.test($('mail').value);
-  $('debloquer').disabled = !(nom && (S.canal === 'mail' ? mail : tel));
+  $('debloquer').disabled = !(nom && (tel || mail));
   return nom && (tel || mail);
 }
 ['nom','tel','mail'].forEach(i => $(i).addEventListener('input', porteValide));
@@ -865,13 +880,14 @@ async function envoyerLead(raison){
     emprunt_pct: AVEC_PRET() && S.prix > 0 ? Math.round(PRET(S.prix) / S.prix * 100) : 0, emprunt_duree: AVEC_PRET() ? S.duree : '',
     revente: S.type === 'ancien' ? '1' : '', langue: 'fr', provenance: provenance(), url: location.href.slice(0, 500),
     fuseau: (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; } })(),
-    test: q.get('test') === '1' ? 1 : 0, t: Date.now() - DEPART};
+    test: q.get('test') === '1' ? 1 : 0, t: Date.now() - DEPART,
+    etat: raison && raison.indexOf('Recevoir') === 0 ? etatCourant() : undefined};
   const r = await fetch(D.guichet + '/lead', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(corps)});
   if (!r.ok) throw new Error('refus ' + r.status);
 }
 $('debloquer').onclick = async () => {
   $('debloquer').disabled = true; $('porte-erreur').hidden = true;
-  try { await envoyerLead('Recevoir ma simulation par ' + (S.canal === 'mail' ? 'mail' : 'WhatsApp')); S.envoye = true; peindre(); }
+  try { await envoyerLead('Recevoir ma simulation en PDF'); S.envoye = true; peindre(); }
   catch (e) { $('porte-erreur').hidden = false; porteValide(); }
 };
 $('zoom').href = D.calendly;
@@ -881,6 +897,53 @@ if (HILLEL){
   $('porte').style.display = 'none'; $('ouvert').style.display = 'none';
   /* Le PDF de la simulation : fabriqué par le serveur à partir de ce que montre l'écran, téléchargé ; rien ne part seul. */
   $('pdf').hidden = false;
+  /* Envoyer au client : prénom + téléphone suffisent (WhatsApp), ou un client du CRM. Le serveur refait les chiffres. */
+  $('envoi').hidden = false;
+  const E = {client: null, canal: 'whatsapp'};
+  const base = location.pathname.replace(/\/$/, '');
+  const etatEnv = (m, ok) => { const e = $('env-etat'); e.hidden = false; e.textContent = m; e.style.color = ok === false ? '#B3261E' : ''; };
+  let minuterie = null;
+  $('env-cherche').addEventListener('input', () => {
+    clearTimeout(minuterie);
+    const q = $('env-cherche').value.trim();
+    if (q.length < 2){ $('env-liste').innerHTML = ''; return; }
+    minuterie = setTimeout(async () => {
+      try {
+        const r = await (await fetch(base + '/clients?q=' + encodeURIComponent(q))).json();
+        const z = $('env-liste'); z.innerHTML = '';
+        (r.resultats || []).forEach(c => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.style.margin = '6px 6px 0 0';
+          b.textContent = (c.name || '') + (c.phone ? ' · ' + c.phone : '');
+          b.onclick = () => { E.client = c; z.innerHTML = ''; $('env-cherche').value = ''; $('env-direct').hidden = true;
+            $('env-choisi').hidden = false; $('env-choisi').innerHTML = 'Client : <b></b> <a href="#" id="env-autre">changer</a>';
+            $('env-choisi').querySelector('b').textContent = (c.name || '') + (c.phone ? ' · ' + c.phone : '') + (c.email ? ' · ' + c.email : '');
+            $('env-autre').onclick = (ev) => { ev.preventDefault(); E.client = null; $('env-choisi').hidden = true; $('env-direct').hidden = false; }; };
+          z.appendChild(b); });
+      } catch (e) {}
+    }, 250);
+  });
+  const poster = async () => {
+    const corps = {etat: etatCourant()};
+    if (E.client) corps.client_key = E.client.key;
+    else Object.assign(corps, {prenom: $('env-prenom').value.trim(), nom: $('env-nom').value.trim(), tel: $('env-tel').value.trim(), mail: $('env-mail').value.trim()});
+    const r = await fetch(base + '/envoyer', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(corps)});
+    return r.json();
+  };
+  $('env-go').onclick = async () => {
+    if (!(S.prix > 0)) return etatEnv('Tapez d\'abord un prix.', false);
+    const qui = E.client ? (E.client.name || '') : ($('env-prenom').value.trim() + ' ' + $('env-nom').value.trim()).trim();
+    const tel = E.client ? (E.client.phone || '') : $('env-tel').value.trim(), mail = E.client ? (E.client.email || '') : $('env-mail').value.trim();
+    if (!E.client && !$('env-prenom').value.trim()) return etatEnv('Il faut le prénom (avec le téléphone).', false);
+    if (!tel && !mail) return etatEnv('Il faut un téléphone.', false);
+    if (!confirm('Envoyer la simulation à ' + qui + (tel ? ' au ' + tel : '') + (mail ? (tel ? ' et ' : ' ') + 'à ' + mail : '') + ' ?')) return;
+    $('env-go').disabled = true; etatEnv('Envoi en cours…');
+    try {
+      const r = await poster();
+      if (r.statut === 'parti') etatEnv('Envoyé (' + r.vers + '). Note et rappel à J+2 posés dans la fiche.');
+      else if (r.statut === 'programme') etatEnv('Shabbat : l\'envoi partira à la sortie, le ' + r.quand + '. Note posée dans la fiche.');
+      else etatEnv(r.erreur || 'L\'envoi n\'a pas abouti.', false);
+    } catch (e) { etatEnv('L\'envoi n\'a pas abouti.', false); }
+    $('env-go').disabled = false;
+  };
   $('pdf').onclick = async () => {
     const r = rapport($('pdf-nom').value.trim()), e = $('pdf-etat');
     if (!r){ e.hidden = false; e.textContent = 'Tapez d\'abord un prix.'; return; }
