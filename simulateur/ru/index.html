@@ -258,6 +258,8 @@ input::placeholder{color:var(--gris);opacity:.4;font-weight:400}
 .ouvert{display:none;margin-top:16px;color:var(--ok);font-weight:500}
 .debloque .porte{display:none}
 .debloque .ouvert{display:block}
+[dir=rtl] input{direction:ltr;text-align:right}
+[dir=rtl] .val,[dir=rtl] .eq,[dir=rtl] .cal-l b{unicode-bidi:isolate}
 
 .avert{font-size:12px;color:var(--gris);margin-top:14px}
 .val,.ligne.grand .val,.prix input,.cal-l b{font-variant-numeric:lining-nums tabular-nums}
@@ -366,7 +368,7 @@ input::placeholder{color:var(--gris);opacity:.4;font-weight:400}
       <p class="aide-champ">Чтобы оценить вашу валовую и чистую доходность и увидеть, какую сумму можно взять в кредит, чтобы арендная плата покрывала ежемесячный платеж.</p>
 
       <!-- Réglages d'Hillel : seulement dans SA version (simulation.bh-nadlan.com, lien secret), jamais sur le site. -->
-      <div class="sous-bloc" id="bloc-hillel" hidden style="margin-top:18px">
+      <div class="sous-bloc" id="bloc-prive" hidden style="margin-top:18px">
         <div class="lab">Настройки Hillel</div>
         <div class="reste" style="margin:0">Суммы вводятся без НДС: добавляется НДС 18 %, все отображается с НДС. Плату за консультации и сопровождение можно изменить в расчете.</div>
         <label class="lab" for="courtier-mois">Брокер оплачивается через S + … мес. <span class="fac">(необязательно)</span></label>
@@ -436,7 +438,7 @@ input::placeholder{color:var(--gris);opacity:.4;font-weight:400}
           <input id="nom" autocomplete="name" placeholder="Фамилия и имя" aria-label="Фамилия и имя">
           <input id="tel" type="tel" autocomplete="tel" placeholder="Телефон" aria-label="Телефон">
           <input id="mail" type="email" autocomplete="email" placeholder="Эл. почта (необязательно)" aria-label="Эл. почта" style="grid-column:1/-1">
-          <input id="pot" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+          <input id="pot" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);opacity:0;pointer-events:none">
         </div>
         <div class="aide-champ" id="porte-aide">Фамилия и имя, затем ваш телефон (WhatsApp). Адрес электронной почты указывать необязательно.</div>
         <button type="button" class="cta" id="debloquer" disabled>Получить мой расчет</button>
@@ -454,7 +456,7 @@ input::placeholder{color:var(--gris);opacity:.4;font-weight:400}
 <script>
 /* Les chiffres viennent du Python à chaque fabrication (build/simulateur-direct/fabriquer.py) :
    barèmes et TVA de fiscalite.py, taux et durées de credit.py, cours de change.py. Rien n'est recopié ici. */
-const D = {"hillel": false, "page": "simulateur", "tva": 0.18, "avocat_pct": 0.5, "accompagnement_pct": 1.0, "accompagnement_revente_pct": 2.0, "courtier_pct": 1.0, "taux": 4.5, "durees": [10, 15, 20, 25, 30], "duree_defaut": 25, "profils": {"etranger": {"plafond": 50, "tr": [[6055070, 0.08], [null, 0.1]]}, "oleh": {"plafond": 75, "tr": [[1978745, 0], [6055070, 0.005], [20183565, 0.08], [null, 0.1]]}, "israelien_second": {"plafond": 50, "tr": [[6055070, 0.08], [null, 0.1]]}, "israelien_unique": {"plafond": 75, "tr": [[1978745, 0], [2347040, 0.035], [6055070, 0.05], [20183565, 0.08], [null, 0.1]]}}, "cours": {"EUR": 3.5607, "USD": 3.321, "date": "18/12/2026"}, "guichet": "https://api.bh-nadlan.com", "calendly": "https://calendly.com/hb1826/30min", "langue": "ru", "locale": "ru-RU"};
+const D = {"prive": false, "page": "simulateur", "tva": 0.18, "avocat_pct": 0.5, "accompagnement_pct": 1.0, "accompagnement_revente_pct": 2.0, "courtier_pct": 1.0, "taux": 4.5, "durees": [10, 15, 20, 25, 30], "duree_defaut": 25, "profils": {"etranger": {"plafond": 50, "tr": [[6055070, 0.08], [null, 0.1]]}, "oleh": {"plafond": 75, "tr": [[1978745, 0], [6055070, 0.005], [20183565, 0.08], [null, 0.1]]}, "israelien_second": {"plafond": 50, "tr": [[6055070, 0.08], [null, 0.1]]}, "israelien_unique": {"plafond": 75, "tr": [[1978745, 0], [2347040, 0.035], [6055070, 0.05], [20183565, 0.08], [null, 0.1]]}}, "cours": {"EUR": 3.5607, "USD": 3.321, "date": "18/12/2026"}, "guichet": "https://api.bh-nadlan.com", "calendly": "https://calendly.com/hb1826/30min", "langue": "ru", "locale": "ru-RU"};
 const COURS = {ILS: 1, EUR: D.cours.EUR, USD: D.cours.USD};
 const SYMB = {ILS: '₪', EUR: '€', USD: '$'};
 const TVA = D.tva, AVOCAT_PCT = D.avocat_pct, ACCOMP_NEUF = D.accompagnement_pct, ACCOMP_ANCIEN = D.accompagnement_revente_pct, COURTIER_PCT = D.courtier_pct, TAUX_CREDIT = D.taux;
@@ -473,13 +475,15 @@ const PRET = (p) => S.emprunt > 0 ? Math.min(S.emprunt, p) : Math.round(p * LTV_
 const LTV = () => S.ltv;   // part du prix financée : prêt promoteur saisi, ou prêt bancaire choisi
 /* Version d'Hillel (fabriquée à part, servie derrière son lien secret) : frais de conseil et d'accompagnement modifiables, mois du courtier.
    Sur le site, jamais : un « ?hillel » tapé dans l'adresse ne change rien. */
-const HILLEL = D.hillel === true;
+const PRIVE = D.prive === true;
 /* Un courtier dès qu'il y a un crédit : prêt bancaire, ou crédit promoteur (Alvaat Kablan). */
 const AVEC_COURTIER = () => AVEC_PRET();   // 1 % de la mashkanta, jamais de l'Alvaat Kablan
 const LTVS = [25, 40, 50, 60, 70, 75].filter(v => v <= 75), DUREES = D.durees;
 const S = {loyer: 0, mode: 'prix', saisie: 0, prix: 0, devise: 'ILS', profil: 'etranger', ltv: 50, emprunt: 0, avocat: {u: 'pct', v: 0}, courtier: {u: 'pct', v: 0}, frais: {u: 'pct', v: 0}, courtierMois: 0, equiv: 'EUR', duree: D.duree_defaut, canal: 'wa', indexation: null, type: 'neuf', sig: null, solde: 'fin', mois: 0, etapes: [], liv: null, ppJours: 60, ppPct: null, ppFin: 5, pp: false, ouvert: true, envoye: false};
 const $ = (i) => document.getElementById(i);
-const fmt = (n) => Math.round(n).toLocaleString('fr-FR').replace(/\u202f/g, ' ');
+const RTL = document.documentElement.dir === 'rtl';
+/* En hébreu, chaque nombre est isolé (LRI … PDI) : sinon « 3 200 000 » s'affiche « 000 200 3 ». */
+const fmt = (n) => (RTL ? '\u2066' : '') + Math.round(n).toLocaleString('fr-FR').replace(/\u202f/g, ' ') + (RTL ? '\u2069' : '');
 
 function taxe(p, profil){
   let t = 0, bas = 0;
@@ -497,7 +501,7 @@ function calcul(p){
   const honor = (st, base, def) => st.v > 0 ? (st.u === 'pct' ? Math.round(base * st.v / 100 * (1 + TVA)) : Math.round(st.v * (1 + TVA))) : Math.round(base * def / 100 * (1 + TVA));
   const avocat = honor(S.avocat, p, AVOCAT_PCT);
   const ACCOMP_PCT = S.type === 'ancien' ? ACCOMP_ANCIEN : ACCOMP_NEUF;   // 1 % HT neuf, 2 % HT seconde main (fiscalite.py)
-  const frais = HILLEL ? honor(S.frais, p, ACCOMP_PCT) : Math.round(p * ACCOMP_PCT / 100 * (1 + TVA));
+  const frais = PRIVE ? honor(S.frais, p, ACCOMP_PCT) : Math.round(p * ACCOMP_PCT / 100 * (1 + TVA));
   const baseCourtier = emprunt;
   const courtier = baseCourtier > 0 ? honor(S.courtier, baseCourtier, COURTIER_PCT) : 0;
   const total = t + avocat + frais + courtier, cout = p + total;
@@ -715,7 +719,7 @@ function peindre(){
   $('l-emp').hidden = !aLoyer;
   $('l-mens').hidden = !AVEC_PRET();
   $('l-courtier').hidden = !AVEC_COURTIER();
-  $('bloc-hillel').hidden = $('ed-frais').hidden = !HILLEL;
+  $('bloc-prive').hidden = $('ed-frais').hidden = !PRIVE;
   $('bloc-duree').hidden = !AVEC_PRET();
   $('lab-ltv').hidden = false;
   $('ltv').hidden = S.emprunt > 0;
@@ -736,7 +740,7 @@ function peindre(){
     const st = S[k], z = $('ed-' + k);
     z.querySelectorAll('.un button').forEach((bt) => bt.setAttribute('aria-pressed', bt.dataset.u === st.u));
     const def = {avocat: '0,5 % + НДС · указано с НДС', courtier: '1 % от суммы кредита + НДС · указано с НДС', frais: (S.type === 'ancien' ? String(ACCOMP_ANCIEN) : String(ACCOMP_NEUF)).replace('.', ',') + ' % + НДС · указано с НДС'}[k];
-    if (k === 'frais' && !HILLEL){ $('n-frais').textContent = def; return; }
+    if (k === 'frais' && !PRIVE){ $('n-frais').textContent = def; return; }
     $('n-' + k).textContent = st.v > 0 ? (st.u === 'pct' ? fp(st.v) + ' %' + (k === 'courtier' ? ' от суммы кредита' : '') + ' + НДС · указано с НДС' : fmt(st.v) + ' ₪ без НДС + НДС · указано с НДС') : def + ' · можно изменить';
   });
   $('n-taxe').textContent = PROFILS[S.profil].court + ' · оплачивается в течение 60 дней после подписания';
@@ -750,12 +754,12 @@ function peindre(){
   vd.hidden = !aCredit;
   if (aCredit){
     const m = Math.round(c.mens);
-    $('vd-mens').textContent = fmt(m) + ' ₪ / mois (' + equiv(m) + ')';
-    $('vd-loyer').textContent = S.loyer > 0 ? fmt(S.loyer) + ' ₪ / mois (' + equiv(S.loyer) + ')' : 'à saisir ci-dessous';
+    $('vd-mens').textContent = fmt(m) + ' ₪ / мес. (' + equiv(m) + ')';
+    $('vd-loyer').textContent = S.loyer > 0 ? fmt(S.loyer) + ' ₪ / мес. (' + equiv(S.loyer) + ')' : 'введите ниже';
     vd.className = 'verdict' + (S.loyer > 0 ? (S.loyer >= m ? ' ok' : ' ko') : '');
     $('vd-msg').textContent = S.loyer > 0
-      ? (S.loyer >= m ? 'Le loyer couvre la mensualité, avec ' + fmt(S.loyer - m) + ' ₪ de reste par mois.' : 'Le loyer ne couvre pas la mensualité : il manque ' + fmt(m - S.loyer) + ' ₪ par mois.')
-      : 'Indiquez un loyer pour voir s’il couvre la mensualité.';
+      ? (S.loyer >= m ? 'Арендная плата покрывает ежемесячный платёж, остаток составляет ' + fmt(S.loyer - m) + ' ₪ в месяц.' : 'Арендная плата не покрывает ежемесячный платёж: не хватает ' + fmt(m - S.loyer) + ' ₪ в месяц.')
+      : 'Укажите арендную плату, чтобы увидеть, покрывает ли она ежемесячный платёж.';
   }
   CHAMPS.forEach(([id, k]) => {
     const el = $(id), vrai = montant(k === 'sign' && S.mode === 'apport' ? S.prix : c[k]);
@@ -800,15 +804,15 @@ function puces(id, items, get, set){
     b.setAttribute('aria-pressed', get() === v); b.onclick = () => { set(v); peindre(); }; z.appendChild(b); });
 }
 function dessinerPuces(){
-  puces('equivs', [['EUR', 'Équivalent en €'], ['USD', 'en $'], ['TOUS', '€ et $']], () => S.equiv, (v) => { S.equiv = v; });
-  puces('type', [['neuf', 'Neuf (promoteur)'], ['ancien', 'Seconde main']], () => S.type, (v) => { S.type = v; });
-  puces('pp', [[false, 'Sans Alvaat Kablan'], [true, 'Avec Alvaat Kablan (prêt promoteur)']], () => S.pp, (v) => { S.pp = v; if (v && !S.indexation) S.indexation = 'sans';  });
-  puces('indexation', [['sans', 'Sans indexation'], ['avec', 'Avec indexation']], () => S.indexation, (v) => { S.indexation = v; });
+  puces('equivs', [['EUR', 'Эквивалент в €'], ['USD', 'в $'], ['TOUS', '€ и $']], () => S.equiv, (v) => { S.equiv = v; });
+  puces('type', [['neuf', 'Новостройка (застройщик)'], ['ancien', 'Вторичное жильё']], () => S.type, (v) => { S.type = v; });
+  puces('pp', [[false, 'Без Alvaat Kablan'], [true, 'С Alvaat Kablan (кредит застройщика)']], () => S.pp, (v) => { S.pp = v; if (v && !S.indexation) S.indexation = 'sans';  });
+  puces('indexation', [['sans', 'Без индексации'], ['avec', 'С индексацией']], () => S.indexation, (v) => { S.indexation = v; });
   puces('profil', Object.entries(PROFILS).map(([k, p]) => [k, p.court]), () => S.profil, (v) => { S.profil = v; });
   const plafond = PROFILS[S.profil].plafond;
   if (S.ltv > plafond) S.ltv = plafond;
-  puces('ltv', [[0, PP() ? 'Sans mashkanta' : 'Sans prêt'], ...LTVS.filter(v => v <= plafond).map(v => [v, v + ' %'])], () => S.emprunt > 0 ? -1 : S.ltv, (v) => { S.ltv = v; S.emprunt = 0; $('emprunt').value = ''; });
-  puces('duree', DUREES.map(d => [d, d + T(' ans')]), () => S.duree, (v) => { S.duree = v; });
+  puces('ltv', [[0, PP() ? 'Без mashkanta' : 'Без кредита'], ...LTVS.filter(v => v <= plafond).map(v => [v, v + ' %'])], () => S.emprunt > 0 ? -1 : S.ltv, (v) => { S.ltv = v; S.emprunt = 0; $('emprunt').value = ''; });
+  puces('duree', DUREES.map(d => [d, d + T(' лет')]), () => S.duree, (v) => { S.duree = v; });
 }
 groupe('mode','mode'); groupe('canal','canal');
 [['courtier-mois', 'courtierMois']].forEach(([id, cle]) => $(id).addEventListener('input', () => {
@@ -850,17 +854,17 @@ function rapport(nom){
   const c = calcul(), q = new URLSearchParams(location.search), fp = (x) => String(Math.round(x * 100) / 100).replace('.', ',');
   const txt = (id) => { const e = $(id); return e ? e.textContent.trim() : ''; };
   const sous = (id) => { const e = $(id); const s = e && e.querySelector('small'); return s ? s.textContent.trim() : ''; };
-  const projet = [['Цена объекта', fmt(S.prix) + ' ₪'], ['Тип объекта', S.type === 'neuf' ? 'Neuf (promoteur)' : 'Seconde main'], ['Ваша ситуация', PROFILS[S.profil].court]];
+  const projet = [['Цена объекта', fmt(S.prix) + ' ₪'], ['Тип объекта', S.type === 'neuf' ? 'Новостройка (застройщик)' : 'Вторичное жильё'], ['Ваша ситуация', PROFILS[S.profil].court]];
   if (S.type === 'neuf'){
-    if (PP()) projet.push([T('Финансирование'), 'Alvaat Kablan (prêt promoteur)' + (S.ppPct ? ', ' + fp(S.ppPct) + ' % от цены' : '')]);
-    if (S.sig) projet.push([PP() ? 'Mon apport à la signature' : 'Versement à la signature', fp(S.sig) + ' % от цены']);
-    if (S.liv) projet.push(['Livraison prévue', MOIS_FR[S.liv.m - 1] + ' ' + S.liv.a]);
-    if (S.indexation) projet.push([T('Индексация'), S.indexation === 'sans' ? 'Sans indexation' : 'Avec indexation']);
+    if (PP()) projet.push([T('Финансирование'), 'Alvaat Kablan (кредит застройщика)' + (S.ppPct ? ', ' + fp(S.ppPct) + ' % от цены' : '')]);
+    if (S.sig) projet.push([PP() ? 'Мой взнос при подписании' : 'Платёж при подписании', fp(S.sig) + ' % от цены']);
+    if (S.liv) projet.push(['Ожидаемая сдача', MOIS_FR[S.liv.m - 1] + ' ' + S.liv.a]);
+    if (S.indexation) projet.push([T('Индексация'), S.indexation === 'sans' ? 'Без индексации' : 'С индексацией']);
   }
-  projet.push([PP() ? 'Mashkanta (ипотечный кредит)' : 'Кредит', AVEC_PRET() ? fmt(PRET(S.prix)) + ' ₪ (' + fp(PRET(S.prix) / S.prix * 100) + ' % du prix), sur ' + S.duree + T(' ans') + (PP() ? ', rembourse une partie de l\'Alvaat Kablan' : '') : (PP() ? 'Sans mashkanta' : 'Sans prêt')]);
-  if (S.loyer) projet.push(['Loyer indiqué', fmt(S.loyer) + ' ₪ par mois']);
+  projet.push([PP() ? 'Mashkanta (ипотечный кредит)' : 'Кредит', AVEC_PRET() ? fmt(PRET(S.prix)) + ' ₪ (' + fp(PRET(S.prix) / S.prix * 100) + ' % от цены), в течение ' + S.duree + T(' лет') + (PP() ? ', погашает часть Alvaat Kablan' : '') : (PP() ? 'Без mashkanta' : 'Без кредита')]);
+  if (S.loyer) projet.push(['Указанная арендная плата', fmt(S.loyer) + ' ₪ в месяц']);
   const credit = [];
-  if (AVEC_PRET()) credit.push([txt('n-mens').replace(sous('n-mens'), '').trim(), sous('n-mens'), Math.round(c.mens), ' / mois']);
+  if (AVEC_PRET()) credit.push([txt('n-mens').replace(sous('n-mens'), '').trim(), sous('n-mens'), Math.round(c.mens), ' / мес.']);
   if (S.loyer) credit.push(['Кредит, оплачиваемый арендой', 'максимальный заем при ежемесячном платеже, равном арендной плате', Math.round(c.emp), '']);
   const verdict = AVEC_PRET() && S.loyer > 0 && c.mens > 0 ? txt('vd-msg') : '';
   const annexes = [["Налог на приобретение (Mas Rechisha)", $('n-taxe').textContent, c.taxe], [T('Адвокат'), $('n-avocat').textContent, c.avocat]];
@@ -923,9 +927,9 @@ $('debloquer').onclick = async () => {
   catch (e) { $('porte-erreur').hidden = false; porteValide(); }
 };
 if (D.calendly) $('zoom').href = D.calendly; else { $('zoom').remove(); document.querySelector('#porte .ou').remove(); }
-$('zoom').addEventListener('click', () => { if (porteValide() && !S.envoye) envoyerLead(/*SANS-TRADUCTION*/'Zoom demandé (Calendly ouvert)'/*FIN-SANS-TRADUCTION*/).catch(() => {}); });
+if ($('zoom')) $('zoom').addEventListener('click', () => { if (porteValide() && !S.envoye) envoyerLead(/*SANS-TRADUCTION*/'Zoom demandé (Calendly ouvert)'/*FIN-SANS-TRADUCTION*/).catch(() => {}); });
 /* Version d'Hillel : pas de porte (il n'est pas un visiteur) ; l'envoi d'un mini-site reste sur l'ancien simulateur. */
-if (HILLEL){
+if (PRIVE){
   $('porte').style.display = 'none'; $('ouvert').style.display = 'none';
   /* Le PDF de la simulation : fabriqué par le serveur à partir de ce que montre l'écran, téléchargé ; rien ne part seul. */
   $('pdf').hidden = false;
@@ -946,7 +950,7 @@ if (HILLEL){
         (r.resultats || []).forEach(c => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.style.margin = '6px 6px 0 0';
           b.textContent = (c.name || '') + (c.phone ? ' · ' + c.phone : '');
           b.onclick = () => { E.client = c; z.innerHTML = ''; $('env-cherche').value = ''; $('env-direct').hidden = true;
-            $('env-choisi').hidden = false; $('env-choisi').innerHTML = 'Client : <b></b> <a href="#" id="env-autre">changer</a>';
+            $('env-choisi').hidden = false; $('env-choisi').innerHTML = 'Клиент: <b></b> <a href="#" id="env-autre">изменить</a>';
             $('env-choisi').querySelector('b').textContent = (c.name || '') + (c.phone ? ' · ' + c.phone : '') + (c.email ? ' · ' + c.email : '');
             $('env-autre').onclick = (ev) => { ev.preventDefault(); E.client = null; $('env-choisi').hidden = true; $('env-direct').hidden = false; }; };
           z.appendChild(b); });
@@ -961,33 +965,33 @@ if (HILLEL){
     return r.json();
   };
   $('env-go').onclick = async () => {
-    if (!(S.prix > 0)) return etatEnv('Tapez d\'abord un prix.', false);
+    if (!(S.prix > 0)) return etatEnv('Сначала введите цену.', false);
     const qui = E.client ? (E.client.name || '') : ($('env-prenom').value.trim() + ' ' + $('env-nom').value.trim()).trim();
     const tel = E.client ? (E.client.phone || '') : $('env-tel').value.trim(), mail = E.client ? (E.client.email || '') : $('env-mail').value.trim();
-    if (!E.client && !$('env-prenom').value.trim()) return etatEnv('Il faut le prénom (avec le téléphone).', false);
-    if (!tel && !mail) return etatEnv('Il faut un téléphone.', false);
-    if (!confirm('Envoyer la simulation à ' + qui + (tel ? T(' au ') + tel : '') + (mail ? (tel ? T(' et ') : ' ') + 'à ' + mail : '') + ' ?')) return;
-    $('env-go').disabled = true; etatEnv('Envoi en cours…');
+    if (!E.client && !$('env-prenom').value.trim()) return etatEnv('Необходимо указать имя (вместе с телефоном).', false);
+    if (!tel && !mail) return etatEnv('Необходим номер телефона.', false);
+    if (!confirm('Отправить расчёт ' + qui + (tel ? T(' на номер ') + tel : '') + (mail ? (tel ? T(' и ') : ' ') + 'на ' + mail : '') + ' ?')) return;
+    $('env-go').disabled = true; etatEnv('Отправка…');
     try {
       const r = await poster();
-      if (r.statut === 'parti') etatEnv('Envoyé (' + r.vers + '). Note et rappel à J+2 posés dans la fiche.');
-      else if (r.statut === 'programme') etatEnv('Shabbat : l\'envoi partira à la sortie, le ' + r.quand + '. Note posée dans la fiche.');
-      else etatEnv(r.erreur || 'L\'envoi n\'a pas abouti.', false);
-    } catch (e) { etatEnv('L\'envoi n\'a pas abouti.', false); }
+      if (r.statut === 'parti') etatEnv('Отправлено (' + r.vers + '). Заметка и напоминание на день +2 добавлены в карточку.');
+      else if (r.statut === 'programme') etatEnv('Шаббат: отправка состоится после его окончания, ' + r.quand + '. Note posée dans la fiche.');
+      else etatEnv(r.erreur || 'Отправить не удалось.', false);
+    } catch (e) { etatEnv('Отправить не удалось.', false); }
     $('env-go').disabled = false;
   };
   $('pdf').onclick = async () => {
     const r = rapport($('pdf-nom').value.trim()), e = $('pdf-etat');
-    if (!r){ e.hidden = false; e.textContent = 'Tapez d\'abord un prix.'; return; }
-    e.hidden = false; e.textContent = 'PDF en cours de fabrication…'; $('pdf').disabled = true;
+    if (!r){ e.hidden = false; e.textContent = 'Сначала введите цену.'; return; }
+    e.hidden = false; e.textContent = 'PDF создаётся…'; $('pdf').disabled = true;
     try {
       const rep = await fetch(location.pathname.replace(/\/$/, '') + '/pdf', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(r)});
       if (!rep.ok) throw new Error(rep.status);
       const url = URL.createObjectURL(await rep.blob()), a = document.createElement('a');
-      a.href = url; a.download = 'Simulation BH Nadlan.pdf'; document.body.appendChild(a); a.click(); a.remove();
+      a.href = url; a.download = 'Расчёт BH Nadlan.pdf'; document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 60000);
-      e.textContent = 'PDF prêt (dans vos téléchargements).';
-    } catch (err) { e.textContent = 'Le PDF n\'a pas pu être fabriqué (' + err.message + ').'; }
+      e.textContent = 'PDF готов (в папке загрузок).';
+    } catch (err) { e.textContent = 'Не удалось создать PDF (' + err.message + ').'; }
     $('pdf').disabled = false;
   };
 }
@@ -1007,8 +1011,8 @@ const CLES_ETAT = ['equiv','mode','saisie','devise','profil','ltv','emprunt','av
 function etatCourant(){ const e = {}; CLES_ETAT.forEach(k => { e[k] = S[k]; }); return JSON.parse(JSON.stringify(e)); }
 /* Côté serveur (fabriquer.page(..., etat=...)) : la page se remplit avec ces réglages et écrit son rapport, que le serveur lit. */
 if (D.etat){ CLES_ETAT.forEach(k => { if (k in D.etat) S[k] = D.etat[k]; }); }
-$('cours').textContent = 'Cours réels de la Banque d\'Israël au ' + D.cours.date + ' : 1 € = ' + D.cours.EUR.toFixed(4).replace('.', ',') + ' ₪ · 1 $ = ' + D.cours.USD.toFixed(4).replace('.', ',') + ' ₪';
-document.querySelectorAll('.taux-moyen').forEach(x => { x.textContent = T('taux moyen ') + TAUX_TXT; });
+$('cours').textContent = 'Фактические курсы Банка Израиля на ' + D.cours.date + ' : 1 € = ' + D.cours.EUR.toFixed(4).replace('.', ',') + ' ₪ · 1 $ = ' + D.cours.USD.toFixed(4).replace('.', ',') + ' ₪';
+document.querySelectorAll('.taux-moyen').forEach(x => { x.textContent = T('средняя ставка ') + TAUX_TXT; });
 peindre();
 if (D.etat){ const pre = document.createElement('pre'); pre.id = 'rapport-serveur'; pre.textContent = JSON.stringify(rapport(D.etat_nom || '')); document.body.appendChild(pre); }
 /* Intégré dans une fiche programme (iframe) : la page dit sa hauteur à la fiche. */
