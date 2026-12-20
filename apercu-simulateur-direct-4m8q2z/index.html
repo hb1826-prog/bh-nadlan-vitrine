@@ -294,6 +294,7 @@ input::placeholder{color:var(--gris);opacity:.4;font-weight:400}
       </div>
       <div class="equiv" id="equiv"></div>
       <div class="cours" id="cours"></div>
+      <div class="chips" id="equivs" style="margin-top:6px" aria-label="Équivalent affiché"></div>
 
       <div class="lab">Type de bien</div>
       <div class="chips" id="type"></div>
@@ -454,7 +455,7 @@ const TVA = D.tva, AVOCAT_PCT = D.avocat_pct, ACCOMP_NEUF = D.accompagnement_pct
 const INF = Infinity;
 const COURTS = {etranger: 'Investisseur étranger', oleh: 'Oleh Hadash (nouvel immigrant)', israelien_second: 'Israélien · 2e bien', israelien_unique: 'Israélien · 1er bien'};
 const PROFILS = {};
-Object.keys(COURTS).forEach(k => { PROFILS[k] = {court: COURTS[k], plafond: D.profils[k].plafond, tr: D.profils[k].tr.map(([h, x]) => [h === null ? INF : h, x])}; });
+Object.keys(COURTS).forEach(k => { PROFILS[k] = {court: COURTS[k], plafond: 75, banque: D.profils[k].plafond, tr: D.profils[k].tr.map(([h, x]) => [h === null ? INF : h, x])}; });
 const TAUX_TXT = String(TAUX_CREDIT.toFixed(2)).replace('.', ',') + ' %';
 const SIG_ANCIEN = 10;   // seconde main : 10 % à la signature du contrat, 90 % dans le mois
 const PP = () => S.pp && S.type === 'neuf';
@@ -470,7 +471,7 @@ const HILLEL = D.hillel === true;
 /* Un courtier dès qu'il y a un crédit : prêt bancaire, ou crédit promoteur (Alvaat Kablan). */
 const AVEC_COURTIER = () => AVEC_PRET();   // 1 % de la mashkanta, jamais de l'Alvaat Kablan
 const LTVS = [25, 40, 50, 60, 70, 75].filter(v => v <= 75), DUREES = D.durees;
-const S = {loyer: 0, mode: 'prix', saisie: 0, prix: 0, devise: 'ILS', profil: 'etranger', ltv: 50, emprunt: 0, avocat: {u: 'pct', v: 0}, courtier: {u: 'pct', v: 0}, frais: {u: 'pct', v: 0}, courtierMois: 0, duree: D.duree_defaut, canal: 'wa', indexation: null, type: 'neuf', sig: null, solde: 'fin', mois: 0, etapes: [], liv: null, ppJours: 60, ppPct: null, ppFin: 5, pp: false, ouvert: true, envoye: false};
+const S = {loyer: 0, mode: 'prix', saisie: 0, prix: 0, devise: 'ILS', profil: 'etranger', ltv: 50, emprunt: 0, avocat: {u: 'pct', v: 0}, courtier: {u: 'pct', v: 0}, frais: {u: 'pct', v: 0}, courtierMois: 0, equiv: 'EUR', duree: D.duree_defaut, canal: 'wa', indexation: null, type: 'neuf', sig: null, solde: 'fin', mois: 0, etapes: [], liv: null, ppJours: 60, ppPct: null, ppFin: 5, pp: false, ouvert: true, envoye: false};
 const $ = (i) => document.getElementById(i);
 const fmt = (n) => Math.round(n).toLocaleString('fr-FR').replace(/\u202f/g, ' ');
 
@@ -501,8 +502,10 @@ function calcul(p){
   return {rb: Math.round(loy * 12 / p * 1000) / 10, rn: Math.round(loy * 12 / cout * 1000) / 10, emp,
           sign: Math.round(p * (S.type === 'neuf' ? (S.sig || 0) : SIG_ANCIEN) / 100) + avocat + frais, propre: (p - emprunt) + total, taxe: t, frais, avocat, courtier, mens, total: cout};
 }
+/* L'équivalent sous chaque montant : euro par défaut, dollar ou les deux (S.equiv), cours de change.py. */
+function equiv(n){ const e = []; if (S.equiv !== 'USD') e.push(fmt(n / COURS.EUR) + ' €'); if (S.equiv !== 'EUR') e.push(fmt(n / COURS.USD) + ' $'); return '≈ ' + e.join(' · '); }
 function montant(n){
-  return fmt(n) + ' ₪<span class="eq">≈ ' + fmt(n / COURS.EUR) + ' € · ' + fmt(n / COURS.USD) + ' $</span>';
+  return fmt(n) + ' ₪<span class="eq">' + equiv(n) + '</span>';
 }
 
 /* Aperçu : le début du chiffre est lisible (1 chiffre, 2 au-delà d'un million),
@@ -631,7 +634,7 @@ function peindreCalendrier(c){
     }
     const somme = g.items.reduce((a, [, m]) => a + m, 0); paye += somme;
     CAL.groupes.push({titre: g.titre, sous: g.sous || '', items: g.items.map(([l, m]) => [l, Math.round(m)]), somme: Math.round(somme)});
-    const det = g.items.length > 1 ? g.items.map(([l, m]) => '<small>• ' + l + ' : ' + fmt(m) + ' ₪</small>').join('') : '<small>' + g.items[0][0] + '</small>';
+    const det = g.items.length > 1 ? g.items.map(([l, m]) => '<small>• ' + l + ' : ' + fmt(m) + ' ₪ (' + equiv(m) + ')</small>').join('') : '<small>' + g.items[0][0] + '</small>';
     h += '<div class="cal-l"><span>' + g.titre + (g.sous ? ' <span style="color:var(--gris);font-size:12px">(' + g.sous + ')</span>' : '') + det + '</span><b>' + montant(somme) + '</b></div>';
   });
   if (fin <= 100.001 || ancien) CAL.paye = Math.round(paye);
@@ -698,7 +701,7 @@ function peindre(){
   $('lab-ltv').textContent = PP() ? 'Étape 2 · Solde du prêt promoteur et crédit immobilier' : 'Part financée par un prêt';
   $('pp-extra').hidden = !PP();
   const aLoyer = S.loyer > 0;
-  $('equiv-loyer').textContent = aLoyer ? 'À titre indicatif : ≈ ' + fmt(S.loyer / COURS.EUR) + ' € · ' + fmt(S.loyer / COURS.USD) + ' $ par mois' : '';
+  $('equiv-loyer').textContent = aLoyer ? 'À titre indicatif : ' + equiv(S.loyer) + ' par mois' : '';
   $('l-rb').hidden = $('l-rn').hidden = !aLoyer;
   $('l-emp').hidden = !aLoyer;
   $('l-mens').hidden = !AVEC_PRET();
@@ -732,14 +735,14 @@ function peindre(){
   if (S.emprunt > 0){
     const pct = S.emprunt / S.prix * 100;
     ea.style.color = pct > plaf + 0.001 ? '#B3261E' : '';
-    ea.textContent = pct > plaf + 0.001 ? 'Soit ' + fp(pct) + ' % du prix : au-delà de ' + plaf + ' %, plafond de financement pour votre situation (soit ' + fmt(S.prix * plaf / 100) + ' ₪ au maximum).' : 'Soit ' + fp(pct) + ' % du prix.';
-  } else ea.textContent = '';
+    ea.textContent = pct > plaf + 0.001 ? 'Soit ' + fp(pct) + ' % du prix : au-delà de ' + plaf + ' %, plafond de financement (soit ' + fmt(S.prix * plaf / 100) + ' ₪ au maximum).' : 'Soit ' + fp(pct) + ' % du prix' + (pct > PROFILS[S.profil].banque + 0.001 ? ', sous réserve d\'accord de la banque.' : '.');
+  } else { ea.style.color = ''; ea.textContent = S.ltv > PROFILS[S.profil].banque ? 'Sous réserve d\'accord de la banque.' : ''; }
   const vd = $('verdict'), aCredit = AVEC_PRET() && c.mens > 0;
   vd.hidden = !aCredit;
   if (aCredit){
     const m = Math.round(c.mens);
-    $('vd-mens').textContent = fmt(m) + ' ₪ / mois';
-    $('vd-loyer').textContent = S.loyer > 0 ? fmt(S.loyer) + ' ₪ / mois' : 'à saisir ci-dessous';
+    $('vd-mens').textContent = fmt(m) + ' ₪ / mois (' + equiv(m) + ')';
+    $('vd-loyer').textContent = S.loyer > 0 ? fmt(S.loyer) + ' ₪ / mois (' + equiv(S.loyer) + ')' : 'à saisir ci-dessous';
     vd.className = 'verdict' + (S.loyer > 0 ? (S.loyer >= m ? ' ok' : ' ko') : '');
     $('vd-msg').textContent = S.loyer > 0
       ? (S.loyer >= m ? 'Le loyer couvre la mensualité, avec ' + fmt(S.loyer - m) + ' ₪ de reste par mois.' : 'Le loyer ne couvre pas la mensualité : il manque ' + fmt(m - S.loyer) + ' ₪ par mois.')
@@ -788,6 +791,7 @@ function puces(id, items, get, set){
     b.setAttribute('aria-pressed', get() === v); b.onclick = () => { set(v); peindre(); }; z.appendChild(b); });
 }
 function dessinerPuces(){
+  puces('equivs', [['EUR', 'Équivalent en €'], ['USD', 'en $'], ['TOUS', '€ et $']], () => S.equiv, (v) => { S.equiv = v; });
   puces('type', [['neuf', 'Neuf (promoteur)'], ['ancien', 'Seconde main']], () => S.type, (v) => { S.type = v; });
   puces('pp', [[false, 'Sans Alvaat Kablan'], [true, 'Avec Alvaat Kablan (prêt promoteur)']], () => S.pp, (v) => { S.pp = v; if (v && !S.indexation) S.indexation = 'sans';  });
   puces('indexation', [['sans', 'Sans indexation'], ['avec', 'Avec indexation']], () => S.indexation, (v) => { S.indexation = v; });
@@ -857,6 +861,7 @@ function rapport(nom){
   const renta = S.loyer ? [['Rentabilité brute', 'loyer annuel / prix', c.rb], ['Rentabilité nette', "loyer annuel / coût total, frais d'achat compris", c.rn]] : [];
   return {nom: (nom || '').slice(0, 80), projet_nom: (q.get('projet') || '').slice(0, 90), cle: (q.get('cle') || '').slice(0, 90),
     projet, credit, verdict, annexes, fin, renta, cal: CAL, cours: $('cours').textContent, taux: TAUX_TXT,
+    devises: {EUR: COURS.EUR, USD: COURS.USD, choix: S.equiv},
     indexation: S.type === 'neuf' && S.indexation ? (S.indexation === 'sans' ? 'Paiements sans indexation.' : 'Avec indexation : montants avant indexation, à titre indicatif.') : ''};
 }
 function porteValide(){
@@ -987,7 +992,7 @@ if (HILLEL){
   if (v > 0){ $('prix').value = String(v); lirePrix(); }
 })();
 /* Les réglages de l'écran, sans aucun chiffre calculé : c'est tout ce que le serveur reçoit pour refaire la simulation. */
-const CLES_ETAT = ['mode','saisie','devise','profil','ltv','emprunt','avocat','courtier','frais','courtierMois','duree','indexation','type','sig','etapes','liv','ppPct','pp','loyer'];
+const CLES_ETAT = ['equiv','mode','saisie','devise','profil','ltv','emprunt','avocat','courtier','frais','courtierMois','duree','indexation','type','sig','etapes','liv','ppPct','pp','loyer'];
 function etatCourant(){ const e = {}; CLES_ETAT.forEach(k => { e[k] = S[k]; }); return JSON.parse(JSON.stringify(e)); }
 /* Côté serveur (fabriquer.page(..., etat=...)) : la page se remplit avec ces réglages et écrit son rapport, que le serveur lit. */
 if (D.etat){ CLES_ETAT.forEach(k => { if (k in D.etat) S[k] = D.etat[k]; }); }
