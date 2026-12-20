@@ -7498,7 +7498,8 @@ async function fiche(p) {
    de BH en francais : les pages des partenaires et les autres langues
    gardent l'ancien simulateur tant que la page n'est pas traduite. */
 function simuDirectActif() {
-  return !!DONNEES.simulateur_url && (DONNEES.langue || 'fr') === 'fr' && !DONNEES.partenaire;
+  // Toutes les langues et les pages des partenaires (Hillel, 20/12/2026).
+  return !!DONNEES.simulateur_url;
 }
 function simulateurDirect(zone, p) {
   const typos = ((p && p.typologies) || []).filter(x => x.prix_min && !x.sur_demande);
@@ -12266,7 +12267,11 @@ async function router() {
   // dans ce fichier mais n'est plus appelee : le simulateur integre a une
   // fiche precise, lui, ne passe jamais par ici, il appelle `simulateur(zone,
   // p)` directement depuis `fiche(p)`.
-  if (cle === 'simulateur') return vueSimulateurEtapes();
+  if (cle === 'simulateur') {
+    // Plus jamais l'ancien tunnel : le simulateur en direct, sur sa page.
+    if (simuDirectActif()) { location.replace(DONNEES.simulateur_url); return ''; }
+    return vueSimulateurEtapes();
+  }
   if (cle === 'seconde-main') { location.hash = '#/'; return ''; }
   if (cle === 'blog' || cle === 'videos') return pageBlog();
   if (cle === 'nous-contacter') return pageNousContacter();
