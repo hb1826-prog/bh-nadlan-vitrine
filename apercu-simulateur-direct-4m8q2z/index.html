@@ -907,9 +907,15 @@ if (HILLEL){
   $('mode').querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === S.mode));
   if (v > 0){ $('prix').value = String(v); lirePrix(); }
 })();
+/* Les réglages de l'écran, sans aucun chiffre calculé : c'est tout ce que le serveur reçoit pour refaire la simulation. */
+const CLES_ETAT = ['mode','saisie','devise','profil','ltv','emprunt','avocat','courtier','frais','courtierMois','duree','indexation','type','sig','etapes','liv','ppPct','pp','loyer'];
+function etatCourant(){ const e = {}; CLES_ETAT.forEach(k => { e[k] = S[k]; }); return JSON.parse(JSON.stringify(e)); }
+/* Côté serveur (fabriquer.page(..., etat=...)) : la page se remplit avec ces réglages et écrit son rapport, que le serveur lit. */
+if (D.etat){ CLES_ETAT.forEach(k => { if (k in D.etat) S[k] = D.etat[k]; }); }
 $('cours').textContent = 'Cours réels de la Banque d\'Israël au ' + D.cours.date + ' : 1 € = ' + D.cours.EUR.toFixed(4).replace('.', ',') + ' ₪ · 1 $ = ' + D.cours.USD.toFixed(4).replace('.', ',') + ' ₪';
 document.querySelectorAll('.taux-moyen').forEach(x => { x.textContent = 'taux moyen ' + TAUX_TXT; });
 peindre();
+if (D.etat){ const pre = document.createElement('pre'); pre.id = 'rapport-serveur'; pre.textContent = JSON.stringify(rapport(D.etat_nom || '')); document.body.appendChild(pre); }
 /* Intégré dans une fiche programme (iframe) : la page dit sa hauteur à la fiche. */
 if (window.parent !== window){
   document.documentElement.classList.add('integre');
