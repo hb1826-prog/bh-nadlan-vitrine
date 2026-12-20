@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+<meta charset="utf-8">
 <!--bh-shabbat--><style>
 .bhs-voile{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;
  justify-content:center;padding:24px 16px;overflow:auto;color:#F5EFE2;text-align:center;
@@ -102,15 +103,11 @@ verifier();setInterval(verifier,10*60*1000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)verifier();});
 })();</script><!--/bh-shabbat-->
 
-<link rel=icon href="../favicon.ico?v=c8366042" sizes="any">
-<link rel=icon type="image/png" sizes="32x32" href="../favicon-32.png?v=c8366042">
-<link rel=apple-touch-icon sizes="180x180" href="../icone-180.png?v=c8366042">
-
-<meta name="robots" content="noindex,nofollow">
-<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Simulateur en direct</title>
-<meta name="claude:search" content="Maquette interactive d'un simulateur d'achat immobilier en Israël. On tape un prix ou un apport et tous les résultats se calculent à chaque chiffre, entièrement visibles. Une carte propose ensuite de recevoir la simulation complète. Style sobre pierre, encre et or.">
+<title>Simulateur d'achat · BH Nadlan</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Simulez l'achat d'un bien en Israël : taxe d'acquisition, frais, crédit, calendrier de paiement. Calcul en direct.">
+<link rel="icon" href="/annuaire/favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@500;600&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
@@ -251,6 +248,7 @@ input::placeholder{color:var(--gris);opacity:.4;font-weight:400}
 .ou{margin:12px 0 0;text-align:center;font-size:13px;color:var(--muted,#64748B)}
 .cta2{display:block;box-sizing:border-box;text-align:center;text-decoration:none;margin-top:8px;background:transparent;border:1.5px solid var(--or);color:inherit}
 .cta[disabled]{opacity:.45;cursor:not-allowed}
+.integre .page{padding-top:8px}.integre h1,.integre .sous,.integre .bandeau{display:none}
 .ouvert{display:none;margin-top:16px;color:var(--ok);font-weight:500}
 .debloque .porte{display:none}
 .debloque .ouvert{display:block}
@@ -262,7 +260,20 @@ input::placeholder{color:var(--gris);opacity:.4;font-weight:400}
 </head>
 <body>
 <div class="page">
-  <p class="note-demo">Maquette de proposition. Les calculs reprennent ceux de fiscalite.py et credit.py. Rien n'est envoyé d'ici.</p>
+<div class="bandeau" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 22px"><a href="https://bh-nadlan.com/" aria-label="BH Nadlan"><svg viewBox="0 0 306 64" width="162.56" height="34"
+ style="aspect-ratio:306/64;direction:ltr" role="img"
+ aria-label="BH Nadlan — l'immobilier autrement" xmlns="http://www.w3.org/2000/svg">
+  <rect x="1.4" y="1.4" width="59.2" height="59.2" rx="16" fill="none"
+        stroke="#c9a227" stroke-width="2" opacity=".5"/>
+  <g transform="translate(14.25 11) scale(0.5)" fill="#c9a227"><path d="M5 76 V32 L19 22 V76 Z"/><path d="M25 76 V12 L42 0 V76 Z"/><path d="M48 76 V30 L62 40 V76 Z"/><rect x="0" y="75.5" width="67" height="4.5" rx="2.2"/></g>
+  <text x="80" y="31" font-family="Helvetica,Arial,sans-serif" font-size="24"
+        font-weight="700" letter-spacing="1.2" fill="var(--encre)">BH</text>
+  <text x="126" y="31" font-family="Helvetica,Arial,sans-serif" font-size="24"
+        font-weight="300" letter-spacing="4.2" fill="var(--encre)">NADLAN</text>
+  <path d="M80 41 H296" stroke="#c9a227" stroke-width="1.3" opacity=".7"/>
+  <text x="80" y="56" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        letter-spacing="2.9" fill="var(--encre)" opacity=".6">L’IMMOBILIER AUTREMENT</text>
+</svg></a></div>
   <h1>Votre simulation, en direct</h1>
   <p class="sous">Tapez le prix du bien ou votre apport.<br>Le calcul se fait à chaque chiffre, tous les résultats sont visibles.</p>
 
@@ -282,7 +293,7 @@ input::placeholder{color:var(--gris);opacity:.4;font-weight:400}
         </div>
       </div>
       <div class="equiv" id="equiv"></div>
-      <div class="cours">Cours réels de la Banque d'Israël au 18/12/2026 : 1 € = 3,5607 ₪ · 1 $ = 3,3210 ₪</div>
+      <div class="cours" id="cours"></div>
 
       <div class="lab">Type de bien</div>
       <div class="chips" id="type"></div>
@@ -347,15 +358,12 @@ input::placeholder{color:var(--gris);opacity:.4;font-weight:400}
       <div class="equiv" id="equiv-loyer"></div>
       <p class="aide-champ">Pour estimer votre rentabilité brute et nette, et voir combien vous pouvez emprunter pour que le loyer paie la mensualité.</p>
 
-      <!-- Réglages d'Hillel : visibles seulement avec ?hillel dans l'adresse (jamais pour un visiteur). -->
+      <!-- Réglages d'Hillel : seulement dans SA version (simulation.bh-nadlan.com, lien secret), jamais sur le site. -->
       <div class="sous-bloc" id="bloc-hillel" hidden style="margin-top:18px">
         <div class="lab">Réglages d'Hillel</div>
         <div class="reste" style="margin:0">Montants saisis hors taxe : la TVA de 18 % est ajoutée, tout est affiché TTC. Frais de conseil et d'accompagnement modifiables dans le chiffrage.</div>
         <label class="lab" for="courtier-mois">Courtier payé à S + … mois <span class="fac">(facultatif)</span></label>
         <input id="courtier-mois" class="pct" inputmode="numeric" autocomplete="off" placeholder="défaut : 6 mois avant la livraison">
-        <label class="lab" for="av-promo">Avocat du promoteur (offert, avancé puis déduit), en ₪ TTC <span class="fac">(facultatif, neuf)</span></label>
-        <input id="av-promo" class="pct" inputmode="numeric" autocomplete="off" placeholder="ex. 6 950">
-        <div class="aide-champ">Avancé à la signature, déduit du dernier paiement : le total ne change pas.</div>
       </div>
 
     </section>
@@ -364,7 +372,7 @@ input::placeholder{color:var(--gris);opacity:.4;font-weight:400}
       <h2>Votre chiffrage</h2>
       <div class="etat" id="etat">Tapez un prix pour voir le calcul.</div>
       <div class="lignes flou vide" id="lignes">
-        <div class="ligne" id="l-mens"><div class="nom" id="n-mens">Mensualité du prêt<small>taux moyen 4,50 %</small></div><div class="val" id="v-mens">—</div></div>
+        <div class="ligne" id="l-mens"><div class="nom" id="n-mens">Mensualité du prêt<small class="taux-moyen"></small></div><div class="val" id="v-mens">—</div></div>
         <div class="ligne" id="l-emp"><div class="nom">Prêt payé par le loyer<small>emprunt maximal pour une mensualité égale au loyer</small></div><div class="val" id="v-emp">—</div></div>
         <div class="annexes">
           <div class="an-titre">Frais annexes</div>
@@ -402,42 +410,45 @@ input::placeholder{color:var(--gris);opacity:.4;font-weight:400}
           <input id="nom" autocomplete="name" placeholder="Nom et prénom" aria-label="Nom et prénom">
           <input id="tel" type="tel" autocomplete="tel" placeholder="Téléphone" aria-label="Téléphone">
           <input id="mail" type="email" autocomplete="email" placeholder="E-mail" aria-label="E-mail" style="grid-column:1/-1">
+          <input id="pot" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         </div>
+        <div class="aide-champ" id="porte-aide">Nom et prénom, puis votre téléphone (WhatsApp) ou votre e-mail.</div>
         <button type="button" class="cta" id="debloquer" disabled>Recevoir ma simulation</button>
         <p class="ou">ou, pour en parler de vive voix</p>
-        <a class="cta cta2" id="zoom" href="#" onclick="event.preventDefault();alert('Démonstration : ici s\'ouvre la prise de rendez-vous Zoom.')">Réserver un Zoom de 30 minutes</a>
+        <a class="cta cta2" id="zoom" href="#" target="_blank" rel="noopener">Réserver un Zoom de 30 minutes</a>
 
       </div>
-      <div class="ouvert" id="ouvert">Simulation envoyée (démonstration, rien ne part d'ici). Changez le prix ou la situation : les chiffres suivent en direct.</div>
+      <div class="ouvert" id="ouvert">Merci, c'est bien reçu : nous vous envoyons votre simulation très vite. Changez le prix ou la situation, les chiffres suivent en direct.</div>
+      <div class="reste" id="porte-erreur" hidden style="color:#B3261E">L'envoi n'a pas abouti. Réessayez dans un instant, ou réservez directement un Zoom.</div>
       <p class="avert">Estimation indicative. Le taux réel dépend de votre situation, du montant emprunté et de la durée.</p>
     </section>
   </div>
 </div>
 
 <script>
-/* Les vrais chiffres, recopiés de data/sources/fiscalite.py et credit.py (barèmes vérifiés le 01/09/2026,
-   gelés jusqu'au 15/01/2028). En production, rien n'est recopié : le Python fabrique la table. */
-const COURS = {ILS: 1, EUR: 3.5607, USD: 3.321};   // cours réels de la Banque d'Israël, 18/12/2026
+/* Les chiffres viennent du Python à chaque fabrication (build/simulateur-direct/fabriquer.py) :
+   barèmes et TVA de fiscalite.py, taux et durées de credit.py, cours de change.py. Rien n'est recopié ici. */
+const D = {"hillel": false, "page": "simulateur", "tva": 0.18, "avocat_pct": 0.5, "accompagnement_pct": 1.0, "courtier_pct": 1.0, "taux": 4.5, "durees": [10, 15, 20, 25, 30], "duree_defaut": 25, "profils": {"etranger": {"plafond": 50, "tr": [[6055070, 0.08], [null, 0.1]]}, "oleh": {"plafond": 75, "tr": [[1978745, 0], [6055070, 0.005], [20183565, 0.08], [null, 0.1]]}, "israelien_second": {"plafond": 50, "tr": [[6055070, 0.08], [null, 0.1]]}, "israelien_unique": {"plafond": 75, "tr": [[1978745, 0], [2347040, 0.035], [6055070, 0.05], [20183565, 0.08], [null, 0.1]]}}, "cours": {"EUR": 3.5607, "USD": 3.321, "date": "18/12/2026"}, "guichet": "https://api.bh-nadlan.com", "calendly": "https://calendly.com/hb1826/30min"};
+const COURS = {ILS: 1, EUR: D.cours.EUR, USD: D.cours.USD};
 const SYMB = {ILS: '₪', EUR: '€', USD: '$'};
-const TVA = 0.18, AVOCAT_PCT = 0.5, ACCOMP_PCT = 1.0, COURTIER_PCT = 1.0, TAUX_CREDIT = 4.5;
+const TVA = D.tva, AVOCAT_PCT = D.avocat_pct, ACCOMP_PCT = D.accompagnement_pct, COURTIER_PCT = D.courtier_pct, TAUX_CREDIT = D.taux;
 const INF = Infinity;
-const PROFILS = {
-  etranger:         {court: 'Investisseur étranger',  plafond: 50, tr: [[6055070,.08],[INF,.10]]},
-  oleh:             {court: 'Oleh Hadash (nouvel immigrant)',        plafond: 75, tr: [[1978745,0],[6055070,.005],[20183565,.08],[INF,.10]]},
-  israelien_second: {court: 'Israélien · 2e bien',     plafond: 50, tr: [[6055070,.08],[INF,.10]]},
-  israelien_unique: {court: 'Israélien · 1er bien',    plafond: 75, tr: [[1978745,0],[2347040,.035],[6055070,.05],[20183565,.08],[INF,.10]]}
-};
+const COURTS = {etranger: 'Investisseur étranger', oleh: 'Oleh Hadash (nouvel immigrant)', israelien_second: 'Israélien · 2e bien', israelien_unique: 'Israélien · 1er bien'};
+const PROFILS = {};
+Object.keys(COURTS).forEach(k => { PROFILS[k] = {court: COURTS[k], plafond: D.profils[k].plafond, tr: D.profils[k].tr.map(([h, x]) => [h === null ? INF : h, x])}; });
+const TAUX_TXT = String(TAUX_CREDIT.toFixed(2)).replace('.', ',') + ' %';
 const SIG_ANCIEN = 10;   // seconde main : 10 % à la signature du contrat, 90 % dans le mois
 const PP = () => S.pp && S.type === 'neuf';
 const AVEC_PRET = () => S.emprunt > 0 || S.ltv > 0;
 const PRET = (p) => S.emprunt > 0 ? Math.min(S.emprunt, p) : Math.round(p * S.ltv / 100);
 const LTV = () => S.ltv;   // part du prix financée : prêt promoteur saisi, ou prêt bancaire choisi
-/* Mode d'Hillel (?hillel dans l'adresse) : frais de conseil et d'accompagnement modifiables, mois du courtier, avocat du promoteur. */
-const HILLEL = /[?&#]hillel\b/i.test(location.search + location.hash);
+/* Version d'Hillel (fabriquée à part, servie derrière son lien secret) : frais de conseil et d'accompagnement modifiables, mois du courtier.
+   Sur le site, jamais : un « ?hillel » tapé dans l'adresse ne change rien. */
+const HILLEL = D.hillel === true;
 /* Un courtier dès qu'il y a un crédit : prêt bancaire, ou crédit promoteur (Alvaat Kablan). */
 const AVEC_COURTIER = () => AVEC_PRET() || (PP() && S.ppPct > 0);
-const LTVS = [25, 40, 50, 60, 70, 75], DUREES = [10, 15, 20, 25, 30];
-const S = {loyer: 0, mode: 'prix', saisie: 0, prix: 0, devise: 'ILS', profil: 'etranger', ltv: 50, emprunt: 0, avocat: {u: 'pct', v: 0}, courtier: {u: 'pct', v: 0}, frais: {u: 'pct', v: 0}, courtierMois: 0, avPromo: 0, duree: 25, canal: 'wa', indexation: null, type: 'neuf', sig: null, solde: 'fin', mois: 0, etapes: [], liv: null, ppJours: 60, ppPct: null, ppFin: 5, pp: false, ouvert: true, envoye: false};
+const LTVS = [25, 40, 50, 60, 70, 75].filter(v => v <= 75), DUREES = D.durees;
+const S = {loyer: 0, mode: 'prix', saisie: 0, prix: 0, devise: 'ILS', profil: 'etranger', ltv: 50, emprunt: 0, avocat: {u: 'pct', v: 0}, courtier: {u: 'pct', v: 0}, frais: {u: 'pct', v: 0}, courtierMois: 0, duree: D.duree_defaut, canal: 'wa', indexation: null, type: 'neuf', sig: null, solde: 'fin', mois: 0, etapes: [], liv: null, ppJours: 60, ppPct: null, ppFin: 5, pp: false, ouvert: true, envoye: false};
 const $ = (i) => document.getElementById(i);
 const fmt = (n) => Math.round(n).toLocaleString('fr-FR').replace(/\u202f/g, ' ');
 
@@ -459,14 +470,13 @@ function calcul(p){
   const frais = HILLEL ? honor(S.frais, p, ACCOMP_PCT) : Math.round(p * ACCOMP_PCT / 100 * (1 + TVA));
   const baseCourtier = emprunt > 0 ? emprunt : (PP() && S.ppPct > 0 ? Math.round(p * S.ppPct / 100) : 0);
   const courtier = baseCourtier > 0 ? honor(S.courtier, baseCourtier, COURTIER_PCT) : 0;
-  const avPromo = HILLEL && S.type === 'neuf' ? S.avPromo : 0;   // avancé à la signature, déduit du dernier paiement
   const total = t + avocat + frais + courtier, cout = p + total;
   const mens = mensualite(emprunt, TAUX_CREDIT, S.duree);
   const loy = S.loyer;   // le loyer se tape toujours en shekels
   const i = TAUX_CREDIT / 100 / 12, n = S.duree * 12;
   const emp = loy > 0 ? loy * (1 - Math.pow(1 + i, -n)) / i : 0;
   return {rb: Math.round(loy * 12 / p * 1000) / 10, rn: Math.round(loy * 12 / cout * 1000) / 10, emp,
-          sign: Math.round(p * (S.type === 'neuf' ? (S.sig || 0) : SIG_ANCIEN) / 100) + avocat + frais + avPromo, propre: (p - emprunt) + total, taxe: t, frais, avocat, courtier, avPromo, mens, total: cout};
+          sign: Math.round(p * (S.type === 'neuf' ? (S.sig || 0) : SIG_ANCIEN) / 100) + avocat + frais, propre: (p - emprunt) + total, taxe: t, frais, avocat, courtier, mens, total: cout};
 }
 function montant(n){
   return fmt(n) + ' ₪<span class="eq">≈ ' + fmt(n / COURS.EUR) + ' € · ' + fmt(n / COURS.USD) + ' $</span>';
@@ -560,7 +570,6 @@ function peindreCalendrier(c){
     poser(0, 'À la signature', '', fp(pct) + ' % du prix' + (S.type === 'neuf' ? ', versé au promoteur' : ''), part(pct), true);
     poser(0, '', '', 'Frais d\'avocat (TTC)', c.avocat);
     poser(0, '', '', 'Frais de conseil et d\'accompagnement (TTC)', c.frais);
-    if (c.avPromo > 0) poser(0, '', '', 'Avance des frais de l\'avocat du promoteur (TTC)', c.avPromo);
   };
   if (ancien){
     const pe = PRET(p), reste = part(100 - SIG_ANCIEN);
@@ -580,8 +589,6 @@ function peindreCalendrier(c){
     posCourtier(1e6 - 180, '6 mois avant la livraison · mise en place du crédit');
   }
   G.sort((a, b) => a.k - b.k);
-  const dernier = G.filter(g => g.prix).pop();
-  if (c.avPromo > 0 && dernier) dernier.items.push(['Moins les frais de l\'avocat du promoteur avancés à la signature', -c.avPromo]);
   let paye = 0;
   G.forEach(g => {
     const somme = g.items.reduce((a, [, m]) => a + m, 0); paye += somme;
@@ -645,7 +652,7 @@ function peindre(){
   $('lab-sig').textContent = PP() ? 'Mon apport (%)' : 'Versement à la signature (% du prix)';
   const sousTop = !neuf ? '10 % du prix à la signature, avocat et accompagnement compris' : (S.sig > 0 ? 'versement au promoteur, avocat et accompagnement compris' : 'avocat et accompagnement, sans le versement au promoteur (à indiquer)');
   $('n-top').innerHTML = S.mode === 'prix' ? 'À sortir à la signature<small>' + sousTop + '</small>' : 'Prix maximum du bien<small>avec cet apport, taxe et frais compris</small>';
-  $('n-mens').innerHTML = PP() ? 'Mensualité du crédit immobilier<small>mis en place avant la livraison · taux moyen 4,50 %</small>' : 'Mensualité du prêt<small>taux moyen 4,50 %</small>';
+  $('n-mens').innerHTML = PP() ? 'Mensualité du crédit immobilier<small>mis en place avant la livraison · taux moyen ' + TAUX_TXT + '</small>' : 'Mensualité du prêt<small>taux moyen ' + TAUX_TXT + '</small>';
   $('lab-fin').textContent = PP() ? 'Étape 1 · Prêt promoteur (Alvaat Kablan)' : 'Financement';
   $('aide-ltv').hidden = !PP();
   $('lab-ltv').textContent = PP() ? 'Étape 2 · Solde du prêt promoteur et crédit immobilier' : 'Part financée par un prêt';
@@ -751,7 +758,7 @@ function dessinerPuces(){
   puces('duree', DUREES.map(d => [d, d + ' ans']), () => S.duree, (v) => { S.duree = v; });
 }
 groupe('mode','mode'); groupe('canal','canal');
-[['courtier-mois', 'courtierMois'], ['av-promo', 'avPromo']].forEach(([id, cle]) => $(id).addEventListener('input', () => {
+[['courtier-mois', 'courtierMois']].forEach(([id, cle]) => $(id).addEventListener('input', () => {
   const b = $(id).value.replace(/\D/g, '');
   S[cle] = b ? parseInt(b, 10) : 0;
   $(id).value = b ? Number(b).toLocaleString('fr-FR').replace(/ /g, ' ') : '';
@@ -783,14 +790,77 @@ $('loyer').addEventListener('input', () => {
   peindre();
 });
 
+const DEPART = Date.now();
 function porteValide(){
+  const nom = $('nom').value.trim().length > 1;
   const tel = $('tel').value.replace(/\D/g,'').length >= 8, mail = /\S+@\S+\.\S+/.test($('mail').value);
-  $('debloquer').disabled = !($('nom').value.trim().length > 1 && tel && mail);
+  $('debloquer').disabled = !(nom && (S.canal === 'mail' ? mail : tel));
+  return nom && (tel || mail);
 }
 ['nom','tel','mail'].forEach(i => $(i).addEventListener('input', porteValide));
-$('debloquer').onclick = () => { S.envoye = true; peindre(); };
+$('canal').addEventListener('click', () => setTimeout(porteValide, 0));
+/* Le résumé de la simulation, en note sur la fiche du CRM (le guichet garde 600 caractères). */
+function resume(){
+  const c = calcul(), f = (n) => fmt(n) + ' ₪';
+  const l = ['Simulateur en direct', (S.type === 'neuf' ? 'neuf' : 'seconde main') + ', ' + f(S.prix), PROFILS[S.profil].court];
+  if (S.type === 'neuf'){
+    if (S.sig) l.push(String(S.sig).replace('.', ',') + ' % à la signature');
+    if (PP() && S.ppPct) l.push('Alvaat Kablan ' + String(S.ppPct).replace('.', ',') + ' %');
+    if (S.liv) l.push('livraison ' + MOIS_FR[S.liv.m - 1] + ' ' + S.liv.a);
+    if (S.indexation) l.push(S.indexation + ' indexation');
+  }
+  l.push(AVEC_PRET() ? 'prêt ' + f(PRET(S.prix)) + ' sur ' + S.duree + ' ans, mensualité ' + f(c.mens) : 'sans prêt');
+  if (S.loyer) l.push('loyer ' + f(S.loyer));
+  l.push('à la signature ' + f(c.sign), 'coût total ' + f(c.total));
+  return l.join(' · ');
+}
+function provenance(){
+  const q = new URLSearchParams(location.search), pv = {};
+  if (q.get('utm_source')){ pv.source = q.get('utm_source'); pv.support = q.get('utm_medium') || 'lien';
+    ['campagne:utm_campaign','contenu:utm_content','fbclid:fbclid','gclid:gclid'].forEach(x => { const [k, v] = x.split(':'); if (q.get(v)) pv[k] = q.get(v); }); }
+  return pv;
+}
+async function envoyerLead(raison){
+  const brut = $('nom').value.trim().split(/\s+/), q = new URLSearchParams(location.search);
+  const corps = {prenom: brut[0] || '', nom: brut.slice(1).join(' '), tel: $('tel').value.trim(), mail: $('mail').value.trim(),
+    mot: (raison ? raison + ' — ' : '') + resume(), societe: $('pot').value, projet: (q.get('projet') || '').slice(0, 90),
+    budget: S.prix > 0 ? String(Math.round(S.prix)) : '', page: q.get('source') === 'fiche' ? 'fiche-simulateur' : (D.page || 'simulateur'), profil: S.profil,
+    emprunt_pct: AVEC_PRET() && S.prix > 0 ? Math.round(PRET(S.prix) / S.prix * 100) : 0, emprunt_duree: AVEC_PRET() ? S.duree : '',
+    revente: S.type === 'ancien' ? '1' : '', langue: 'fr', provenance: provenance(), url: location.href.slice(0, 500),
+    fuseau: (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; } })(),
+    test: q.get('test') === '1' ? 1 : 0, t: Date.now() - DEPART};
+  const r = await fetch(D.guichet + '/lead', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(corps)});
+  if (!r.ok) throw new Error('refus ' + r.status);
+}
+$('debloquer').onclick = async () => {
+  $('debloquer').disabled = true; $('porte-erreur').hidden = true;
+  try { await envoyerLead('Recevoir ma simulation par ' + (S.canal === 'mail' ? 'mail' : 'WhatsApp')); S.envoye = true; peindre(); }
+  catch (e) { $('porte-erreur').hidden = false; porteValide(); }
+};
+$('zoom').href = D.calendly;
+$('zoom').addEventListener('click', () => { if (porteValide() && !S.envoye) envoyerLead('Zoom demandé (Calendly ouvert)').catch(() => {}); });
+/* Version d'Hillel : pas de porte (il n'est pas un visiteur) ; l'envoi d'un mini-site reste sur l'ancien simulateur. */
+if (HILLEL){ $('porte').style.display = 'none'; $('ouvert').style.display = 'none'; }
+/* Arrivée depuis un bouton du site : ?prix=, ?mode=apport&apport=&devise=, ?type=ancien */
+(() => {
+  const q = new URLSearchParams(location.search), n = (x) => Math.round(+String(q.get(x) || '').replace(/\D/g, '') || 0);
+  if (q.get('type') === 'ancien') S.type = 'ancien';
+  const dev = q.get('devise'); if (dev === 'EUR' || dev === 'USD' || dev === 'ILS'){ S.devise = dev; ['ils','eur','usd'].forEach(x => $('d-' + x).setAttribute('aria-pressed', x.toUpperCase() === dev)); }
+  let v = 0;
+  if (q.get('mode') === 'apport' && n('apport') > 0){ S.mode = 'apport'; v = n('apport'); }
+  else if (n('prix') > 0){ v = n('prix'); if (!dev){ S.devise = 'ILS'; } }
+  $('mode').querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === S.mode));
+  if (v > 0){ $('prix').value = String(v); lirePrix(); }
+})();
+$('cours').textContent = 'Cours réels de la Banque d\'Israël au ' + D.cours.date + ' : 1 € = ' + D.cours.EUR.toFixed(4).replace('.', ',') + ' ₪ · 1 $ = ' + D.cours.USD.toFixed(4).replace('.', ',') + ' ₪';
+document.querySelectorAll('.taux-moyen').forEach(x => { x.textContent = 'taux moyen ' + TAUX_TXT; });
 peindre();
+/* Intégré dans une fiche programme (iframe) : la page dit sa hauteur à la fiche. */
+if (window.parent !== window){
+  document.documentElement.classList.add('integre');
+  const dire = () => { try { window.parent.postMessage({bhSimuHauteur: document.documentElement.scrollHeight}, '*'); } catch (e) {} };
+  new ResizeObserver(dire).observe(document.body); dire();
+}
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

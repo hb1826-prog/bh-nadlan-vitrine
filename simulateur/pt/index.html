@@ -7446,7 +7446,41 @@ async function fiche(p) {
       document.body.classList.toggle('simu-en-vue', blocSimu.open);
     });
   }
-  await simulateur($('#simu'), p);
+  if (simuDirectActif()) simulateurDirect($('#simu'), p);
+  else await simulateur($('#simu'), p);
+}
+
+/* Le simulateur « en direct » (oui d'Hillel le 20/12/2026) dans la fiche d'un
+   programme : la page bh-nadlan.com/simulateur/ elle-meme, dans un cadre,
+   avec le prix de la typologie choisie. Calcul et chiffres : seulement dans
+   build/simulateur-direct/ (fabrique par le Python). Seulement sur le site
+   de BH en francais : les pages des partenaires et les autres langues
+   gardent l'ancien simulateur tant que la page n'est pas traduite. */
+function simuDirectActif() {
+  return !!DONNEES.simulateur_url && (DONNEES.langue || 'fr') === 'fr' && !DONNEES.partenaire;
+}
+function simulateurDirect(zone, p) {
+  const typos = ((p && p.typologies) || []).filter(x => x.prix_min && !x.sur_demande);
+  const adresse = (prix) => {
+    const q = ['source=fiche', 'projet=' + encodeURIComponent(p.nom + ' — ' + p.ville)];
+    if (prix > 0) q.push('prix=' + Math.round(prix));
+    if (p.revente) q.push('type=ancien');
+    return DONNEES.simulateur_url + '?' + q.join('&');
+  };
+  zone.innerHTML = (typos.length > 1 ? `<div class="pad"><div class="f"><label>${T('Appartement')}</label>
+      <select id="sd-typo">${typos.map((x, i) => '<option value="' + i + '">' + x.libelle + ' ' + T('pièces')
+        + (x.type ? ' · ' + T(x.type) : '') + ' · ' + shek(x.prix_min) + '</option>').join('')}</select></div></div>` : '')
+    + `<iframe id="sd-cadre" title="${esc(T("Simulateur d'achat"))}" src="${adresse(typos[0] ? typos[0].prix_min : 0)}"
+        style="display:block;width:100%;height:1400px;border:0" loading="lazy"></iframe>`;
+  const cadre = $('#sd-cadre'), choix = $('#sd-typo');
+  if (choix) choix.onchange = () => { cadre.src = adresse(typos[+choix.value].prix_min); };
+  if (!window.__sdHauteur) {
+    window.__sdHauteur = true;
+    window.addEventListener('message', (e) => {
+      const h = e.data && e.data.bhSimuHauteur, c = document.getElementById('sd-cadre');
+      if (c && h > 200 && e.source === c.contentWindow) c.style.height = Math.ceil(h) + 'px';
+    });
+  }
 }
 
 /* La fin d'une fiche ne doit pas etre un cul-de-sac : meme ville d'abord,
