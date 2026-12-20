@@ -347,21 +347,34 @@ input::placeholder{color:var(--gris);opacity:.4;font-weight:400}
       <div class="equiv" id="equiv-loyer"></div>
       <p class="aide-champ">Pour estimer votre rentabilité brute et nette, et voir combien vous pouvez emprunter pour que le loyer paie la mensualité.</p>
 
+      <!-- Réglages d'Hillel : visibles seulement avec ?hillel dans l'adresse (jamais pour un visiteur). -->
+      <div class="sous-bloc" id="bloc-hillel" hidden style="margin-top:18px">
+        <div class="lab">Réglages d'Hillel</div>
+        <div class="reste" style="margin:0">Montants saisis hors taxe : la TVA de 18 % est ajoutée, tout est affiché TTC. Frais de conseil et d'accompagnement modifiables dans le chiffrage.</div>
+        <label class="lab" for="courtier-mois">Courtier payé à S + … mois <span class="fac">(facultatif)</span></label>
+        <input id="courtier-mois" class="pct" inputmode="numeric" autocomplete="off" placeholder="ex. 36">
+        <label class="lab" for="av-promo">Avocat du promoteur (offert, avancé puis déduit), en ₪ TTC <span class="fac">(facultatif, neuf)</span></label>
+        <input id="av-promo" class="pct" inputmode="numeric" autocomplete="off" placeholder="ex. 6 950">
+        <div class="aide-champ">Avancé à la signature, déduit du dernier paiement : le total ne change pas.</div>
+      </div>
+
     </section>
 
     <section class="carte res" id="res" aria-live="polite">
       <h2>Votre chiffrage</h2>
       <div class="etat" id="etat">Tapez un prix pour voir le calcul.</div>
       <div class="lignes flou vide" id="lignes">
-        <div class="ligne grand"><div class="nom" id="n-top">À sortir à la signature<small>apport, taxe et frais compris</small></div><div class="val" id="v-sign">—</div></div>
+        <div class="ligne" id="l-mens"><div class="nom" id="n-mens">Mensualité du prêt<small>taux moyen 4,50 %</small></div><div class="val" id="v-mens">—</div></div>
+        <div class="ligne" id="l-emp"><div class="nom">Prêt payé par le loyer<small>emprunt maximal pour une mensualité égale au loyer</small></div><div class="val" id="v-emp">—</div></div>
         <div class="annexes">
           <div class="an-titre">Frais annexes</div>
           <div class="an-grille">
-            <div class="an-c"><div class="nom">Frais de conseil et d'accompagnement<small>1 % + TVA · fixe</small></div><div class="val" id="v-frais">—</div></div>
+            <div class="an-c"><div class="nom">Frais de conseil et d'accompagnement<small id="n-frais">1 % + TVA · affiché TTC</small></div><div class="val" id="v-frais">—</div>
+              <div class="edit" id="ed-frais" hidden><input inputmode="decimal" autocomplete="off" placeholder="1" aria-label="Frais de conseil et d'accompagnement, hors taxe"><div class="un"><button type="button" data-u="pct" aria-pressed="true">%</button><button type="button" data-u="mt" aria-pressed="false">₪</button></div></div></div>
             <div class="an-c"><div class="nom">Taxe d'acquisition<small id="n-taxe">selon votre situation</small></div><div class="val" id="v-taxe">—</div></div>
-            <div class="an-c"><div class="nom">Avocat<small id="n-avocat">0,5 % + TVA</small></div><div class="val" id="v-avocat">—</div>
+            <div class="an-c"><div class="nom">Avocat<small id="n-avocat">0,5 % + TVA · affiché TTC</small></div><div class="val" id="v-avocat">—</div>
               <div class="edit" id="ed-avocat"><input inputmode="decimal" autocomplete="off" placeholder="0,5" aria-label="Honoraires d'avocat"><div class="un"><button type="button" data-u="pct" aria-pressed="true">%</button><button type="button" data-u="mt" aria-pressed="false">₪</button></div></div></div>
-            <div class="an-c an-large" id="l-courtier"><div class="nom">Courtier en crédit<small id="n-courtier">1 % du montant emprunté + TVA</small></div><div class="val" id="v-courtier">—</div>
+            <div class="an-c an-large" id="l-courtier"><div class="nom">Courtier en crédit<small id="n-courtier">1 % du montant emprunté + TVA · affiché TTC</small></div><div class="val" id="v-courtier">—</div>
               <div class="edit" id="ed-courtier"><input inputmode="decimal" autocomplete="off" placeholder="1" aria-label="Honoraires du courtier"><div class="un"><button type="button" data-u="pct" aria-pressed="true">%</button><button type="button" data-u="mt" aria-pressed="false">₪</button></div></div></div>
           </div>
           <details class="pq"><summary>Pourquoi prendre un avocat ?</summary>
@@ -371,11 +384,10 @@ input::placeholder{color:var(--gris);opacity:.4;font-weight:400}
             <p>Il met plusieurs banques en concurrence et monte le dossier selon votre profil. Sur plusieurs centaines de milliers de shekels empruntés, quelques dixièmes de point de taux se comptent en dizaines de milliers de shekels sur la durée du prêt.</p>
             <p class="libre">Vous êtes libre de choisir votre courtier. Nous avons un réseau francophone à vous proposer, mais vous travaillez avec qui vous voulez.</p></details>
         </div>
-        <div class="ligne" id="l-mens"><div class="nom" id="n-mens">Mensualité du prêt<small>taux moyen 4,50 %</small></div><div class="val" id="v-mens">—</div></div>
         <div class="ligne"><div class="nom">Coût total du projet</div><div class="val" id="v-total">—</div></div>
+        <div class="ligne grand"><div class="nom" id="n-top">À sortir à la signature<small>apport, taxe et frais compris</small></div><div class="val" id="v-sign">—</div></div>
         <div class="ligne" id="l-rb"><div class="nom">Rentabilité brute<small>loyer annuel / prix</small></div><div class="val" id="v-rb">—</div></div>
         <div class="ligne" id="l-rn"><div class="nom">Rentabilité nette<small>loyer annuel / coût total, frais d'achat compris</small></div><div class="val" id="v-rn">—</div></div>
-        <div class="ligne" id="l-emp"><div class="nom">Prêt payé par le loyer<small>emprunt maximal pour une mensualité égale au loyer</small></div><div class="val" id="v-emp">—</div></div>
       </div>
 
       <div class="cal" id="cal" hidden></div>
@@ -420,8 +432,12 @@ const PP = () => S.pp && S.type === 'neuf';
 const AVEC_PRET = () => S.emprunt > 0 || S.ltv > 0;
 const PRET = (p) => S.emprunt > 0 ? Math.min(S.emprunt, p) : Math.round(p * S.ltv / 100);
 const LTV = () => S.ltv;   // part du prix financée : prêt promoteur saisi, ou prêt bancaire choisi
+/* Mode d'Hillel (?hillel dans l'adresse) : frais de conseil et d'accompagnement modifiables, mois du courtier, avocat du promoteur. */
+const HILLEL = /[?&#]hillel\b/i.test(location.search + location.hash);
+/* Un courtier dès qu'il y a un crédit : prêt bancaire, ou crédit promoteur (Alvaat Kablan). */
+const AVEC_COURTIER = () => AVEC_PRET() || (PP() && S.ppPct > 0);
 const LTVS = [25, 40, 50, 60, 70, 75], DUREES = [10, 15, 20, 25, 30];
-const S = {loyer: 0, mode: 'prix', saisie: 0, prix: 0, devise: 'ILS', profil: 'etranger', ltv: 50, emprunt: 0, avocat: {u: 'pct', v: 0}, courtier: {u: 'pct', v: 0}, duree: 25, canal: 'wa', indexation: null, type: 'neuf', sig: null, solde: 'fin', mois: 0, etapes: [], liv: null, ppJours: 60, ppPct: null, ppFin: 5, pp: false, ouvert: true, envoye: false};
+const S = {loyer: 0, mode: 'prix', saisie: 0, prix: 0, devise: 'ILS', profil: 'etranger', ltv: 50, emprunt: 0, avocat: {u: 'pct', v: 0}, courtier: {u: 'pct', v: 0}, frais: {u: 'pct', v: 0}, courtierMois: 0, avPromo: 0, duree: 25, canal: 'wa', indexation: null, type: 'neuf', sig: null, solde: 'fin', mois: 0, etapes: [], liv: null, ppJours: 60, ppPct: null, ppFin: 5, pp: false, ouvert: true, envoye: false};
 const $ = (i) => document.getElementById(i);
 const fmt = (n) => Math.round(n).toLocaleString('fr-FR').replace(/\u202f/g, ' ');
 
@@ -438,17 +454,19 @@ function calcul(p){
   p = p || S.prix;
   const emprunt = PRET(p);
   const t = taxe(p, S.profil);
-  const honor = (st, base, def) => st.v > 0 ? (st.u === 'pct' ? Math.round(base * st.v / 100 * (1 + TVA)) : Math.round(st.v)) : Math.round(base * def / 100 * (1 + TVA));
+  const honor = (st, base, def) => st.v > 0 ? (st.u === 'pct' ? Math.round(base * st.v / 100 * (1 + TVA)) : Math.round(st.v * (1 + TVA))) : Math.round(base * def / 100 * (1 + TVA));
   const avocat = honor(S.avocat, p, AVOCAT_PCT);
-  const frais = Math.round(p * ACCOMP_PCT / 100 * (1 + TVA));
-  const courtier = emprunt > 0 ? honor(S.courtier, emprunt, COURTIER_PCT) : 0;
+  const frais = HILLEL ? honor(S.frais, p, ACCOMP_PCT) : Math.round(p * ACCOMP_PCT / 100 * (1 + TVA));
+  const baseCourtier = emprunt > 0 ? emprunt : (PP() && S.ppPct > 0 ? Math.round(p * S.ppPct / 100) : 0);
+  const courtier = baseCourtier > 0 ? honor(S.courtier, baseCourtier, COURTIER_PCT) : 0;
+  const avPromo = HILLEL && S.type === 'neuf' ? S.avPromo : 0;   // avancé à la signature, déduit du dernier paiement
   const total = t + avocat + frais + courtier, cout = p + total;
   const mens = mensualite(emprunt, TAUX_CREDIT, S.duree);
   const loy = S.loyer;   // le loyer se tape toujours en shekels
   const i = TAUX_CREDIT / 100 / 12, n = S.duree * 12;
   const emp = loy > 0 ? loy * (1 - Math.pow(1 + i, -n)) / i : 0;
   return {rb: Math.round(loy * 12 / p * 1000) / 10, rn: Math.round(loy * 12 / cout * 1000) / 10, emp,
-          sign: Math.round(p * (S.type === 'neuf' ? (S.sig || 0) : SIG_ANCIEN) / 100) + avocat + frais, propre: (p - emprunt) + total, taxe: t, frais, avocat, courtier, mens, total: cout};
+          sign: Math.round(p * (S.type === 'neuf' ? (S.sig || 0) : SIG_ANCIEN) / 100) + avocat + frais + avPromo, propre: (p - emprunt) + total, taxe: t, frais, avocat, courtier, avPromo, mens, total: cout};
 }
 function montant(n){
   return fmt(n) + ' ₪<span class="eq">≈ ' + fmt(n / COURS.EUR) + ' € · ' + fmt(n / COURS.USD) + ' $</span>';
@@ -529,22 +547,50 @@ function peindreCalendrier(c){
   const ligne = (nom, sous, m) => '<div class="cal-l"><span>' + nom + (sous ? '<small>' + sous + '</small>' : '') + '</span><b>' + montant(m) + '</b></div>';
   const part = (pct) => Math.round(p * pct / 100);
   let h = '<h3>Calendrier de paiement</h3>' + (S.type === 'neuf' && S.indexation ? '<div class="reste" style="margin:-2px 0 6px">' + (S.indexation === 'sans' ? 'Paiements sans indexation.' : 'Avec indexation : montants avant indexation, à titre indicatif.') + '</div>' : '');
+  /* Chaque date regroupe tout ce qui se paie à ce moment-là (prix, frais, taxe, courtier) : la somme du calendrier = le coût total. */
+  const G = [];
+  const poser = (k, titre, sous, lib, m, prix) => {
+    let g = G.find(x => x.k === k);
+    if (!g){ g = {k, titre, sous, items: [], prix: false}; G.push(g); }
+    g.items.push([lib, m]); if (prix) g.prix = true;
+  };
+  const courtierK = S.courtierMois > 0 ? S.courtierMois * 30 : null;
+  const posCourtier = (kDefaut, titreDefaut) => { if (c.courtier > 0) poser(courtierK !== null ? courtierK : kDefaut, courtierK !== null ? S.courtierMois + ' mois après la signature' : titreDefaut, courtierK !== null ? 'S + ' + S.courtierMois + ' mois' : '', 'Courtier en crédit (TTC)', c.courtier); };
+  const signature = (pct) => {
+    poser(0, 'À la signature', '', fp(pct) + ' % du prix' + (S.type === 'neuf' ? ', versé au promoteur' : ''), part(pct), true);
+    poser(0, '', '', 'Frais d\'avocat (TTC)', c.avocat);
+    poser(0, '', '', 'Frais de conseil et d\'accompagnement (TTC)', c.frais);
+    if (c.avPromo > 0) poser(0, '', '', 'Avance des frais de l\'avocat du promoteur (TTC)', c.avPromo);
+  };
   if (ancien){
     const pe = PRET(p), reste = part(100 - SIG_ANCIEN);
-    h += ligne('À la signature du contrat', '10 % du prix', part(SIG_ANCIEN));
-    h += ligne('Dans les 60 jours après la signature', 'taxe d\'acquisition, en plus du prix · ' + PROFILS[S.profil].court, c.taxe);
-    h += ligne('Dans le mois', '90 % du prix, le temps de mettre le crédit en place' + (AVEC_PRET() ? ' · dont prêt ' + fmt(pe) + ' ₪, dont votre apport ' + fmt(reste - pe) + ' ₪' : ''), reste);
-    z.innerHTML = h; return;
+    signature(SIG_ANCIEN);
+    poser(30, 'Dans le mois', '', '90 % du prix, le temps de mettre le crédit en place' + (AVEC_PRET() ? ' · dont prêt ' + fmt(pe) + ' ₪, dont votre apport ' + fmt(reste - pe) + ' ₪' : ''), reste, true);
+    poser(60, 'Dans les 60 jours après la signature', '', 'Taxe d\'acquisition · ' + PROFILS[S.profil].court, c.taxe);
+    posCourtier(30, 'Dans le mois');
+  } else {
+    signature(S.sig);
+    poser(60, 'Dans les 60 jours après la signature', 'S + 60 jours', 'Taxe d\'acquisition · ' + PROFILS[S.profil].court, c.taxe);
+    ech.forEach(x => {
+      if (x.credit) poser(x.k, S.ppJours + ' jours après la signature', 'S + ' + S.ppJours + ' jours', fp(x.pct) + ' % du prix au promoteur · crédit à votre nom (Alvaat Kablan, prêt promoteur), intérêts et frais à sa charge', part(x.pct), true);
+      else poser(x.k, (x.solde ? 'Solde · ' : '') + libelleEtape(x.e), x.e.ref === 'liv' ? dateVers(jours(x.e)) : '', fp(x.pct) + ' % du prix' + (x.auto ? ' · montant calculé' : ''), part(x.pct), true);
+    });
+    const finPct = Math.max(100 - fin, 0);
+    if (finPct > 0.001) poser(1e6, 'À la livraison', S.liv ? MOIS_FR[S.liv.m - 1] + ' ' + S.liv.a : '', fp(finPct) + ' % du prix (solde)', part(finPct), true);
+    posCourtier(1e6 - 0.5, 'À la mise en place du crédit');
   }
-  h += ligne('À la signature', 'versement au promoteur · ' + fp(S.sig) + ' %', part(S.sig));
-  h += ligne('Dans les 60 jours après la signature', 'taxe d\'acquisition, en plus du prix · ' + PROFILS[S.profil].court, c.taxe);
-  ech.forEach(x => {
-    if (x.credit) h += ligne(S.ppJours + ' jours après la signature · crédit à votre nom (Alvaat Kablan, prêt promoteur)', fp(x.pct) + ' % du prix · versé au promoteur, intérêts et frais à sa charge', part(x.pct));
-    else h += ligne((x.solde ? 'Solde · ' : '') + libelleEtape(x.e), fp(x.pct) + ' %' + (x.auto ? ' · montant calculé' : '') + (x.e.ref === 'liv' && dateVers(jours(x.e)) ? ' · ' + dateVers(jours(x.e)) : ''), part(x.pct));
+  G.sort((a, b) => a.k - b.k);
+  const dernier = G.filter(g => g.prix).pop();
+  if (c.avPromo > 0 && dernier) dernier.items.push(['Moins les frais de l\'avocat du promoteur avancés à la signature', -c.avPromo]);
+  let paye = 0;
+  G.forEach(g => {
+    const somme = g.items.reduce((a, [, m]) => a + m, 0); paye += somme;
+    const det = g.items.length > 1 ? g.items.map(([l, m]) => '<small>• ' + l + ' : ' + fmt(m) + ' ₪</small>').join('') : '<small>' + g.items[0][0] + '</small>';
+    h += '<div class="cal-l"><span>' + g.titre + (g.sous ? ' <span style="color:var(--gris);font-size:12px">(' + g.sous + ')</span>' : '') + det + '</span><b>' + montant(somme) + '</b></div>';
   });
-  const finPct = Math.max(100 - fin, 0);
-  if (finPct > 0.001) h += ligne('À la livraison', 'solde · ' + fp(finPct) + ' %' + (S.liv ? ' · ' + MOIS_FR[S.liv.m - 1] + ' ' + S.liv.a : ''), part(finPct));
-  else if (S.liv) h += '<div class="reste" style="margin:8px 0 0">Livraison prévue : ' + MOIS_FR[S.liv.m - 1] + ' ' + S.liv.a + '.</div>';
+  if (fin <= 100.001 || ancien) h += '<div class="cal-l" style="border-bottom:2px solid var(--encre)"><span><b style="font:600 16px var(--sans);text-align:left">Total payé</b><small>prix, taxe et frais compris</small></span><b>' + montant(paye) + '</b></div>';
+  if (!ancien && Math.max(100 - fin, 0) <= 0.001 && S.liv) h += '<div class="reste" style="margin:8px 0 0">Livraison prévue : ' + MOIS_FR[S.liv.m - 1] + ' ' + S.liv.a + '.</div>';
+  if (ancien){ z.innerHTML = h; return; }
   if (PP() && S.ppPct > 0) h += ligne('À la livraison · remboursement du crédit promoteur', fp(S.ppPct) + ' % du prix · réglé avec votre crédit immobilier et votre apport', part(S.ppPct));
   if (AVEC_PRET()) h += ligne(PP() ? 'Crédit immobilier (mashkanta)' : 'Prêt', (PP() ? 'solde le prêt promoteur et le reste à payer · ' : 'sert à payer le solde · ') + fp(PRET(p) / p * 100) + ' % du prix', PRET(p));
   h += '<details class="pq"><summary>Et si la livraison a du retard ?</summary><p>En Israël, la loi vous oblige à tenir les échéances de paiement indiquées au contrat, même si le promoteur a du retard.</p><p>Le promoteur s\'engage de son côté à payer des indemnités de retard. À titre indicatif : jusqu\'à 30 jours de retard, il y a droit, sans indemnité. Au-delà, le deuxième mois, il paie rétroactivement 75 % du loyer (dans un périmètre de 5 km), 100 % le troisième mois, puis 125 % chaque mois suivant.</p></details>';
@@ -609,7 +655,8 @@ function peindre(){
   $('l-rb').hidden = $('l-rn').hidden = !aLoyer;
   $('l-emp').hidden = !aLoyer;
   $('l-mens').hidden = !AVEC_PRET();
-  $('l-courtier').hidden = !AVEC_PRET();
+  $('l-courtier').hidden = !AVEC_COURTIER();
+  $('bloc-hillel').hidden = $('ed-frais').hidden = !HILLEL;
   $('bloc-duree').hidden = !AVEC_PRET();
   $('lab-ltv').hidden = false;
   $('ltv').hidden = S.emprunt > 0;
@@ -626,11 +673,12 @@ function peindre(){
   const c = calcul();
   peindreCalendrier(c);
   const fp = (x) => String(Math.round(x * 10) / 10).replace('.', ',');
-  ['avocat', 'courtier'].forEach((k) => {
+  ['avocat', 'courtier', 'frais'].forEach((k) => {
     const st = S[k], z = $('ed-' + k);
     z.querySelectorAll('.un button').forEach((bt) => bt.setAttribute('aria-pressed', bt.dataset.u === st.u));
-    const def = k === 'avocat' ? '0,5 % + TVA' : '1 % du montant emprunté + TVA';
-    $('n-' + k).textContent = st.v > 0 ? (st.u === 'pct' ? fp(st.v) + ' %' + (k === 'courtier' ? ' du montant emprunté' : '') + ' + TVA' : 'montant saisi · TVA comprise') : def + ' · modifiable';
+    const def = {avocat: '0,5 % + TVA · affiché TTC', courtier: '1 % du montant emprunté + TVA · affiché TTC', frais: '1 % + TVA · affiché TTC'}[k];
+    if (k === 'frais' && !HILLEL){ $('n-frais').textContent = def; return; }
+    $('n-' + k).textContent = st.v > 0 ? (st.u === 'pct' ? fp(st.v) + ' %' + (k === 'courtier' ? ' du montant emprunté' : '') + ' + TVA · affiché TTC' : fmt(st.v) + ' ₪ HT + TVA · affiché TTC') : def + ' · modifiable';
   });
   $('n-taxe').textContent = PROFILS[S.profil].court + ' · à payer dans les 60 jours après la signature';
   const ea = $('emprunt-aide'), plaf = PROFILS[S.profil].plafond;
@@ -703,7 +751,13 @@ function dessinerPuces(){
   puces('duree', DUREES.map(d => [d, d + ' ans']), () => S.duree, (v) => { S.duree = v; });
 }
 groupe('mode','mode'); groupe('canal','canal');
-['avocat', 'courtier'].forEach((k) => {
+[['courtier-mois', 'courtierMois'], ['av-promo', 'avPromo']].forEach(([id, cle]) => $(id).addEventListener('input', () => {
+  const b = $(id).value.replace(/\D/g, '');
+  S[cle] = b ? parseInt(b, 10) : 0;
+  $(id).value = b ? Number(b).toLocaleString('fr-FR').replace(/ /g, ' ') : '';
+  peindre();
+}));
+['avocat', 'courtier', 'frais'].forEach((k) => {
   const z = $('ed-' + k), inp = z.querySelector('input');
   const def = k === 'avocat' ? '0,5' : '1';
   inp.addEventListener('input', () => {
@@ -712,7 +766,7 @@ groupe('mode','mode'); groupe('canal','canal');
     peindre();
   });
   z.querySelectorAll('.un button').forEach((bt) => bt.addEventListener('click', () => {
-    S[k].u = bt.dataset.u; S[k].v = 0; inp.value = ''; inp.placeholder = S[k].u === 'pct' ? def : (k === 'avocat' ? '10 000' : '6 000'); peindre();
+    S[k].u = bt.dataset.u; S[k].v = 0; inp.value = ''; inp.placeholder = S[k].u === 'pct' ? def : ({avocat: '10 000', courtier: '6 000', frais: '30 000'}[k]); peindre();
   }));
 });
 $('emprunt-retour').addEventListener('click', () => { S.emprunt = 0; $('emprunt').value = ''; peindre(); });
