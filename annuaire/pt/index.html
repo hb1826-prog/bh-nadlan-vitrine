@@ -7503,7 +7503,7 @@ function simuDirectActif() {
 function simulateurDirect(zone, p) {
   const typos = ((p && p.typologies) || []).filter(x => x.prix_min && !x.sur_demande);
   const adresse = (prix) => {
-    const q = ['source=fiche', 'projet=' + encodeURIComponent(p.nom + ' — ' + p.ville)];
+    const q = ['source=fiche', 'cle=' + encodeURIComponent(p.cle || ''), 'projet=' + encodeURIComponent(p.nom + ' — ' + p.ville)];
     if (prix > 0) q.push('prix=' + Math.round(prix));
     if (p.revente) q.push('type=ancien');
     return DONNEES.simulateur_url + '?' + q.join('&');

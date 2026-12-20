@@ -364,6 +364,8 @@ input::placeholder{color:var(--gris);opacity:.4;font-weight:400}
         <div class="reste" style="margin:0">Montants saisis hors taxe : la TVA de 18 % est ajoutée, tout est affiché TTC. Frais de conseil et d'accompagnement modifiables dans le chiffrage.</div>
         <label class="lab" for="courtier-mois">Courtier payé à S + … mois <span class="fac">(facultatif)</span></label>
         <input id="courtier-mois" class="pct" inputmode="numeric" autocomplete="off" placeholder="défaut : 6 mois avant la livraison">
+        <label class="lab" for="pdf-nom">Nom du client sur le PDF <span class="fac">(facultatif)</span></label>
+        <input id="pdf-nom" class="champ-loyer" autocomplete="off" placeholder="ex. M. et Mme Cohen">
       </div>
 
     </section>
@@ -400,6 +402,8 @@ input::placeholder{color:var(--gris);opacity:.4;font-weight:400}
 
       <div class="cal" id="cal" hidden></div>
 
+      <button type="button" class="cta" id="pdf" hidden style="margin-top:16px">PDF</button>
+      <div class="reste" id="pdf-etat" hidden></div>
       <div class="porte" id="porte" hidden>
         <p>Recevez cette simulation par WhatsApp ou par mail, à garder ou à partager.</p>
         <div class="canal" id="canal">
@@ -548,13 +552,16 @@ function majPourcentages(){
   $('pp-reste').innerHTML = PP() && auto && S.sig > 0 ? '<b>Reste à payer à la fin : ' + fp(auto.pct + (S.ppFin || 0)) + ' %</b><div><span>120 jours avant la livraison (calculé)</span><span>' + fp(auto.pct) + ' %</span></div><div><span>Solde, 14 jours avant la livraison</span><span>' + fp(S.ppFin || 0) + ' %</span></div>' : (PP() ? '<span style="color:var(--gris)">Indiquez votre apport et le crédit : le reste à payer se calcule ici.</span>' : '');
   return {fp, ech, fin};
 }
+let CAL = null;
 function peindreCalendrier(c){
   const z = $('cal'), p = S.prix;
   const neuf = S.type === 'neuf' && S.sig > 0, ancien = S.type === 'ancien';
   z.hidden = !(neuf || ancien);
   const {fp, ech, fin} = majPourcentages();
+  CAL = null;
   if (!neuf && !ancien) return;
-  const ligne = (nom, sous, m) => '<div class="cal-l"><span>' + nom + (sous ? '<small>' + sous + '</small>' : '') + '</span><b>' + montant(m) + '</b></div>';
+  CAL = {groupes: [], paye: null, apres: [], livraison: ''};
+  const ligne = (nom, sous, m) => { CAL.apres.push([nom, sous || '', m]); return '<div class="cal-l"><span>' + nom + (sous ? '<small>' + sous + '</small>' : '') + '</span><b>' + montant(m) + '</b></div>'; };
   const part = (pct) => Math.round(p * pct / 100);
   let h = '<h3>Calendrier de paiement</h3>' + (S.type === 'neuf' && S.indexation ? '<div class="reste" style="margin:-2px 0 6px">' + (S.indexation === 'sans' ? 'Paiements sans indexation.' : 'Avec indexation : montants avant indexation, à titre indicatif.') + '</div>' : '');
   /* Chaque date regroupe tout ce qui se paie à ce moment-là (prix, frais, taxe, courtier) : la somme du calendrier = le coût total. */
@@ -592,9 +599,12 @@ function peindreCalendrier(c){
   let paye = 0;
   G.forEach(g => {
     const somme = g.items.reduce((a, [, m]) => a + m, 0); paye += somme;
+    CAL.groupes.push({titre: g.titre, sous: g.sous || '', items: g.items.map(([l, m]) => [l, Math.round(m)]), somme: Math.round(somme)});
     const det = g.items.length > 1 ? g.items.map(([l, m]) => '<small>• ' + l + ' : ' + fmt(m) + ' ₪</small>').join('') : '<small>' + g.items[0][0] + '</small>';
     h += '<div class="cal-l"><span>' + g.titre + (g.sous ? ' <span style="color:var(--gris);font-size:12px">(' + g.sous + ')</span>' : '') + det + '</span><b>' + montant(somme) + '</b></div>';
   });
+  if (fin <= 100.001 || ancien) CAL.paye = Math.round(paye);
+  if (S.liv) CAL.livraison = MOIS_FR[S.liv.m - 1] + ' ' + S.liv.a;
   if (fin <= 100.001 || ancien) h += '<div class="cal-l" style="border-bottom:2px solid var(--encre)"><span><b style="font:600 16px var(--sans);text-align:left">Total payé</b><small>prix, taxe et frais compris</small></span><b>' + montant(paye) + '</b></div>';
   if (!ancien && Math.max(100 - fin, 0) <= 0.001 && S.liv) h += '<div class="reste" style="margin:8px 0 0">Livraison prévue : ' + MOIS_FR[S.liv.m - 1] + ' ' + S.liv.a + '.</div>';
   if (ancien){ z.innerHTML = h; return; }
@@ -791,6 +801,33 @@ $('loyer').addEventListener('input', () => {
 });
 
 const DEPART = Date.now();
+/* Le PDF : exactement ce que montre l'écran (mêmes blocs, même ordre), jamais recalculé ailleurs. */
+function rapport(nom){
+  if (!(S.prix > 0)) return null;
+  const c = calcul(), q = new URLSearchParams(location.search), fp = (x) => String(Math.round(x * 100) / 100).replace('.', ',');
+  const txt = (id) => { const e = $(id); return e ? e.textContent.trim() : ''; };
+  const sous = (id) => { const e = $(id); const s = e && e.querySelector('small'); return s ? s.textContent.trim() : ''; };
+  const projet = [['Prix du bien', fmt(S.prix) + ' ₪'], ['Type de bien', S.type === 'neuf' ? 'Neuf (promoteur)' : 'Seconde main'], ['Votre situation', PROFILS[S.profil].court]];
+  if (S.type === 'neuf'){
+    if (PP()) projet.push(['Financement', 'Alvaat Kablan (prêt promoteur)' + (S.ppPct ? ', ' + fp(S.ppPct) + ' % du prix' : '')]);
+    if (S.sig) projet.push([PP() ? 'Mon apport à la signature' : 'Versement à la signature', fp(S.sig) + ' % du prix']);
+    if (S.liv) projet.push(['Livraison prévue', MOIS_FR[S.liv.m - 1] + ' ' + S.liv.a]);
+    if (S.indexation) projet.push(['Indexation', S.indexation === 'sans' ? 'Sans indexation' : 'Avec indexation']);
+  }
+  projet.push([PP() ? 'Crédit immobilier (mashkanta)' : 'Prêt', AVEC_PRET() ? fmt(PRET(S.prix)) + ' ₪ (' + fp(PRET(S.prix) / S.prix * 100) + ' % du prix), sur ' + S.duree + ' ans' : 'Sans prêt']);
+  if (S.loyer) projet.push(['Loyer indiqué', fmt(S.loyer) + ' ₪ par mois']);
+  const credit = [];
+  if (AVEC_PRET()) credit.push([txt('n-mens').replace(sous('n-mens'), '').trim(), sous('n-mens'), Math.round(c.mens), ' / mois']);
+  if (S.loyer) credit.push(['Prêt payé par le loyer', 'emprunt maximal pour une mensualité égale au loyer', Math.round(c.emp), '']);
+  const verdict = AVEC_PRET() && S.loyer > 0 && c.mens > 0 ? txt('vd-msg') : '';
+  const annexes = [["Frais de conseil et d'accompagnement", $('n-frais').textContent, c.frais], ["Taxe d'acquisition", $('n-taxe').textContent, c.taxe], ['Avocat', $('n-avocat').textContent, c.avocat]];
+  if (AVEC_COURTIER()) annexes.push(['Courtier en crédit', $('n-courtier').textContent, c.courtier]);
+  const fin = [['Coût total du projet', '', c.total], [txt('n-top').replace(sous('n-top'), '').trim(), sous('n-top'), S.mode === 'apport' ? S.prix : c.sign]];
+  const renta = S.loyer ? [['Rentabilité brute', 'loyer annuel / prix', c.rb], ['Rentabilité nette', "loyer annuel / coût total, frais d'achat compris", c.rn]] : [];
+  return {nom: (nom || '').slice(0, 80), projet_nom: (q.get('projet') || '').slice(0, 90), cle: (q.get('cle') || '').slice(0, 90),
+    projet, credit, verdict, annexes, fin, renta, cal: CAL, cours: $('cours').textContent, taux: TAUX_TXT,
+    indexation: S.type === 'neuf' && S.indexation ? (S.indexation === 'sans' ? 'Paiements sans indexation.' : 'Avec indexation : montants avant indexation, à titre indicatif.') : ''};
+}
 function porteValide(){
   const nom = $('nom').value.trim().length > 1;
   const tel = $('tel').value.replace(/\D/g,'').length >= 8, mail = /\S+@\S+\.\S+/.test($('mail').value);
@@ -840,7 +877,25 @@ $('debloquer').onclick = async () => {
 $('zoom').href = D.calendly;
 $('zoom').addEventListener('click', () => { if (porteValide() && !S.envoye) envoyerLead('Zoom demandé (Calendly ouvert)').catch(() => {}); });
 /* Version d'Hillel : pas de porte (il n'est pas un visiteur) ; l'envoi d'un mini-site reste sur l'ancien simulateur. */
-if (HILLEL){ $('porte').style.display = 'none'; $('ouvert').style.display = 'none'; }
+if (HILLEL){
+  $('porte').style.display = 'none'; $('ouvert').style.display = 'none';
+  /* Le PDF de la simulation : fabriqué par le serveur à partir de ce que montre l'écran, téléchargé ; rien ne part seul. */
+  $('pdf').hidden = false;
+  $('pdf').onclick = async () => {
+    const r = rapport($('pdf-nom').value.trim()), e = $('pdf-etat');
+    if (!r){ e.hidden = false; e.textContent = 'Tapez d\'abord un prix.'; return; }
+    e.hidden = false; e.textContent = 'PDF en cours de fabrication…'; $('pdf').disabled = true;
+    try {
+      const rep = await fetch(location.pathname.replace(/\/$/, '') + '/pdf', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(r)});
+      if (!rep.ok) throw new Error(rep.status);
+      const url = URL.createObjectURL(await rep.blob()), a = document.createElement('a');
+      a.href = url; a.download = 'Simulation BH Nadlan.pdf'; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+      e.textContent = 'PDF prêt (dans vos téléchargements).';
+    } catch (err) { e.textContent = 'Le PDF n\'a pas pu être fabriqué (' + err.message + ').'; }
+    $('pdf').disabled = false;
+  };
+}
 /* Arrivée depuis un bouton du site : ?prix=, ?mode=apport&apport=&devise=, ?type=ancien */
 (() => {
   const q = new URLSearchParams(location.search), n = (x) => Math.round(+String(q.get(x) || '').replace(/\D/g, '') || 0);
