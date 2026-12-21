@@ -232,6 +232,22 @@ input::placeholder{color:var(--gris);opacity:.4;font-weight:400}
 .ligne .nom{font-size:14px}
 .ligne .nom small{display:block;color:var(--gris);font-size:12px}
 .ligne.grand .val{font:600 34px/1 var(--serif)}
+#res .ligne.grand{flex-direction:column;align-items:center;text-align:center;gap:10px;padding:18px 0 22px;background:var(--sable);border-radius:14px;border-bottom:0;margin-bottom:8px}
+#res .ligne.grand .nom{font-size:16px;font-weight:500}
+#res .ligne.grand .nom small{max-width:46ch;margin:4px auto 0}
+#res .ligne.grand .val{font:600 clamp(42px,7vw,60px)/1 var(--serif);text-align:center!important;margin:0!important}
+#res .ligne.grand .val .eq{margin-top:8px;font-size:14px}
+.note-ltv{margin:10px 0 0;padding:10px 12px;border-left:3px solid var(--or);background:var(--sable);border-radius:0 10px 10px 0;font-size:13.5px;color:var(--encre)}
+.note-ltv b{font-weight:600}
+.trouver{margin-top:16px}
+.cta3{display:block;width:100%;box-sizing:border-box;border:0;border-radius:12px;padding:14px;background:var(--encre);color:var(--pierre);font:600 16px var(--sans);cursor:pointer}
+.biens{margin-top:12px;display:grid;gap:10px}
+.biens .note{font-size:13px;color:var(--gris)}
+.bien{display:block;text-decoration:none;color:inherit;border:1px solid var(--trait);border-radius:12px;padding:12px 14px;background:var(--carte,#fff)}
+.bien:hover{border-color:var(--or)}
+.bien b{display:block;font-size:16px}
+.bien span{display:block;font-size:13px;color:var(--gris);margin-top:2px}
+.bien .t{color:var(--encre);margin-top:6px}
 .val{text-align:right;font:600 22px/1 var(--serif);white-space:nowrap;transition:filter .35s}
 .eq{display:block;margin-top:4px;font:400 12px/1.2 var(--sans);color:var(--gris);letter-spacing:0}
 .flou .val .fl{filter:blur(6px);user-select:none;pointer-events:none}
@@ -348,6 +364,7 @@ input::placeholder{color:var(--gris);opacity:.4;font-weight:400}
       <div class="lab" id="lab-ltv">Parte financiada con un préstamo</div>
       <div class="reste" id="aide-ltv" style="margin:-2px 0 8px" hidden>Sirve para cancelar el préstamo del promotor y el resto por pagar antes de la entrega, con su aportación o este crédito.</div>
       <div class="chips" id="ltv"></div>
+      <p class="note-ltv" id="note-ltv"></p>
 
       <div class="lab" id="lab-emprunt" style="margin-top:14px">O un importe concreto a solicitar, en ₪</div>
       <input id="emprunt" class="champ-loyer" inputmode="numeric" autocomplete="off" placeholder="p. ej. 500 000" aria-label="Importe a solicitar en shekels">
@@ -429,6 +446,10 @@ input::placeholder{color:var(--gris);opacity:.4;font-weight:400}
         <button type="button" class="cta" id="env-go" style="margin-top:10px">Enviar</button>
         <div class="reste" id="env-etat" hidden></div>
       </div>
+      <div class="trouver" id="trouver" hidden>
+        <button type="button" class="cta3" id="trouver-go">Encuéntrenme un inmueble según mi presupuesto</button>
+        <div class="biens" id="biens" hidden></div>
+      </div>
       <div class="porte" id="porte" hidden>
         <p>Reciba esta simulación en PDF por WhatsApp (y por correo si lo desea), para conservarla o compartirla.</p>
         <div class="canal" id="canal" hidden>
@@ -457,7 +478,7 @@ input::placeholder{color:var(--gris);opacity:.4;font-weight:400}
 <script>
 /* Les chiffres viennent du Python à chaque fabrication (build/simulateur-direct/fabriquer.py) :
    barèmes et TVA de fiscalite.py, taux et durées de credit.py, cours de change.py. Rien n'est recopié ici. */
-const D = {"prive": false, "page": "simulateur", "tva": 0.18, "avocat_pct": 0.5, "accompagnement_pct": 1.0, "accompagnement_revente_pct": 2.0, "courtier_pct": 1.0, "taux": 4.5, "durees": [10, 15, 20, 25, 30], "duree_defaut": 25, "profils": {"etranger": {"plafond": 50, "tr": [[6055070, 0.08], [null, 0.1]]}, "oleh": {"plafond": 75, "tr": [[1978745, 0], [6055070, 0.005], [20183565, 0.08], [null, 0.1]]}, "israelien_second": {"plafond": 50, "tr": [[6055070, 0.08], [null, 0.1]]}, "israelien_unique": {"plafond": 75, "tr": [[1978745, 0], [2347040, 0.035], [6055070, 0.05], [20183565, 0.08], [null, 0.1]]}}, "cours": {"EUR": 3.5607, "USD": 3.321, "date": "18/12/2026"}, "guichet": "https://api.bh-nadlan.com", "calendly": "https://calendly.com/hb1826/30min", "langue": "es", "locale": "es-ES"};
+const D = {"prive": false, "page": "simulateur", "tva": 0.18, "avocat_pct": 0.5, "accompagnement_pct": 1.0, "accompagnement_revente_pct": 2.0, "courtier_pct": 1.0, "taux": 4.5, "durees": [10, 15, 20, 25, 30], "duree_defaut": 25, "profils": {"etranger": {"plafond": 50, "tr": [[6055070, 0.08], [null, 0.1]]}, "oleh": {"plafond": 75, "tr": [[1978745, 0], [6055070, 0.005], [20183565, 0.08], [null, 0.1]]}, "israelien_second": {"plafond": 50, "tr": [[6055070, 0.08], [null, 0.1]]}, "israelien_unique": {"plafond": 75, "tr": [[1978745, 0], [2347040, 0.035], [6055070, 0.05], [20183565, 0.08], [null, 0.1]]}}, "cours": {"EUR": 3.5607, "USD": 3.321, "date": "18/12/2026"}, "guichet": "https://api.bh-nadlan.com", "calendly": "https://calendly.com/hb1826/30min", "site_url": "https://bh-nadlan.com/", "langue": "es", "locale": "es-ES"};
 const COURS = {ILS: 1, EUR: D.cours.EUR, USD: D.cours.USD};
 const SYMB = {ILS: '₪', EUR: '€', USD: '$'};
 const TVA = D.tva, AVOCAT_PCT = D.avocat_pct, ACCOMP_NEUF = D.accompagnement_pct, ACCOMP_ANCIEN = D.accompagnement_revente_pct, COURTIER_PCT = D.courtier_pct, TAUX_CREDIT = D.taux;
@@ -691,6 +712,7 @@ selM.onchange = selA.onchange = lireLivraison;
 });
 $('pppct').addEventListener('input', () => { S.ppPct = nombre($('pppct').value); peindre(); });
 const CHAMPS = [['v-sign','sign'],['v-taxe','taxe'],['v-frais','frais'],['v-avocat','avocat'],['v-courtier','courtier'],['v-mens','mens'],['v-total','total'],['v-emp','emp']];
+let TROUVER_OUVERT = false, STOCK = null;
 function peindre(){
   dessinerPuces();
   const lignes = $('lignes'), res = $('res');
@@ -708,8 +730,15 @@ function peindre(){
   $('duo2').className = 'duo2' + (PP() ? '' : ' seul');
   $('lab-sig').textContent = PP() ? 'Mi aportación (%)' : 'Pago en la firma (% del precio)';
   const sousTop = !neuf ? '10 % del precio en la firma, abogado y asesoramiento incluidos' : (S.sig > 0 ? 'pago al promotor, abogado y asesoramiento incluidos' : 'abogado y asesoramiento, sin el pago al promotor (a indicar)');
-  $('n-top').innerHTML = S.mode === 'prix' ? 'A desembolsar en la firma<small>' + sousTop + '</small>' : 'Precio máximo del inmueble<small>con esta aportación, impuesto y gastos incluidos</small>';
+  $('n-top').innerHTML = S.mode === 'prix' ? 'A desembolsar en la firma<small>' + sousTop + '</small>' : 'Precio del inmueble que usted puede comprar<small>con su aportación, impuestos y gastos incluidos. Este precio aumenta cuando usted añade financiación.</small>';
   $('n-mens').innerHTML = PP() ? 'Cuota mensual del crédito hipotecario<small>a título indicativo · contratado antes de la entrega · tipo medio ' + TAUX_TXT + '</small>' : 'Cuota mensual del préstamo<small>a título indicativo · tipo medio ' + TAUX_TXT + '</small>';
+  const profilNote = S.profil === 'etranger' || S.profil === 'israelien_second';
+  $('note-ltv').innerHTML = (profilNote
+      ? 'Por regla general, un crédito para un segundo inmueble en Israel o para un residente extranjero está limitado a <b>50 %</b> del precio. Dejamos la elección hasta un 75 %, sujeto a la aprobación del banco.'
+      : 'Para una primera vivienda, los bancos suelen llegar por regla general hasta <b>75 %</b> del precio, sujeto a su aprobación.')
+    + (S.mode === 'apport' ? ' Cuanto más pida prestado, más aumenta el precio del inmueble que puede comprar.' : '');
+  const bt = $('trouver'); bt.hidden = !ok || !D.site_url;
+  if (!bt.hidden && TROUVER_OUVERT) rendreBiens();
   $('lab-fin').textContent = PP() ? 'Etapa 1 · Préstamo del promotor (Alvaat Kablan)' : T('Financiación');
   $('aide-ltv').hidden = !PP();
   $('lab-ltv').textContent = PP() ? 'Etapa 2 · Saldo del préstamo del promotor y crédito hipotecario' : 'Parte financiada con un préstamo';
@@ -1022,6 +1051,35 @@ if (window.parent !== window){
   const dire = () => { try { window.parent.postMessage({bhSimuHauteur: document.documentElement.scrollHeight}, '*'); } catch (e) {} };
   new ResizeObserver(dire).observe(document.body); dire();
 }
+
+/* « Trouvez-moi un bien selon mon budget » (Hillel, 21/12/2026) : les programmes du site
+   dont un lot entre dans le budget (prix du bien saisi, ou prix atteignable avec l'apport). */
+async function chargerStock(){
+  if (STOCK) return STOCK;
+  try { STOCK = (await (await fetch(D.site_url + 'annuaire/eli-stock.json')).json()).projets || []; }
+  catch (e) { STOCK = null; return []; }
+  return STOCK;
+}
+const eh = (x) => String(x == null ? '' : x).replace(/[&<>"]/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+function rendreBiens(){
+  const z = $('biens'), budget = S.prix, tous = (STOCK || []).filter((p) => p.prix_min > 0);
+  if (!tous.length){ z.innerHTML = '<div class="note">Les programmes du site ne se chargent pas pour le moment. Laissez vos coordonnées ci-dessous : nous vous proposons des biens à votre budget.</div>'; return; }
+  const dedans = tous.map((p) => ({p, lots: (p.typologies || []).filter((t) => t.prix_min > 0 && t.prix_min <= budget)}))
+                     .filter((x) => x.lots.length).sort((a, b) => b.p.prix_min - a.p.prix_min).slice(0, 6);
+  const choix = dedans.length ? dedans : tous.slice().sort((a, b) => a.prix_min - b.prix_min).slice(0, 3).map((p) => ({p, lots: (p.typologies || []).slice(0, 1)}));
+  const dossier = (D.langue && D.langue !== 'fr') ? D.langue + '/' : '';
+  z.innerHTML = '<div class="note">' + (dedans.length
+      ? 'Programmes du site dont un lot entre dans votre budget de ' + fmt(budget) + ' ₪ :'
+      : 'Aucun programme du site n\'todavía encaja perfectamente en su presupuesto. Estos son los más accesibles. Encontramos regularmente otros con los promotores, hablemos de ello.') + '</div>'
+    + choix.map(({p, lots}) => '<a class="bien" target="_blank" rel="noopener" href="' + eh(D.site_url + 'annuaire/' + dossier + '#/' + p.cle) + '"><b>' + eh(p.nom) + '</b>'
+      + '<span>' + eh([p.ville, p.livraison ? 'livraison ' + p.livraison : ''].filter(Boolean).join(' · ')) + '</span>'
+      + lots.slice(0, 3).map((t) => '<span class="t">' + eh(t.libelle) + ' habitaciones, desde ' + fmt(t.prix_min) + ' ₪</span>').join('') + '</a>').join('');
+}
+$('trouver-go').addEventListener('click', async () => {
+  TROUVER_OUVERT = !TROUVER_OUVERT;
+  $('biens').hidden = !TROUVER_OUVERT;
+  if (TROUVER_OUVERT){ await chargerStock(); rendreBiens(); $('biens').scrollIntoView({behavior: 'smooth', block: 'nearest'}); }
+});
 </script>
 </body>
 </html>
