@@ -633,7 +633,7 @@ function peindreCalendrier(c){
   const signature = (pct) => {
     poser(0, 'Na assinatura', '', fp(pct) + ' % do preço' + (S.type === 'neuf' ? ', pago à incorporadora' : ''), part(pct), true);
     poser(0, '', '', 'Honorários do advogado (com impostos)', c.avocat);
-    poser(0, '', '', 'Honorários de consultoria e acompanhamento (com impostos)', c.frais);
+    if (!D.frais_reduits) poser(0, '', '', 'Honorários de consultoria e acompanhamento (com impostos)', c.frais);
   };
   if (ancien){
     const pe = PRET(p), reste = part(100 - SIG_ANCIEN);
@@ -770,7 +770,7 @@ function peindre(){
     const st = S[k], z = $('ed-' + k);
     z.querySelectorAll('.un button').forEach((bt) => bt.setAttribute('aria-pressed', bt.dataset.u === st.u));
     const def = {avocat: '0,5 % + IVA · exibido com impostos incluídos', courtier: '1 % do valor financiado + IVA · exibido com impostos incluídos', frais: (S.type === 'ancien' ? String(ACCOMP_ANCIEN) : String(ACCOMP_NEUF)).replace('.', ',') + ' % + IVA · exibido com impostos'}[k];
-    if (k === 'frais' && !PRIVE){ $('n-frais').textContent = def; return; }
+    if (k === 'frais' && !PRIVE){ $('n-frais').textContent = D.frais_reduits ? '' : def; return; }
     $('n-' + k).textContent = st.v > 0 ? (st.u === 'pct' ? fp(st.v) + ' %' + (k === 'courtier' ? ' do valor financiado' : '') + ' + IVA · exibido com impostos' : fmt(st.v) + ' ₪ sem IVA + IVA · exibido com impostos') : def + ' · editável';
   });
   $('n-taxe').textContent = PROFILS[S.profil].court + ' · a pagar em até 60 dias após a assinatura';
@@ -899,7 +899,7 @@ function rapport(nom){
   const verdict = AVEC_PRET() && S.loyer > 0 && c.mens > 0 ? txt('vd-msg') : '';
   const annexes = [["Imposto de aquisição (Mas Rechisha)", $('n-taxe').textContent, c.taxe], [T('Advogado'), $('n-avocat').textContent, c.avocat]];
   if (AVEC_COURTIER()) annexes.push(['Corretor de crédito', $('n-courtier').textContent, c.courtier]);
-  annexes.push(["Honorários de consultoria e acompanhamento", $('n-frais').textContent, c.frais]);
+  if (!D.frais_reduits) annexes.push(["Honorários de consultoria e acompanhamento", $('n-frais').textContent, c.frais]);
   const fin = [['Custo total do projeto', '', c.total], [txt('n-top').replace(sous('n-top'), '').trim(), sous('n-top'), S.mode === 'apport' ? S.prix : c.sign]];
   const renta = S.loyer ? [['Rentabilidade bruta', 'aluguel anual / preço', c.rb], ['Rentabilidade líquida', "aluguel anual / custo total, incluindo despesas de compra", c.rn]] : [];
   return {nom: (nom || '').slice(0, 80), projet_nom: (q.get('projet') || '').slice(0, 90), cle: (q.get('cle') || '').slice(0, 90),

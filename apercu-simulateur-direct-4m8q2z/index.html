@@ -626,7 +626,7 @@ function peindreCalendrier(c){
   const signature = (pct) => {
     poser(0, 'À la signature', '', fp(pct) + ' % du prix' + (S.type === 'neuf' ? ', versé au promoteur' : ''), part(pct), true);
     poser(0, '', '', 'Frais d\'avocat (TTC)', c.avocat);
-    poser(0, '', '', 'Frais de conseil et d\'accompagnement (TTC)', c.frais);
+    if (!D.frais_reduits) poser(0, '', '', 'Frais de conseil et d\'accompagnement (TTC)', c.frais);
   };
   if (ancien){
     const pe = PRET(p), reste = part(100 - SIG_ANCIEN);
@@ -763,7 +763,7 @@ function peindre(){
     const st = S[k], z = $('ed-' + k);
     z.querySelectorAll('.un button').forEach((bt) => bt.setAttribute('aria-pressed', bt.dataset.u === st.u));
     const def = {avocat: '0,5 % + TVA · affiché TTC', courtier: '1 % du montant emprunté + TVA · affiché TTC', frais: (S.type === 'ancien' ? String(ACCOMP_ANCIEN) : String(ACCOMP_NEUF)).replace('.', ',') + ' % + TVA · affiché TTC'}[k];
-    if (k === 'frais' && !PRIVE){ $('n-frais').textContent = def; return; }
+    if (k === 'frais' && !PRIVE){ $('n-frais').textContent = D.frais_reduits ? '' : def; return; }
     $('n-' + k).textContent = st.v > 0 ? (st.u === 'pct' ? fp(st.v) + ' %' + (k === 'courtier' ? ' du montant emprunté' : '') + ' + TVA · affiché TTC' : fmt(st.v) + ' ₪ HT + TVA · affiché TTC') : def + ' · modifiable';
   });
   $('n-taxe').textContent = PROFILS[S.profil].court + ' · à payer dans les 60 jours après la signature';
@@ -892,7 +892,7 @@ function rapport(nom){
   const verdict = AVEC_PRET() && S.loyer > 0 && c.mens > 0 ? txt('vd-msg') : '';
   const annexes = [["Taxe d'acquisition", $('n-taxe').textContent, c.taxe], [T('Avocat'), $('n-avocat').textContent, c.avocat]];
   if (AVEC_COURTIER()) annexes.push(['Courtier en crédit', $('n-courtier').textContent, c.courtier]);
-  annexes.push(["Frais de conseil et d'accompagnement", $('n-frais').textContent, c.frais]);
+  if (!D.frais_reduits) annexes.push(["Frais de conseil et d'accompagnement", $('n-frais').textContent, c.frais]);
   const fin = [['Coût total du projet', '', c.total], [txt('n-top').replace(sous('n-top'), '').trim(), sous('n-top'), S.mode === 'apport' ? S.prix : c.sign]];
   const renta = S.loyer ? [['Rentabilité brute', 'loyer annuel / prix', c.rb], ['Rentabilité nette', "loyer annuel / coût total, frais d'achat compris", c.rn]] : [];
   return {nom: (nom || '').slice(0, 80), projet_nom: (q.get('projet') || '').slice(0, 90), cle: (q.get('cle') || '').slice(0, 90),

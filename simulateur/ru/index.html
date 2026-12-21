@@ -633,7 +633,7 @@ function peindreCalendrier(c){
   const signature = (pct) => {
     poser(0, 'При подписании', '', fp(pct) + ' % от цены' + (S.type === 'neuf' ? ', выплачивается застройщику' : ''), part(pct), true);
     poser(0, '', '', 'Расходы на адвоката (с НДС)', c.avocat);
-    poser(0, '', '', 'Расходы на консультирование и сопровождение (с НДС)', c.frais);
+    if (!D.frais_reduits) poser(0, '', '', 'Расходы на консультирование и сопровождение (с НДС)', c.frais);
   };
   if (ancien){
     const pe = PRET(p), reste = part(100 - SIG_ANCIEN);
@@ -770,7 +770,7 @@ function peindre(){
     const st = S[k], z = $('ed-' + k);
     z.querySelectorAll('.un button').forEach((bt) => bt.setAttribute('aria-pressed', bt.dataset.u === st.u));
     const def = {avocat: '0,5 % + НДС · указано с НДС', courtier: '1 % от суммы кредита + НДС · указано с НДС', frais: (S.type === 'ancien' ? String(ACCOMP_ANCIEN) : String(ACCOMP_NEUF)).replace('.', ',') + ' % + НДС · указано с НДС'}[k];
-    if (k === 'frais' && !PRIVE){ $('n-frais').textContent = def; return; }
+    if (k === 'frais' && !PRIVE){ $('n-frais').textContent = D.frais_reduits ? '' : def; return; }
     $('n-' + k).textContent = st.v > 0 ? (st.u === 'pct' ? fp(st.v) + ' %' + (k === 'courtier' ? ' от суммы кредита' : '') + ' + НДС · указано с НДС' : fmt(st.v) + ' ₪ без НДС + НДС · указано с НДС') : def + ' · можно изменить';
   });
   $('n-taxe').textContent = PROFILS[S.profil].court + ' · оплачивается в течение 60 дней после подписания';
@@ -899,7 +899,7 @@ function rapport(nom){
   const verdict = AVEC_PRET() && S.loyer > 0 && c.mens > 0 ? txt('vd-msg') : '';
   const annexes = [["Налог на приобретение (Mas Rechisha)", $('n-taxe').textContent, c.taxe], [T('Адвокат'), $('n-avocat').textContent, c.avocat]];
   if (AVEC_COURTIER()) annexes.push(['Кредитный брокер', $('n-courtier').textContent, c.courtier]);
-  annexes.push(["Расходы на консультирование и сопровождение", $('n-frais').textContent, c.frais]);
+  if (!D.frais_reduits) annexes.push(["Расходы на консультирование и сопровождение", $('n-frais').textContent, c.frais]);
   const fin = [['Общая стоимость проекта', '', c.total], [txt('n-top').replace(sous('n-top'), '').trim(), sous('n-top'), S.mode === 'apport' ? S.prix : c.sign]];
   const renta = S.loyer ? [['Валовая доходность', 'годовая арендная плата / цена', c.rb], ['Чистая доходность', "годовая арендная плата / общая стоимость, включая расходы на покупку", c.rn]] : [];
   return {nom: (nom || '').slice(0, 80), projet_nom: (q.get('projet') || '').slice(0, 90), cle: (q.get('cle') || '').slice(0, 90),
