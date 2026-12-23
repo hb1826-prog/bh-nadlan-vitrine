@@ -11379,7 +11379,7 @@ function contactHTML(p, intention) {
       texte: T('Nous suivons aussi des programmes qui ne sont pas en ligne. '
         + 'Dites-nous votre ville et votre budget : nous revenons vers vous '
         + 'avec une sélection.'),
-      bouton: T('Un conseiller vous rappelle aujourd’hui')},
+      bouton: T('Un conseiller vous rappelle au plus vite')},
     contact: {
       titre: T('Écrivez-nous'),
       texte: T('Dites-nous ce que vous cherchez, ou posez votre question. Nous vous répondons personnellement.'),
@@ -11387,7 +11387,7 @@ function contactHTML(p, intention) {
     'seconde-main': {
       titre: T('Dites-nous ce que vous cherchez'),
       texte: T('Ces biens sont proposés par des particuliers, avec un accompagnement complet de notre part. Dites-nous votre budget et ce que vous cherchez : nous revenons vers vous avec une sélection.'),
-      bouton: T('Un conseiller vous rappelle aujourd’hui')},
+      bouton: T('Un conseiller vous rappelle au plus vite')},
   }[I];
 
   return `
@@ -11404,7 +11404,7 @@ function contactHTML(p, intention) {
           <img src="${(DONNEES.prefixe || '') + 'img/hillel.jpg'}" alt=""
                width="46" height="46" loading="lazy"
                onerror="this.closest('.qui-rappelle').remove()">
-          <span>${T('C’est Hillel Bijaoui, ou quelqu’un de son équipe, qui vous rappelle aujourd’hui.')}</span>
+          <span>${T('C’est Hillel Bijaoui, ou quelqu’un de son équipe, qui vous rappelle au plus vite.')}</span>
         </div>`}
         <div class="duo duo-nom">
           <div class="f"><label for="c-nom">${T('Nom')}</label>
@@ -12006,7 +12006,7 @@ function merci(p, I, quand) {
   }[I || 'liste'];
   const quandTxt = (quand && quand.date)
     ? T('le') + ' ' + formatDateRappel(quand.date) + (quand.heure ? ' ' + T('à (heure)') + ' ' + quand.heure : '')
-    : T("aujourd'hui");
+    : T('au plus vite');
   zone.innerHTML = `
     <div class="block"><div class="pad merci">
       <div class="coche">✓</div>
@@ -12098,9 +12098,9 @@ function ouvrirRappel(ancre) {
   POP.dataset.pour = ancreId(ancre);
   POP.innerHTML = `
     <button class="rappel-x" type="button" aria-label="${T('Fermer')}">×</button>
-    <b class="rappel-titre">${T('Un conseiller vous rappelle aujourd’hui')}</b>
+    <b class="rappel-titre">${T('Un conseiller vous rappelle au plus vite')}</b>
     <p>${T('Laissez vos coordonnées : on vous rappelle')}
-      <b>${T('aujourd’hui')}</b>.</p>
+      <b>${T('au plus vite')}</b>.</p>
     <div class="duo duo-nom">
       <div class="f"><label for="r-nom">${T('Nom')}</label>
         <input id="r-nom" autocomplete="family-name" placeholder="${T('Votre nom')}"></div>
@@ -12152,7 +12152,7 @@ function ouvrirRappel(ancre) {
       }, p, I, { rappel_date: quandR.date(), rappel_heure: quandR.heure() });
       const quandTxt = quandR.date()
         ? T('le') + ' ' + formatDateRappel(quandR.date()) + (quandR.heure() ? ' ' + T('à (heure)') + ' ' + quandR.heure() : '')
-        : T('aujourd’hui');
+        : T('au plus vite');
       POP.innerHTML = `<div class="rappel-ok-fait"><span>✓</span>
         <b class="rappel-titre">${T('C’est noté.')}</b>
         <p>${T(DONNEES.marque ? 'Nous vous rappelons' : 'Hillel vous rappelle')}
