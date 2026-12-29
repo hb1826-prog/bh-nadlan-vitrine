@@ -29,7 +29,8 @@ const icone = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" s
 
 export async function lancerVisite(racine, url) {
   const C = await (await fetch(url, { cache: 'no-cache' })).json();
-  const ST = C.stations, N = ST.length, enAvant = C.transition === 'avance';
+  const ST = C.stations, N = ST.length, enAvant = C.transition === 'avance', sobre = C.style === 'sobre';
+  if (sobre) document.documentElement.classList.add('sobre');
   const mobile = () => matchMedia('(max-width: 760px)').matches;
   document.title = C.titre;
 
@@ -52,9 +53,9 @@ export async function lancerVisite(racine, url) {
       im.addEventListener('load', () => cadrerPlan(s));
       if (m.entier) { boite.classList.add('planboite--entier'); boite.addEventListener('click', () => ouvrir(m.src, "Le plan de l'appartement", true)); }
     }
-    if (!(s.intro || s.fin)) L.append(el('div', 'voile'));
+    if (!(s.intro || s.fin) && !sobre) L.append(el('div', 'voile'));
     (s.spots || []).forEach(sp => {
-      const b = el('button', 'spot', `<i>${icone(sp.icone)}</i><span>${esc(sp.label)}</span>`);
+      const b = el('button', 'spot', `<i>${sobre ? '' : icone(sp.icone)}</i><span>${esc(sp.label)}</span>`);
       b.style.left = `${sp.x * 100}%`; b.style.top = `${sp.y * 100}%`; b.type = 'button';
       b.setAttribute('aria-label', sp.label);
       b.addEventListener('click', () => ouvrir(sp.image, sp.label, !!sp.estPlan));
@@ -69,18 +70,18 @@ export async function lancerVisite(racine, url) {
     let k;
     if (s.intro) {
       const I = s.intro;
-      k = el('section', 'carte carte--intro', `
+      k = el('section', 'carte carte--intro', `<div class="intro__bloc">
         <img class="intro__logo" src="${esc(C.logo)}" alt="BH Nadlan">
         <p class="intro__kicker">${esc(I.kicker)}</p>
         <h1>${br(I.titre)}</h1>
         <p class="intro__lieu">${esc(I.lieu)}</p>
         <ul class="chiffres">${I.chiffres.map(([a, b]) => `<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join('')}</ul>
-        <button class="intro__suite" type="button">${icone('bas')}<span>Faites défiler pour visiter</span></button>
-        <p class="mention">${esc(C.avertissement)}</p>`);
+        <button class="intro__suite" type="button">${icone('bas')}<span>${sobre ? 'Faire défiler pour visiter' : 'Faites défiler pour visiter'}</span></button>
+        <p class="mention">${esc(C.avertissement)}</p></div>`);
       k.querySelector('.intro__suite').addEventListener('click', () => aller(1));
     } else if (s.fin) {
       const F = s.fin;
-      k = el('section', 'carte carte--fin', `
+      k = el('section', 'carte carte--fin', `<div class="fin__bloc">
         <span class="surtitre">${esc(F.surtitre)}</span><h2>${br(F.titre)}</h2><p>${esc(F.texte)}</p>
         <div class="actions">
           <a class="bouton" href="${esc(C.contact.whatsapp)}" target="_blank" rel="noopener">${icone('wa')}<span>Écrire à Hillel sur WhatsApp</span></a>
@@ -88,13 +89,13 @@ export async function lancerVisite(racine, url) {
           <button class="lien" type="button">${icone('retour')}<span>Revoir la visite</span></button>
         </div>
         <p class="mention">${esc(C.avertissement)}</p>
-        <a class="site" href="${esc(C.contact.site)}">bh-nadlan.com</a>`);
+        <a class="site" href="${esc(C.contact.site)}">bh-nadlan.com</a></div>`);
       k.querySelector('.lien').addEventListener('click', () => aller(0));
     } else {
       k = el('section', `carte carte--${s.cote === 'droite' ? 'droite' : 'gauche'}`, `
-        <span class="surtitre">${esc(s.surtitre)}</span><h2>${br(s.titre)}</h2><p>${esc(s.texte)}</p>
+        <span class="surtitre">${esc(s.surtitre)}</span>${s.titre ? `<h2>${br(s.titre)}</h2>` : ''}<p>${esc(s.texte)}</p>
         ${s.legende ? `<p class="legende">${esc(s.legende)}</p>` : ''}
-        ${(s.spots || []).length ? `<p class="astuce">${icone('loupe')}<span>Touchez les points dorés pour en voir plus</span></p>` : ''}`);
+        ${(s.spots || []).length && !sobre ? `<p class="astuce">${icone('loupe')}<span>Touchez les points dorés pour en voir plus</span></p>` : ''}`);
     }
     s.carte = k; cartes.append(k);
   });

@@ -1,6 +1,6 @@
 {
  "titre": "SOHO Jérusalem · 4 pièces · lot 172 · visite virtuelle",
- "avertissement": "Illustrations non contractuelles, issues de la brochure d'Africa Israel (les intérieurs montrés sont ceux d'autres appartements du programme) · mobilier, décoration et vues donnés à titre indicatif · dimensions approximatives lues sur le plan, sous réserve du plan de vente.",
+ "avertissement": "Illustrations non contractuelles, tirées de la brochure Africa Israel. Les photos d'intérieur montrent d'autres appartements du programme. Dimensions approximatives, sous réserve du plan de vente.",
  "logo": "../moteur/logo-blanc.png",
  "contact": {
   "whatsapp": "https://wa.me/972585678926?text=Bonjour%20Hillel%2C%20j%27ai%20regard%C3%A9%20la%20visite%20virtuelle%20du%204%20pi%C3%A8ces%20de%20SOHO%20J%C3%A9rusalem%20%28lot%20172%29.%20Pouvons-nous%20en%20parler%20%3F",
@@ -119,20 +119,17 @@
  },
  "transition": "avance",
  "badge": "Illustrations non contractuelles",
+ "style": "sobre",
  "stations": [
   {
    "id": "intro",
    "label": "Accueil",
    "rail": false,
    "intro": {
-    "kicker": "Visite virtuelle · lot 172 · bâtiment 13",
-    "titre": "Un 4 pièces au 24e étage,\nexposé nord-ouest",
-    "lieu": "SOHO Jérusalem · Africa Israel Residences · Katamonim",
+    "kicker": "SOHO, Jérusalem · Africa Israel",
+    "titre": "4 pièces · lot 172",
+    "lieu": "Bâtiment 13 · 24e étage · exposé nord-ouest",
     "chiffres": [
-     [
-      "4",
-      "pièces"
-     ],
      [
       "119 m²",
       "habitables"
@@ -140,10 +137,6 @@
      [
       "15 m²",
       "de balcon"
-     ],
-     [
-      "24e",
-      "étage"
      ]
     ]
    },
@@ -162,20 +155,19 @@
      "x": 0.3,
      "y": 0.72,
      "icone": "arbre",
-     "label": "Les jardins du programme",
+     "label": "Jardins",
      "image": "img/jardin.jpg"
     },
     {
      "x": 0.66,
      "y": 0.8,
      "icone": "rue",
-     "label": "L'avenue et ses commerces",
+     "label": "Avenue",
      "image": "img/avenue.jpg"
     }
    ],
-   "surtitre": "SOHO · Africa Israel Residences",
-   "titre": "Le nouveau quartier\ndes tours de 34 étages",
-   "texte": "Des tours résidentielles de 34 étages, une avenue bordée de commerces et de lieux de loisirs, des jardins et un parking souterrain. Hall d'entrée dessiné par un architecte d'intérieur, cinq ascenseurs.",
+   "surtitre": "Le programme",
+   "texte": "Tours de 34 étages. Commerces en pied d'immeuble, parking en sous-sol.",
    "media": {
     "type": "image",
     "src": "img/tours.jpg",
@@ -201,13 +193,12 @@
      "x": 0.22,
      "y": 0.72,
      "icone": "arbre",
-     "label": "La vallée des Gazelles, toute proche",
+     "label": "Vallée des Gazelles",
      "image": "img/gazelles.jpg"
     }
    ],
-   "surtitre": "Katamonim · Jérusalem",
-   "titre": "Au cœur\nde Jérusalem",
-   "texte": "Le programme se dresse près du stade Teddy et de la vallée des Gazelles, desservi par le tramway, avec le centre commercial de Malha et le parc de la Mesila à proximité.",
+   "surtitre": "Le quartier",
+   "texte": "Katamonim, près du stade Teddy et de la vallée des Gazelles. Tramway à proximité.",
    "media": {
     "type": "image",
     "src": "img/ciel.jpg",
@@ -229,10 +220,9 @@
    "id": "entree",
    "label": "Entrée",
    "piece": "entree",
-   "surtitre": "01 · Entrée",
-   "titre": "On pousse\nla porte",
-   "texte": "L'entrée ouvre directement sur la pièce à vivre : la cuisine d'un côté, le salon et ses grandes baies au fond.",
-   "legende": "Image de la brochure : un autre appartement du programme, à titre d'illustration.",
+   "surtitre": "Entrée",
+   "texte": "L'entrée donne directement sur la pièce à vivre.",
+   "legende": "Photo d'un autre appartement du programme.",
    "media": {
     "type": "image",
     "src": "img/entree.jpg",
@@ -260,22 +250,21 @@
      "x": 0.75,
      "y": 0.4,
      "icone": "porte",
-     "label": "La cuisine",
+     "label": "Cuisine",
      "image": "img/cuisine.jpg"
     },
     {
      "x": 0.3,
      "y": 0.8,
      "icone": "plan",
-     "label": "Le séjour sur le plan",
+     "label": "Plan",
      "image": "img/plan.jpg",
      "estPlan": true
     }
    ],
-   "surtitre": "02 · Séjour",
-   "titre": "Un grand séjour\nde 6,45 m de large",
-   "texte": "Le salon et la salle à manger tiennent dans un même volume d'environ 6,45 m de large, ouvert sur toute sa longueur sur le balcon.",
-   "legende": "Image de la brochure : un autre appartement du programme, à titre d'illustration.",
+   "surtitre": "Séjour",
+   "texte": "Environ 6,45 m de large, ouvert sur le balcon.",
+   "legende": "Photo d'un autre appartement du programme.",
    "media": {
     "type": "image",
     "src": "img/sejour.jpg",
@@ -297,10 +286,9 @@
    "id": "cuisine",
    "label": "Cuisine",
    "piece": "cuisine",
-   "surtitre": "03 · Cuisine",
-   "titre": "La cuisine\net la grande table",
-   "texte": "La cuisine longe le mur du fond, face à une table pour six, entre l'entrée et le salon.",
-   "legende": "Image de la brochure : un autre appartement du programme, à titre d'illustration.",
+   "surtitre": "Cuisine",
+   "texte": "Le long du mur du fond, table pour six devant.",
+   "legende": "Photo d'un autre appartement du programme.",
    "media": {
     "type": "image",
     "src": "img/cuisine.jpg",
@@ -323,10 +311,9 @@
    "label": "Salon",
    "piece": "sejour",
    "cote": "droite",
-   "surtitre": "04 · Salon",
-   "titre": "La ville\nà travers les baies",
-   "texte": "De grandes baies vitrées sur le balcon, et Jérusalem en toile de fond depuis le 24e étage.",
-   "legende": "Image de la brochure : un autre appartement du programme, à titre d'illustration.",
+   "surtitre": "Salon",
+   "texte": "Baies vitrées sur le balcon.",
+   "legende": "Photo d'un autre appartement du programme.",
    "media": {
     "type": "image",
     "src": "img/salon.jpg",
@@ -353,14 +340,13 @@
      "x": 0.7,
      "y": 0.45,
      "icone": "sun",
-     "label": "Les terrasses des derniers étages",
+     "label": "Terrasse d'un penthouse",
      "image": "img/terrasse.jpg"
     }
    ],
-   "surtitre": "05 · Balcon",
-   "titre": "Un balcon\nde 15 m²",
-   "texte": "Environ 2,71 x 5,65 m, le long du séjour : la place d'une grande table et d'un coin salon, exposé nord-ouest, avec le soleil de l'après-midi et du soir.",
-   "legende": "Image de la brochure : un autre appartement du programme, à titre d'illustration.",
+   "surtitre": "Balcon",
+   "texte": "Environ 2,70 x 5,65 m, exposé nord-ouest.",
+   "legende": "Photo d'un autre appartement du programme.",
    "media": {
     "type": "image",
     "src": "img/balcon.jpg",
@@ -383,9 +369,8 @@
    "label": "La vue",
    "piece": "balcon",
    "cote": "droite",
-   "surtitre": "06 · La vue",
-   "titre": "Jérusalem\ndepuis le 24e étage",
-   "texte": "Du haut des tours, le regard porte loin sur la ville et ses collines, jusqu'à l'horizon.",
+   "surtitre": "Vue",
+   "texte": "Le site vu du ciel. L'appartement est au 24e étage.",
    "media": {
     "type": "image",
     "src": "img/ciel.jpg",
@@ -407,9 +392,8 @@
    "id": "parents",
    "label": "Suite parentale",
    "piece": "parents",
-   "surtitre": "07 · Suite parentale",
-   "titre": "La suite,\navec dressing",
-   "texte": "Environ 5,39 x 2,81 m, avec un dressing et sa propre salle d'eau. C'est aussi le mamad, la pièce sécurisée exigée en Israël : murs renforcés, porte et fenêtre blindées.",
+   "surtitre": "Suite parentale (mamad)",
+   "texte": "Environ 5,40 x 2,80 m, avec dressing et salle d'eau.",
    "media": {
     "type": "plan",
     "src": "img/plan.jpg",
@@ -424,9 +408,8 @@
    "label": "Chambre 2",
    "piece": "chambre1",
    "cote": "droite",
-   "surtitre": "08 · Chambre",
-   "titre": "Une chambre\nsur la façade",
-   "texte": "Environ 3,86 x 3,16 m, avec la place d'un lit, d'un bureau et d'une penderie.",
+   "surtitre": "Chambre",
+   "texte": "Environ 3,85 x 3,15 m.",
    "media": {
     "type": "plan",
     "src": "img/plan.jpg",
@@ -440,9 +423,8 @@
    "id": "chambre2",
    "label": "Chambre 3",
    "piece": "chambre2",
-   "surtitre": "09 · Chambre",
-   "titre": "La troisième\nchambre",
-   "texte": "Environ 3,00 x 3,60 m, à côté de la salle de bain.",
+   "surtitre": "Chambre",
+   "texte": "Environ 3,00 x 3,60 m.",
    "media": {
     "type": "plan",
     "src": "img/plan.jpg",
@@ -457,9 +439,8 @@
    "label": "Salle de bain",
    "piece": "bain",
    "cote": "droite",
-   "surtitre": "10 · Salle de bain",
-   "titre": "La salle de bain\ndes chambres",
-   "texte": "Environ 2,15 x 2,35 m, avec baignoire, entre les deux chambres. La suite parentale a sa propre salle d'eau.",
+   "surtitre": "Salle de bain",
+   "texte": "Environ 2,15 x 2,35 m, avec baignoire.",
    "media": {
     "type": "plan",
     "src": "img/plan.jpg",
@@ -472,9 +453,8 @@
   {
    "id": "plan",
    "label": "Le plan",
-   "surtitre": "11 · Le plan",
-   "titre": "Le plan\nde l'appartement",
-   "texte": "Lot 172, bâtiment 13, 24e étage, exposé nord-ouest. 119 m² habitables et 15 m² de balcon. Touchez le plan pour l'ouvrir en grand.",
+   "surtitre": "Plan",
+   "texte": "Lot 172 · bâtiment 13 · 24e étage · 119 m² et 15 m² de balcon.",
    "media": {
     "type": "plan",
     "src": "img/plan.jpg",
@@ -486,9 +466,9 @@
    "label": "Contact",
    "rail": false,
    "fin": {
-    "surtitre": "SOHO · Jérusalem",
-    "titre": "Parlons-en",
-    "texte": "Hillel Bijaoui vous accompagne, en français, de la première question jusqu'à la remise des clés. Livraison prévue : avril 2032."
+    "surtitre": "SOHO, Jérusalem",
+    "titre": "Hillel Bijaoui",
+    "texte": "Livraison prévue : avril 2032. Pour en parler, écrivez-moi."
    },
    "media": {
     "type": "image",
