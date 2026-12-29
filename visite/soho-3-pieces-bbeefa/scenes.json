@@ -1,0 +1,422 @@
+{
+ "titre": "SOHO Jérusalem · 3 pièces · lot 115 · visite virtuelle",
+ "avertissement": "Illustrations non contractuelles, issues de la brochure d'Africa Israel · mobilier, décoration et vues donnés à titre indicatif · dimensions approximatives lues sur le plan, sous réserve du plan de vente.",
+ "logo": "../moteur/logo-blanc.png",
+ "contact": {
+  "whatsapp": "https://wa.me/972585678926?text=Bonjour%20Hillel%2C%20j%27ai%20regard%C3%A9%20la%20visite%20virtuelle%20du%203%20pi%C3%A8ces%20de%20SOHO%20J%C3%A9rusalem%20%28lot%20115%29.%20Pouvons-nous%20en%20parler%20%3F",
+  "mail": "hillel@bh-nadlan.com",
+  "site": "https://bh-nadlan.com/"
+ },
+ "miniplan": {
+  "cadre": [
+   340,
+   80,
+   1160,
+   830
+  ],
+  "pieces": [
+   {
+    "id": "balcon",
+    "nom": "Balcon",
+    "r": [
+     488,
+     90,
+     850,
+     300
+    ]
+   },
+   {
+    "id": "sejour",
+    "nom": "Séjour",
+    "r": [
+     850,
+     85,
+     1135,
+     440
+    ]
+   },
+   {
+    "id": "cuisine",
+    "nom": "Cuisine, repas",
+    "r": [
+     900,
+     440,
+     1135,
+     745
+    ]
+   },
+   {
+    "id": "parents",
+    "nom": "Suite / mamad",
+    "r": [
+     360,
+     320,
+     580,
+     660
+    ]
+   },
+   {
+    "id": "chambre",
+    "nom": "Chambre",
+    "r": [
+     600,
+     315,
+     850,
+     580
+    ]
+   },
+   {
+    "id": "douche",
+    "nom": "Douche",
+    "r": [
+     370,
+     670,
+     570,
+     800
+    ]
+   },
+   {
+    "id": "bain",
+    "nom": "Bain",
+    "r": [
+     605,
+     665,
+     790,
+     800
+    ]
+   }
+  ]
+ },
+ "transition": "avance",
+ "badge": "Illustrations non contractuelles",
+ "stations": [
+  {
+   "id": "intro",
+   "label": "Accueil",
+   "rail": false,
+   "intro": {
+    "kicker": "Visite virtuelle · lot 115 · bâtiment 13",
+    "titre": "Un 3 pièces au 15e étage,\nexposé sud-est",
+    "lieu": "SOHO Jérusalem · Africa Israel Residences · Katamonim",
+    "chiffres": [
+     [
+      "3",
+      "pièces"
+     ],
+     [
+      "72 m²",
+      "habitables"
+     ],
+     [
+      "10 m²",
+      "de balcon"
+     ],
+     [
+      "15e",
+      "étage"
+     ]
+    ]
+   },
+   "media": {
+    "type": "image",
+    "src": "img/soir.jpg",
+    "focus": "45% 50%",
+    "zoom": 1
+   }
+  },
+  {
+   "id": "programme",
+   "label": "Le programme",
+   "spots": [
+    {
+     "x": 0.3,
+     "y": 0.7,
+     "icone": "arbre",
+     "label": "Les jardins du programme",
+     "image": "img/jardin.jpg"
+    },
+    {
+     "x": 0.62,
+     "y": 0.8,
+     "icone": "rue",
+     "label": "L'avenue et ses commerces",
+     "image": "img/avenue.jpg"
+    }
+   ],
+   "surtitre": "SOHO · Africa Israel Residences",
+   "titre": "Le nouveau quartier\ndes tours de 34 étages",
+   "texte": "Des tours résidentielles de 34 étages, une avenue bordée de commerces et de lieux de loisirs, des jardins et un parking souterrain. Hall d'entrée dessiné par un architecte d'intérieur, cinq ascenseurs.",
+   "media": {
+    "type": "image",
+    "src": "img/tours.jpg",
+    "focus": "50% 50%",
+    "zoom": 1,
+    "pan": {
+     "de": [
+      30,
+      50
+     ],
+     "a": [
+      60,
+      50
+     ]
+    }
+   }
+  },
+  {
+   "id": "quartier",
+   "label": "Le quartier",
+   "spots": [
+    {
+     "x": 0.22,
+     "y": 0.72,
+     "icone": "arbre",
+     "label": "La vallée des Gazelles, toute proche",
+     "image": "img/gazelles.jpg"
+    }
+   ],
+   "surtitre": "Katamonim · Jérusalem",
+   "titre": "Au cœur\nde Jérusalem",
+   "texte": "Le programme se dresse près du stade Teddy et de la vallée des Gazelles, desservi par le tramway, avec le centre commercial de Malha et le parc de la Mesila à proximité.",
+   "media": {
+    "type": "image",
+    "src": "img/ciel.jpg",
+    "focus": "50% 50%",
+    "zoom": 1,
+    "pan": {
+     "de": [
+      40,
+      60
+     ],
+     "a": [
+      55,
+      50
+     ]
+    }
+   }
+  },
+  {
+   "id": "sejour",
+   "label": "Séjour",
+   "piece": "sejour",
+   "spots": [
+    {
+     "x": 0.68,
+     "y": 0.35,
+     "icone": "porte",
+     "label": "La cuisine",
+     "image": "img/cuisine.jpg"
+    },
+    {
+     "x": 0.24,
+     "y": 0.8,
+     "icone": "plan",
+     "label": "Le séjour sur le plan",
+     "image": "img/plan.jpg",
+     "estPlan": true
+    }
+   ],
+   "surtitre": "01 · Séjour",
+   "titre": "On entre\ndans la pièce à vivre",
+   "texte": "Un seul volume d'environ 3,63 m de large sur près de 7,90 m de profondeur : le salon, le coin repas et la cuisine, dans des finitions claires et chaleureuses.",
+   "media": {
+    "type": "image",
+    "src": "img/sejour.jpg",
+    "focus": "50% 50%",
+    "zoom": 1,
+    "pan": {
+     "de": [
+      30,
+      50
+     ],
+     "a": [
+      62,
+      50
+     ]
+    }
+   }
+  },
+  {
+   "id": "cuisine",
+   "label": "Cuisine",
+   "piece": "cuisine",
+   "cote": "droite",
+   "surtitre": "02 · Cuisine",
+   "titre": "La cuisine\net la table",
+   "texte": "La cuisine court le long du mur, avec la table pour six juste devant. Fours en colonne, plans de travail en pierre, rangements jusqu'au plafond.",
+   "media": {
+    "type": "image",
+    "src": "img/cuisine.jpg",
+    "focus": "50% 50%",
+    "zoom": 1,
+    "pan": {
+     "de": [
+      70,
+      45
+     ],
+     "a": [
+      40,
+      50
+     ]
+    }
+   }
+  },
+  {
+   "id": "baie",
+   "label": "Salon",
+   "piece": "sejour",
+   "spots": [
+    {
+     "x": 0.8,
+     "y": 0.42,
+     "icone": "fenetre",
+     "label": "Vers le balcon",
+     "image": "img/balcon.jpg"
+    }
+   ],
+   "surtitre": "03 · Salon",
+   "titre": "La lumière\net la ville",
+   "texte": "Le salon s'ouvre par une double porte vitrée sur le balcon, avec Jérusalem en toile de fond depuis le 15e étage.",
+   "media": {
+    "type": "image",
+    "src": "img/baie.jpg",
+    "focus": "50% 50%",
+    "zoom": 1,
+    "pan": {
+     "de": [
+      35,
+      50
+     ],
+     "a": [
+      70,
+      50
+     ]
+    }
+   }
+  },
+  {
+   "id": "balcon",
+   "label": "Balcon",
+   "piece": "balcon",
+   "cote": "droite",
+   "surtitre": "04 · Balcon",
+   "titre": "Le balcon,\nface à la ville",
+   "texte": "Environ 4,50 x 2,64 m, dans le prolongement du salon : la place d'une table pour six, au-dessus des toits de Jérusalem.",
+   "media": {
+    "type": "image",
+    "src": "img/balcon.jpg",
+    "focus": "50% 45%",
+    "zoom": 1,
+    "pan": {
+     "de": [
+      50,
+      60
+     ],
+     "a": [
+      50,
+      35
+     ]
+    }
+   }
+  },
+  {
+   "id": "vue",
+   "label": "La vue",
+   "piece": "balcon",
+   "surtitre": "05 · La vue",
+   "titre": "Jérusalem\ndepuis les étages",
+   "texte": "Du haut des tours, le regard porte loin sur la ville et ses collines. Au 15e étage, exposé sud-est, le balcon reçoit le soleil du matin.",
+   "media": {
+    "type": "image",
+    "src": "img/ciel.jpg",
+    "focus": "50% 50%",
+    "zoom": 1.15,
+    "pan": {
+     "de": [
+      70,
+      55
+     ],
+     "a": [
+      30,
+      45
+     ]
+    }
+   }
+  },
+  {
+   "id": "parents",
+   "label": "Suite parentale",
+   "piece": "parents",
+   "cote": "droite",
+   "surtitre": "06 · Suite parentale",
+   "titre": "La suite,\naussi pièce sécurisée",
+   "texte": "Environ 2,75 x 4,37 m. C'est aussi le mamad, la pièce sécurisée exigée en Israël : murs renforcés, porte et fenêtre blindées. Une salle d'eau avec douche d'environ 2,55 x 1,65 m se trouve juste à côté.",
+   "media": {
+    "type": "plan",
+    "src": "img/plan.jpg",
+    "cx": 0.2938,
+    "cy": 0.4729,
+    "zoom": 2.3
+   }
+  },
+  {
+   "id": "chambre",
+   "label": "Chambre",
+   "piece": "chambre",
+   "surtitre": "07 · Chambre",
+   "titre": "La deuxième\nchambre",
+   "texte": "Environ 3,05 x 3,28 m, avec la place d'un lit, d'un bureau et d'une penderie.",
+   "media": {
+    "type": "plan",
+    "src": "img/plan.jpg",
+    "cx": 0.4531,
+    "cy": 0.4343,
+    "zoom": 2.4
+   }
+  },
+  {
+   "id": "bain",
+   "label": "Salles d'eau",
+   "piece": "bain",
+   "cote": "droite",
+   "surtitre": "08 · Salles d'eau",
+   "titre": "Bain\net douche",
+   "texte": "Une salle de bain d'environ 2,30 x 1,60 m avec baignoire et un coin buanderie, en plus de la salle d'eau avec douche.",
+   "media": {
+    "type": "plan",
+    "src": "img/plan.jpg",
+    "cx": 0.3656,
+    "cy": 0.7093,
+    "zoom": 2.4
+   }
+  },
+  {
+   "id": "plan",
+   "label": "Le plan",
+   "surtitre": "09 · Le plan",
+   "titre": "Le plan\nde l'appartement",
+   "texte": "Lot 115, bâtiment 13, 15e étage, exposé sud-est. 72 m² habitables et 10 m² de balcon. Touchez le plan pour l'ouvrir en grand.",
+   "media": {
+    "type": "plan",
+    "src": "img/plan.jpg",
+    "entier": true
+   }
+  },
+  {
+   "id": "fin",
+   "label": "Contact",
+   "rail": false,
+   "fin": {
+    "surtitre": "SOHO · Jérusalem",
+    "titre": "Parlons-en",
+    "texte": "Hillel Bijaoui vous accompagne, en français, de la première question jusqu'à la remise des clés. Livraison prévue : avril 2032."
+   },
+   "media": {
+    "type": "image",
+    "src": "img/nuit.jpg",
+    "focus": "50% 50%",
+    "zoom": 1
+   }
+  }
+ ]
+}

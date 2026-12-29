@@ -42,6 +42,9 @@ html:not(.pret) .scene,html:not(.pret) .barre{opacity:0}
 .surtitre{display:block;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gris);font-weight:500;margin-bottom:8px}
 .carte h2{font-family:var(--serif);font-weight:600;font-size:clamp(28px,3vw,40px);line-height:1.05;margin-bottom:12px;color:var(--encre)}
 .carte p{font-size:16px;line-height:1.6;font-weight:400;color:var(--encre-2)}
+.legende{margin-top:10px;font-size:12.5px!important;color:var(--gris)!important;font-style:italic}
+.badge{position:fixed;right:12px;bottom:10px;z-index:95;font-size:11px;letter-spacing:.04em;color:var(--pierre);background:rgba(15,23,42,.55);padding:4px 10px;border-radius:999px;pointer-events:none}
+.a-l-accueil .badge,.a-la-fin .badge{opacity:0}
 .astuce{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:13.5px!important;color:var(--gris)!important}
 .astuce svg{width:16px;height:16px;flex:none}
 
@@ -133,6 +136,7 @@ html:not(.pret) .scene,html:not(.pret) .barre{opacity:0}
   .mini{top:66px;right:10px;padding:6px 8px}
   .mini__svg{width:150px}
   .spot span{display:none}
+  .badge{bottom:auto;top:62px;left:10px;right:auto;font-size:10px}
   .spot i{width:40px;height:40px}
 }
 @media (prefers-reduced-motion:reduce){.spot i::after,.intro__suite svg,.mp__piece--ici .mp__point{animation:none}}

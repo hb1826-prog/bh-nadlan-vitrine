@@ -18,6 +18,7 @@ const ICONES = {
   fenetre: '<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M12 3v18M4 12h16"/>',
   plan: '<rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 12h8v9M11 3v5M15 12h6M15 12v4"/>',
   loupe: '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
   fermer: '<path d="M6 6l12 12M18 6L6 18"/>',
   bas: '<path d="M6 9l6 6 6-6"/>',
   retour: '<path d="M4 12a8 8 0 1 0 2.3-5.7"/><path d="M4 4v5h5"/>',
@@ -28,7 +29,7 @@ const icone = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" s
 
 export async function lancerVisite(racine, url) {
   const C = await (await fetch(url, { cache: 'no-cache' })).json();
-  const ST = C.stations, N = ST.length;
+  const ST = C.stations, N = ST.length, avance = C.transition === 'avance';
   const mobile = () => matchMedia('(max-width: 760px)').matches;
   document.title = C.titre;
 
@@ -92,6 +93,7 @@ export async function lancerVisite(racine, url) {
     } else {
       k = el('section', `carte carte--${s.cote === 'droite' ? 'droite' : 'gauche'}`, `
         <span class="surtitre">${esc(s.surtitre)}</span><h2>${br(s.titre)}</h2><p>${esc(s.texte)}</p>
+        ${s.legende ? `<p class="legende">${esc(s.legende)}</p>` : ''}
         ${(s.spots || []).length ? `<p class="astuce">${icone('loupe')}<span>Touchez les points dorés pour en voir plus</span></p>` : ''}`);
     }
     s.carte = k; cartes.append(k);
@@ -125,6 +127,7 @@ export async function lancerVisite(racine, url) {
     g.addEventListener('keydown', e => { if (e.key === 'Enter') aller(i); });
   });
   racine.append(mini);
+  if (C.badge) racine.append(el('p', 'badge', esc(C.badge)));
 
   // ---------- la loupe (image ou plan en grand) ----------
   const loupe = el('div', 'loupe', `<figure><img alt=""><figcaption></figcaption></figure><button class="loupe__x" type="button" aria-label="Fermer">${icone('fermer')}</button>`);
@@ -181,8 +184,14 @@ export async function lancerVisite(racine, url) {
       const m = s.media || {};
       const derive = 1 + (t - i) * .04;
       if (m.type === 'image' && m.el) {
-        const z = (m.zoom || 1) * (1.1 - .1 * entree) * clamp(derive, .96, 1.06);
+        let z = (m.zoom || 1) * (1.1 - .1 * entree) * clamp(derive, .96, 1.06);
+        // « on avance » : la pièce qu'on quitte grossit, comme si l'on passait la porte
+        if (avance && t > i) z *= 1 + .22 * doux(clamp(t - i));
         m.el.style.transform = `scale(${z.toFixed(4)})`;
+        if (m.pan) {  // travelling lent pendant l'arrêt sur la pièce
+          const f = doux((t - i + .7) / 1.4), [a, b] = m.pan.de, [c, d] = m.pan.a;
+          m.el.style.objectPosition = `${(a + (c - a) * f).toFixed(2)}% ${(b + (d - b) * f).toFixed(2)}%`;
+        }
       } else if (m.type === 'plan' && m.base) {
         const b = m.base, im = m.im, w = parseFloat(im.style.width), h = parseFloat(im.style.height);
         if (m.entier) m.cam.style.transform = `translate(${b.x.toFixed(1)}px, ${b.y.toFixed(1)}px)`;
