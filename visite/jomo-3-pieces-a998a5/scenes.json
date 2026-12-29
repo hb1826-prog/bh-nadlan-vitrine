@@ -1,0 +1,319 @@
+{
+ "titre": "JOMO, Tel-Aviv · 3 pièces · lot 104 · visite virtuelle",
+ "avertissement": "Images d'illustration non contractuelles · mobilier, décoration et vues donnés à titre indicatif · dimensions approximatives lues sur le plan, sous réserve du plan de vente.",
+ "logo": "../moteur/logo-blanc.png",
+ "contact": {
+  "whatsapp": "https://wa.me/972585678926?text=Bonjour%20Hillel%2C%20j%27ai%20regard%C3%A9%20la%20visite%20virtuelle%20du%203%20pi%C3%A8ces%20de%20JOMO%20%28lot%20104%2C%20Tel-Aviv%29.%20Pouvons-nous%20en%20parler%20%3F",
+  "mail": "hillel@bh-nadlan.com",
+  "site": "https://bh-nadlan.com/"
+ },
+ "miniplan": {
+  "cadre": [
+   180,
+   160,
+   830,
+   935
+  ],
+  "pieces": [
+   {
+    "id": "balcon",
+    "nom": "Balcon",
+    "r": [
+     185,
+     170,
+     385,
+     450
+    ]
+   },
+   {
+    "id": "sejour",
+    "nom": "Séjour",
+    "r": [
+     420,
+     175,
+     805,
+     430
+    ]
+   },
+   {
+    "id": "cuisine",
+    "nom": "Cuisine, repas",
+    "r": [
+     420,
+     430,
+     805,
+     625
+    ]
+   },
+   {
+    "id": "mamad",
+    "nom": "Chambre / mamad",
+    "r": [
+     215,
+     475,
+     470,
+     690
+    ]
+   },
+   {
+    "id": "bain",
+    "nom": "Bain",
+    "r": [
+     560,
+     640,
+     745,
+     790
+    ]
+   },
+   {
+    "id": "douche",
+    "nom": "Douche",
+    "r": [
+     560,
+     800,
+     760,
+     915
+    ]
+   },
+   {
+    "id": "parents",
+    "nom": "Chambre parentale",
+    "r": [
+     205,
+     715,
+     550,
+     915
+    ]
+   }
+  ]
+ },
+ "stations": [
+  {
+   "id": "intro",
+   "label": "Accueil",
+   "rail": false,
+   "intro": {
+    "kicker": "Visite virtuelle · lot 104 · tour A",
+    "titre": "Un 3 pièces au 13e étage,\nface à l'ouest",
+    "lieu": "JOMO · Derekh Kibbutz Galuyot, sud de Tel-Aviv",
+    "chiffres": [
+     [
+      "3",
+      "pièces"
+     ],
+     [
+      "78 m²",
+      "habitables"
+     ],
+     [
+      "12 m²",
+      "de balcon"
+     ],
+     [
+      "13e",
+      "étage"
+     ]
+    ]
+   },
+   "media": {
+    "type": "image",
+    "src": "img/tour.jpg",
+    "focus": "30% 40%",
+    "zoom": 1
+   }
+  },
+  {
+   "id": "programme",
+   "label": "Le programme",
+   "spots": [
+    {
+     "x": 0.62,
+     "y": 0.62,
+     "icone": "arbre",
+     "label": "Le jardin intérieur",
+     "image": "img/jardin.jpg"
+    },
+    {
+     "x": 0.46,
+     "y": 0.78,
+     "icone": "rue",
+     "label": "Au pied des immeubles",
+     "image": "img/rue.jpg"
+    },
+    {
+     "x": 0.3,
+     "y": 0.42,
+     "icone": "porte",
+     "label": "Le hall d'entrée",
+     "image": "img/hall.jpg"
+    }
+   ],
+   "surtitre": "JOMO · sud de Tel-Aviv",
+   "titre": "Une tour de 31 étages\net trois immeubles",
+   "texte": "Le programme s'organise autour d'un grand jardin intérieur paysagé, avec un parking en sous-sol. L'appartement se trouve dans la tour, la plus haute du programme.",
+   "media": {
+    "type": "image",
+    "src": "img/quartier.jpg",
+    "focus": "25% 50%",
+    "zoom": 1
+   }
+  },
+  {
+   "id": "quartier",
+   "label": "Le quartier",
+   "spots": [
+    {
+     "x": 0.5,
+     "y": 0.5,
+     "icone": "ville",
+     "label": "Le programme vu du ciel",
+     "image": "img/dessus.jpg"
+    }
+   ],
+   "surtitre": "Derekh Kibbutz Galuyot",
+   "titre": "Le sud de Tel-Aviv,\nen pleine transformation",
+   "texte": "À proximité de Florentin et du marché Levinsky, avec un accès rapide à l'autoroute Ayalon et au tramway. Depuis les étages, la vue s'ouvre sur les tours du centre de Tel-Aviv.",
+   "media": {
+    "type": "image",
+    "src": "img/nuit.jpg",
+    "focus": "35% 50%",
+    "zoom": 1
+   }
+  },
+  {
+   "id": "sejour",
+   "label": "Séjour",
+   "piece": "sejour",
+   "spots": [
+    {
+     "x": 0.68,
+     "y": 0.42,
+     "icone": "fenetre",
+     "label": "Vers le balcon",
+     "image": "img/nuit.jpg"
+    },
+    {
+     "x": 0.3,
+     "y": 0.72,
+     "icone": "plan",
+     "label": "Le séjour sur le plan",
+     "image": "img/plan.jpg",
+     "estPlan": true
+    }
+   ],
+   "surtitre": "01 · Séjour",
+   "titre": "La pièce à vivre,\nouverte sur le balcon",
+   "texte": "Environ 5,12 m de large sur près de 6 m de profondeur, d'un seul tenant avec la cuisine et le coin repas. Une large baie vitrée ouvre le séjour sur le balcon.",
+   "media": {
+    "type": "image",
+    "src": "img/sejour.jpg",
+    "focus": "60% 50%",
+    "zoom": 1
+   }
+  },
+  {
+   "id": "cuisine",
+   "label": "Cuisine",
+   "piece": "cuisine",
+   "cote": "droite",
+   "surtitre": "02 · Cuisine",
+   "titre": "Une cuisine en longueur,\nface au coin repas",
+   "texte": "La cuisine court le long du mur, sur environ 3 m, avec le coin repas juste devant. Tout reste dans le même volume que le séjour, baigné par la lumière de l'ouest.",
+   "media": {
+    "type": "image",
+    "src": "img/sejour.jpg",
+    "focus": "6% 55%",
+    "zoom": 1.25
+   }
+  },
+  {
+   "id": "balcon",
+   "label": "Balcon",
+   "piece": "balcon",
+   "surtitre": "03 · Balcon",
+   "titre": "12 m² plein ouest",
+   "texte": "Environ 2,89 x 3,72 m, dans le prolongement du séjour. Orienté à l'ouest, il profite du soleil de l'après-midi et du coucher du soleil, avec la mer à l'horizon depuis les étages élevés.",
+   "media": {
+    "type": "image",
+    "src": "img/nuit.jpg",
+    "focus": "88% 50%",
+    "zoom": 1
+   }
+  },
+  {
+   "id": "parents",
+   "label": "Chambre parentale",
+   "piece": "parents",
+   "cote": "droite",
+   "surtitre": "04 · Chambre parentale",
+   "titre": "Une suite\navec sa salle d'eau",
+   "texte": "Environ 4,63 x 2,68 m, avec sa propre salle d'eau (douche, lavabo, WC) d'environ 2,62 x 1,48 m.",
+   "media": {
+    "type": "plan",
+    "src": "img/plan.jpg",
+    "cx": 0.3831,
+    "cy": 0.5483,
+    "zoom": 2.6
+   }
+  },
+  {
+   "id": "mamad",
+   "label": "Chambre / mamad",
+   "piece": "mamad",
+   "surtitre": "05 · Chambre / mamad",
+   "titre": "La chambre\nqui protège",
+   "texte": "Environ 3,10 x 2,90 m. C'est la pièce sécurisée exigée en Israël (mamad) : murs renforcés, porte et fenêtre blindées. Au quotidien, elle sert de chambre, de bureau ou de chambre d'amis.",
+   "media": {
+    "type": "plan",
+    "src": "img/plan.jpg",
+    "cx": 0.3448,
+    "cy": 0.3916,
+    "zoom": 2.8
+   }
+  },
+  {
+   "id": "bain",
+   "label": "Salle de bain",
+   "piece": "bain",
+   "cote": "droite",
+   "surtitre": "06 · Salle de bain",
+   "titre": "Une vraie\nsalle de bain",
+   "texte": "Environ 2,62 x 2,07 m, avec baignoire, lavabo et WC, à côté de la chambre / mamad.",
+   "media": {
+    "type": "plan",
+    "src": "img/plan.jpg",
+    "cx": 0.6573,
+    "cy": 0.481,
+    "zoom": 3.1
+   }
+  },
+  {
+   "id": "plan",
+   "label": "Le plan",
+   "surtitre": "07 · Le plan",
+   "titre": "Le plan\nde l'appartement",
+   "texte": "Lot 104, tour A, 13e étage, orientation ouest. 78 m² habitables et 12 m² de balcon. Touchez le plan pour l'ouvrir en grand.",
+   "media": {
+    "type": "plan",
+    "src": "img/plan.jpg",
+    "entier": true
+   }
+  },
+  {
+   "id": "fin",
+   "label": "Contact",
+   "rail": false,
+   "fin": {
+    "surtitre": "JOMO · sud de Tel-Aviv",
+    "titre": "Parlons-en",
+    "texte": "Hillel Bijaoui vous accompagne, en français, de la première question jusqu'à la remise des clés. Livraison prévue : octobre 2029."
+   },
+   "media": {
+    "type": "image",
+    "src": "img/tour.jpg",
+    "focus": "30% 30%",
+    "zoom": 1
+   }
+  }
+ ]
+}
