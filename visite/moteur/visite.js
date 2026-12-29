@@ -29,7 +29,7 @@ const icone = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" s
 
 export async function lancerVisite(racine, url) {
   const C = await (await fetch(url, { cache: 'no-cache' })).json();
-  const ST = C.stations, N = ST.length, avance = C.transition === 'avance';
+  const ST = C.stations, N = ST.length, enAvant = C.transition === 'avance';
   const mobile = () => matchMedia('(max-width: 760px)').matches;
   document.title = C.titre;
 
@@ -163,7 +163,7 @@ export async function lancerVisite(racine, url) {
     const e0 = Math.min(W / im.naturalWidth, H / im.naturalHeight);
     const w = im.naturalWidth * e0, h = im.naturalHeight * e0;
     Object.assign(im.style, { width: `${w}px`, height: `${h}px` });
-    const z = m.zoom || 2;
+    const z = (m.zoom || 2) * (mobile() && W < H ? 1.7 : 1);
     const visee = mobile() ? [W / 2, H * .3] : [s.cote === 'droite' ? W * .36 : W * .64, H / 2];
     m.base = { vx: visee[0], vy: visee[1], e: z };
   }
@@ -186,7 +186,7 @@ export async function lancerVisite(racine, url) {
       if (m.type === 'image' && m.el) {
         let z = (m.zoom || 1) * (1.1 - .1 * entree) * clamp(derive, .96, 1.06);
         // « on avance » : la pièce qu'on quitte grossit, comme si l'on passait la porte
-        if (avance && t > i) z *= 1 + .22 * doux(clamp(t - i));
+        if (enAvant && t > i) z *= 1 + .22 * doux(clamp(t - i));
         m.el.style.transform = `scale(${z.toFixed(4)})`;
         if (m.pan) {  // travelling lent pendant l'arrêt sur la pièce
           const f = doux((t - i + .7) / 1.4), [a, b] = m.pan.de, [c, d] = m.pan.a;
@@ -196,7 +196,10 @@ export async function lancerVisite(racine, url) {
         const b = m.base, im = m.im, w = parseFloat(im.style.width), h = parseFloat(im.style.height);
         if (m.entier) m.cam.style.transform = `translate(${b.x.toFixed(1)}px, ${b.y.toFixed(1)}px)`;
         else {
-          const z = b.e * (1.12 - .12 * entree), dx = b.vx - m.cx * w * z, dy = b.vy - m.cy * h * z;
+          const z = b.e * (1.12 - .12 * entree), dx = b.vx - m.cx * w * z;
+          let dy = b.vy - m.cy * h * z;
+          // jamais la bande du bas coupée en plein écran : le bas de la page reste au bord
+          if (m.part && m.part * h * z > m.boite.clientHeight) dy = Math.max(dy, m.boite.clientHeight - m.part * h * z);
           m.cam.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px) scale(${z.toFixed(4)})`;
         }
       }
