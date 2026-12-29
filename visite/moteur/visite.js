@@ -199,7 +199,8 @@ export async function lancerVisite(racine, url) {
           const z = b.e * (1.12 - .12 * entree), dx = b.vx - m.cx * w * z;
           let dy = b.vy - m.cy * h * z;
           // jamais la bande du bas coupée en plein écran : le bas de la page reste au bord
-          if (m.part && m.part * h * z > m.boite.clientHeight) dy = Math.max(dy, m.boite.clientHeight - m.part * h * z);
+          const bas = m.boite.clientHeight * (mobile() ? .76 : 1);
+          if (m.part && m.part * h * z > bas) dy = Math.max(dy, bas - m.part * h * z);
           m.cam.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px) scale(${z.toFixed(4)})`;
         }
       }
