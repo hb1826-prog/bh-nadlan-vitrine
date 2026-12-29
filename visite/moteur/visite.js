@@ -187,7 +187,12 @@ export async function lancerVisite(racine, url) {
       if (m.type === 'image' && m.el) {
         let z = (m.zoom || 1) * (1.1 - .1 * entree) * clamp(derive, .96, 1.06);
         // « on avance » : la pièce qu'on quitte grossit, comme si l'on passait la porte
-        if (enAvant && t > i) z *= 1 + .22 * doux(clamp(t - i));
+        // « on avance » : en quittant la pièce, la caméra s'approche de la porte ou de la baie
+        if (enAvant && t > i) {
+          const f = doux(clamp((t - i) / .85));
+          z *= 1 + (m.porte ? .45 : .18) * f;
+          m.el.style.transformOrigin = m.porte ? `${m.porte[0]}% ${m.porte[1]}%` : '50% 50%';
+        }
         m.el.style.transform = `scale(${z.toFixed(4)})`;
         if (m.pan) {  // travelling lent pendant l'arrêt sur la pièce
           const f = doux((t - i + .7) / 1.4), [a, b] = m.pan.de, [c, d] = m.pan.a;

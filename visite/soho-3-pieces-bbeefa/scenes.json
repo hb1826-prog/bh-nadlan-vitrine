@@ -197,14 +197,6 @@
      "icone": "porte",
      "label": "Cuisine",
      "image": "img/cuisine.jpg"
-    },
-    {
-     "x": 0.24,
-     "y": 0.8,
-     "icone": "plan",
-     "label": "Plan",
-     "image": "img/plan.jpg",
-     "estPlan": true
     }
    ],
    "surtitre": "Séjour",
@@ -223,7 +215,11 @@
       62,
       50
      ]
-    }
+    },
+    "porte": [
+     70,
+     40
+    ]
    }
   },
   {
@@ -279,7 +275,11 @@
       70,
       50
      ]
-    }
+    },
+    "porte": [
+     78,
+     45
+    ]
    }
   },
   {
@@ -303,7 +303,11 @@
       50,
       35
      ]
-    }
+    },
+    "porte": [
+     50,
+     50
+    ]
    }
   },
   {
@@ -327,53 +331,6 @@
       45
      ]
     }
-   }
-  },
-  {
-   "id": "parents",
-   "label": "Suite parentale",
-   "piece": "parents",
-   "cote": "droite",
-   "surtitre": "Suite parentale (mamad)",
-   "texte": "Environ 2,75 x 4,40 m. Salle d'eau avec douche juste à côté.",
-   "media": {
-    "type": "plan",
-    "src": "img/plan.jpg",
-    "cx": 0.2938,
-    "cy": 0.4729,
-    "zoom": 2.3,
-    "part": 0.8686
-   }
-  },
-  {
-   "id": "chambre",
-   "label": "Chambre",
-   "piece": "chambre",
-   "surtitre": "Chambre",
-   "texte": "Environ 3,05 x 3,30 m.",
-   "media": {
-    "type": "plan",
-    "src": "img/plan.jpg",
-    "cx": 0.4531,
-    "cy": 0.4343,
-    "zoom": 2.4,
-    "part": 0.8686
-   }
-  },
-  {
-   "id": "bain",
-   "label": "Salles d'eau",
-   "piece": "bain",
-   "cote": "droite",
-   "surtitre": "Salles d'eau",
-   "texte": "Salle de bain avec baignoire, environ 2,30 x 1,60 m, et coin buanderie.",
-   "media": {
-    "type": "plan",
-    "src": "img/plan.jpg",
-    "cx": 0.3656,
-    "cy": 0.6756,
-    "zoom": 1.9,
-    "part": 0.8686
    }
   },
   {

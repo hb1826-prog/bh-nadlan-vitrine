@@ -237,7 +237,11 @@
       60,
       50
      ]
-    }
+    },
+    "porte": [
+     68,
+     50
+    ]
    }
   },
   {
@@ -252,14 +256,6 @@
      "icone": "porte",
      "label": "Cuisine",
      "image": "img/cuisine.jpg"
-    },
-    {
-     "x": 0.3,
-     "y": 0.8,
-     "icone": "plan",
-     "label": "Plan",
-     "image": "img/plan.jpg",
-     "estPlan": true
     }
    ],
    "surtitre": "Séjour",
@@ -279,7 +275,11 @@
       55,
       50
      ]
-    }
+    },
+    "porte": [
+     75,
+     40
+    ]
    }
   },
   {
@@ -328,7 +328,11 @@
       65,
       50
      ]
-    }
+    },
+    "porte": [
+     80,
+     45
+    ]
    }
   },
   {
@@ -361,7 +365,11 @@
       50,
       35
      ]
-    }
+    },
+    "porte": [
+     50,
+     50
+    ]
    }
   },
   {
@@ -386,68 +394,6 @@
       45
      ]
     }
-   }
-  },
-  {
-   "id": "parents",
-   "label": "Suite parentale",
-   "piece": "parents",
-   "surtitre": "Suite parentale (mamad)",
-   "texte": "Environ 5,40 x 2,80 m, avec dressing et salle d'eau.",
-   "media": {
-    "type": "plan",
-    "src": "img/plan.jpg",
-    "cx": 0.3719,
-    "cy": 0.6756,
-    "zoom": 1.8,
-    "part": 0.8686
-   }
-  },
-  {
-   "id": "chambre1",
-   "label": "Chambre 2",
-   "piece": "chambre1",
-   "cote": "droite",
-   "surtitre": "Chambre",
-   "texte": "Environ 3,85 x 3,15 m.",
-   "media": {
-    "type": "plan",
-    "src": "img/plan.jpg",
-    "cx": 0.3106,
-    "cy": 0.1428,
-    "zoom": 2.4,
-    "part": 0.8686
-   }
-  },
-  {
-   "id": "chambre2",
-   "label": "Chambre 3",
-   "piece": "chambre2",
-   "surtitre": "Chambre",
-   "texte": "Environ 3,00 x 3,60 m.",
-   "media": {
-    "type": "plan",
-    "src": "img/plan.jpg",
-    "cx": 0.5425,
-    "cy": 0.1448,
-    "zoom": 2.4,
-    "part": 0.8686
-   }
-  },
-  {
-   "id": "bain",
-   "label": "Salle de bain",
-   "piece": "bain",
-   "cote": "droite",
-   "surtitre": "Salle de bain",
-   "texte": "Environ 2,15 x 2,35 m, avec baignoire.",
-   "media": {
-    "type": "plan",
-    "src": "img/plan.jpg",
-    "cx": 0.4281,
-    "cy": 0.1255,
-    "zoom": 2.6,
-    "part": 0.8686
    }
   },
   {
