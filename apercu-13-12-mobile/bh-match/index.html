@@ -1,7 +1,4 @@
-<!doctype html>
-<html lang="fr" dir="ltr">
-<head><meta name="robots" content="noindex,nofollow">
-<meta charset="utf-8">
+<!doctype html><html lang=fr><head><meta charset=utf-8>
 <!--bh-shabbat--><style>
 .bhs-voile{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;
  justify-content:center;padding:24px 16px;overflow:auto;color:#F5EFE2;text-align:center;
@@ -102,87 +99,8 @@ function verifier(){var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().tim
 verifier();setInterval(verifier,10*60*1000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)verifier();});
 })();</script><!--/bh-shabbat-->
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>BH Match · Chasseur de biens · BH Nadlan</title>
-<link rel=canonical href="https://bh-nadlan.com/bh-match/">
-<meta property="og:title" content="BH Match · Chasseur de biens · BH Nadlan">
-<meta property="og:url" content="https://bh-nadlan.com/bh-match/">
-<link rel=icon href="/favicon.ico" sizes="any">
-<link rel=stylesheet href="simple.css">
-</head>
-<body data-page="a">
-<header class="entete" id="entete"><div class="wrap">
-  <a href="/" class="logo" aria-label="BH Nadlan"><img src="img/logo.png" alt="BH Nadlan"></a>
-  <nav id="menu" aria-label="Menu">
-    <a href="/#/" data-t="nav_prog">Programmes</a>
-    <a href="../bh-match/" class="actif" data-t="nav_match">BH Match</a>
-    <a href="../mon-apport/" data-t="nav_apport">Mon apport, mon budget</a>
-    <a href="/academy/" data-t="nav_academy">BH Academy</a>
-  </nav>
-  <button class="burger" type=button aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
-</div>
-<div class="langues wrap" role="group" aria-label="Langue"><button type=button data-l="fr" class=actif>FR</button><button type=button data-l="en">EN</button><button type=button data-l="he">עב</button><button type=button data-l="es">ES</button><button type=button data-l="pt">PT</button><button type=button data-l="ru">RU</button></div></header>
-<main>
-<section class="tete"><div class="wrap">
-  <h1>BH Match · <em data-t="sous_nom">Chasseur de biens</em></h1>
-  <p class="phrase" data-t="a_phrase">Dites-nous ce que vous cherchez, on vous le trouve.</p>
-  <p class="badge" data-t="badge">Sans engagement · Vous ne payez que si nous trouvons votre bien</p>
-</div></section>
 
-<section class="etapes"><div class="wrap"><ol>
-  <li><b>1</b><span data-t="et1">Vous nous dites ce que vous cherchez.</span></li>
-  <li><b>2</b><span data-t="et2">Nous cherchons pour vous dans tout le marché, y compris en dehors de notre site.</span></li>
-  <li><b>3</b><span data-t="et3">Nous vous présentons les biens qui correspondent. Vous ne payez que si nous trouvons.</span></li>
-</ol></div></section>
-
-<section class="zone" id="demande"><div class="wrap">
-<form class="carte" id="f" novalidate onsubmit="return false">
-  <h2 data-t="f_titre">Ce que vous cherchez</h2>
-  <p class="depuis cache" id="depuis"></p>
-  <label class="ch"><span data-t="l_villes">Ville(s)</span><input id="f-villes" type=text maxlength=60 data-ph="ph_villes" placeholder="Ex. : Jérusalem, Netanya"></label>
-  <div class="ch"><span data-t="l_pieces">Nombre de pièces</span><div class="seg"><input type=radio name=f-pieces id=f-pieces-2 value=2><label for=f-pieces-2 data-t="p_2">2</label><input type=radio name=f-pieces id=f-pieces-3 value=3><label for=f-pieces-3 data-t="p_3">3</label><input type=radio name=f-pieces id=f-pieces-4 value=4><label for=f-pieces-4 data-t="p_4">4</label><input type=radio name=f-pieces id=f-pieces-5 value=5><label for=f-pieces-5 data-t="p_5">5</label><input type=radio name=f-pieces id=f-pieces-6 value=6><label for=f-pieces-6 data-t="p_6">6+</label></div></div>
-  <div class="ch"><span data-t="l_usage">Pour</span><div class="seg"><input type=radio name=f-usage id=f-usage-habiter value=habiter><label for=f-usage-habiter data-t="us_habiter">Y vivre</label><input type=radio name=f-usage id=f-usage-investir value=investir><label for=f-usage-investir data-t="us_investir">Investir</label><input type=radio name=f-usage id=f-usage-les-deux value=les-deux><label for=f-usage-les-deux data-t="les_deux">Les deux</label></div></div>
-  <div class="ch"><span data-t="l_montant">Votre budget ou votre apport</span><div class="seg"><input type=radio name=f-type-montant id=f-type-montant-budget value=budget checked><label for=f-type-montant-budget data-t="m_budget">Budget</label><input type=radio name=f-type-montant id=f-type-montant-apport value=apport><label for=f-type-montant-apport data-t="m_apport">Apport</label></div>
-    <div class="seg"><input type=radio name=f-devise id=f-devise-ils value=ils checked><label for=f-devise-ils data-t="dv_ils">₪ Shekel</label><input type=radio name=f-devise id=f-devise-eur value=eur><label for=f-devise-eur data-t="dv_eur">€ Euro</label><input type=radio name=f-devise id=f-devise-usd value=usd><label for=f-devise-usd data-t="dv_usd">$ Dollar</label></div>
-    <div class="montant"><input id="f-montant" type=text inputmode="numeric" placeholder="1.800.000"><i class="sym">₪</i></div></div>
-  <label class="ch"><span data-t="l_delai">Quand souhaitez-vous acheter ?</span><select id="f-delai"><option value="" data-t="d_choisir">Choisir</option><option value="vite" data-t="d_vite">Dès que possible</option><option value="6" data-t="d_6">Dans les 6 mois</option><option value="12" data-t="d_12">Dans l&#x27;année</option><option value="plus" data-t="d_plus">Plus tard, je me renseigne</option></select></label>
-  <label class="ch"><span data-t="l_libre">Ce qui compte pour vous</span><textarea id="f-libre" rows=3 maxlength=300 data-ph="ph_libre" placeholder="Une vue, un étage élevé, près d&#x27;une synagogue ou d&#x27;une école..."></textarea></label>
-  <h3 data-t="f_vous">Où vous répondre</h3>
-  <div class="deux"><label class="ch"><span data-t="l_prenom">Prénom</span><input id="f-prenom" autocomplete="given-name" data-ph="ph_prenom" placeholder="Votre prénom"></label>
-  <label class="ch"><span data-t="l_nom">Nom</span><input id="f-nom" autocomplete="family-name" data-ph="ph_nom" placeholder="Votre nom"></label></div>
-  <label class="ch"><span data-t="l_tel">Téléphone (WhatsApp)</span><span class="tel"><select id="f-indicatif" data-t-aria="l_indicatif" aria-label="Indicatif"><option value="33" data-iso="FR" selected>FR +33</option><option value="972" data-iso="IL">IL +972</option><option value="32" data-iso="BE">BE +32</option><option value="41" data-iso="CH">CH +41</option><option value="44" data-iso="GB">GB +44</option><option value="1" data-iso="US">US +1</option><option value="1" data-iso="CA">CA +1</option><option value="34" data-iso="ES">ES +34</option><option value="351" data-iso="PT">PT +351</option><option value="55" data-iso="BR">BR +55</option><option value="54" data-iso="AR">AR +54</option><option value="52" data-iso="MX">MX +52</option><option value="39" data-iso="IT">IT +39</option><option value="49" data-iso="DE">DE +49</option><option value="31" data-iso="NL">NL +31</option><option value="352" data-iso="LU">LU +352</option><option value="377" data-iso="MC">MC +377</option><option value="212" data-iso="MA">MA +212</option><option value="216" data-iso="TN">TN +216</option><option value="27" data-iso="ZA">ZA +27</option><option value="61" data-iso="AU">AU +61</option><option value="7" data-iso="RU">RU +7</option><option value="380" data-iso="UA">UA +380</option></select><input id="f-tel" type=tel inputmode="tel" autocomplete="tel-national"></span></label>
-  <label class="ch"><span data-t="l_mail">E-mail</span><input id="f-mail" type=email autocomplete="email"></label>
-  <div class="pot" aria-hidden="true"><input id="f-pot" tabindex="-1" autocomplete="off"></div>
-  <p class="erreur" id="f-erreur" role="alert"></p>
-  <button type=submit class="btn btn-or plein" id="f-envoyer" data-t="envoyer">Envoyer ma demande</button>
-  <p class="badge petit" data-t="badge">Sans engagement · Vous ne payez que si nous trouvons votre bien</p>
-</form>
-<p class="vers-b"><a href="../mon-apport/" data-t="lien_b">Pas encore de budget précis ? Calculez ce que votre apport permet</a> →</p>
-</div></section>
-
-<section class="histoire" id="histoire"><div class="wrap">
-  <div class="cadre"><img src="img/hillel-salon.jpg" alt="Hillel Bijaoui" loading="lazy"></div>
-  <div class="texte">
-    <p class="overline" data-t="hist_over">Pourquoi cet outil</p>
-    <h2 data-t="hist_h2">Nous n&#x27;avons rien à cacher. Vous non plus, vous ne devriez rien ignorer.</h2>
-    <p class="lead" data-t="hist_p1">Chaque semaine, des familles nous contactent après avoir reçu des propositions ailleurs. Et chaque semaine, nous faisons le même constat : des frais annexes qui s&#x27;envolent, des montants découverts à la signature, des conditions de paiement présentées comme une aubaine qui cachent souvent un prix gonflé ou une indexation qui coûte cher.</p>
-    <blockquote data-t="hist_p2">Acheter en Israël, c&#x27;est le projet d&#x27;une vie. Personne ne devrait le faire à l&#x27;aveugle.</blockquote>
-    <p data-t="hist_p3">Alors nous avons décidé de tout mettre sur la table. Nos frais, la taxe d&#x27;acquisition, le coût du crédit, le loyer que vous pouvez espérer : vous voyez tout, tout de suite, avant même de nous parler. Nous sommes les premiers à le faire, parce que nous pensons qu&#x27;un client bien informé est un client qui décide bien.</p>
-    <p class="signature" data-t="hist_sign">Hillel Bijaoui, fondateur de BH Nadlan</p>
-  </div>
-  <ul class="accroches"><li data-t="acc1">Tout est affiché. Rien n&#x27;est caché.</li><li data-t="acc2">Vous payez seulement si nous trouvons votre bien.</li><li data-t="acc3">Chaque shekel économisé sur les frais reste dans votre poche.</li></ul>
-</div></section>
-</main>
-<footer class="pied"><div class="wrap">
-  <img src="img/logo.png" alt="BH Nadlan" class="logo-pied">
-  <p data-t="pied">BH Nadlan accompagne les acheteurs francophones dans l&#x27;achat d&#x27;un bien en Israël, du premier contact jusqu&#x27;à la remise des clés.</p>
-  <p class="contacts"><a href="https://wa.me/972585678926" data-wa target=_blank rel=noopener>WhatsApp</a> · <a href="mailto:hillel@bh-nadlan.com">hillel@bh-nadlan.com</a></p>
-  <p class="liens"><a href="/#/informations-legales" data-t="pied_legal">Informations légales</a> · <a href="/#/donnees-personnelles" data-t="pied_donnees">Données personnelles</a></p>
-  <p class="legal" data-t="legal">Chiffres indicatifs, calculés sur les barèmes en vigueur, un taux moyen de simulation et une estimation du loyer d&#x27;un appartement neuf. Ils ne remplacent ni une offre de prêt ni l&#x27;avis d&#x27;un avocat. Document non contractuel.</p>
-</div></footer>
-<div class="barre" id="barre"><a class="btn btn-or plein" href="#demande" data-t="btn_commencer">Lancer ma recherche</a></div>
-<div class="toast" id="toast" role="status"></div>
-<script src="donnees.js"></script>
-<script src="simple.js"></script>
-</body>
-</html>
+<link rel=icon href="../../favicon.ico?v=c8366042" sizes="any">
+<link rel=icon type="image/png" sizes="32x32" href="../../favicon-32.png?v=c8366042">
+<link rel=apple-touch-icon sizes="180x180" href="../../icone-180.png?v=c8366042">
+<meta name=robots content=noindex><meta http-equiv=refresh content='0;url=/'><link rel=canonical href='/'><title>BH Nadlan</title></head><body><script>location.replace('/')</script><a href='/'>BH Nadlan</a></body></html>
