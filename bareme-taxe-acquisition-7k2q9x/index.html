@@ -3650,6 +3650,33 @@ body.fiche-sans-banniere #hero{display:none!important}
 .gm-dans-bloc .carte-osm-lien{display:block;margin-top:8px;font-size:12.5px;font-weight:700;color:var(--action);text-align:right}
 @media(max-width:900px){.gm-dans-bloc{padding:0 16px 16px}.gm-dans-bloc .gm-carte{height:240px}}
 
+/* Champ Ville qu'on peut taper (Hillel, 30/12/2026) : on tape « Raa », il
+   propose Raanana ; la fleche ouvre toujours la liste complete, avec le
+   nombre de programmes. Le <select id=f-ville>, cache, reste la seule valeur
+   lue par le reste de la page. */
+.vc{position:relative;width:100%}
+.champ .vc-saisie{padding-right:44px;font-size:16px;text-overflow:ellipsis}
+html[dir=rtl] .champ .vc-saisie{padding-right:13px;padding-left:44px}
+.vc-fleche{position:absolute;top:0;bottom:0;right:0;width:44px;border:0;background:transparent;
+ cursor:pointer;color:inherit;padding:0;background-repeat:no-repeat;background-position:center;
+ background-size:18px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230F172A' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+ transition:transform .16s}
+html[dir=rtl] .vc-fleche{right:auto;left:0}
+.vc.ouvert .vc-fleche{transform:rotate(180deg)}
+.vc-liste{position:absolute;z-index:60;top:calc(100% + 6px);left:0;right:0;min-width:240px;margin:0;padding:4px 0;
+ list-style:none;background:#fff;color:#0F172A;border:1px solid rgba(15,23,42,.14);border-top:2px solid var(--ch-or,#C9A227);
+ box-shadow:0 18px 40px -18px rgba(15,23,42,.45);max-height:320px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.vc-liste[hidden]{display:none}
+.vc-liste li{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px;padding:10px 16px;
+ font-size:16px;line-height:1.25;cursor:pointer;border-inline-start:3px solid transparent}
+.vc-liste li small{font-size:12.5px;color:#5A6172;white-space:nowrap}
+.vc-liste li.actif,.vc-liste li:hover{background:#F2ECE1}
+.vc-liste li[aria-selected=true]{border-inline-start-color:var(--ch-or,#C9A227);font-weight:600}
+.vc-liste li.vc-toutes{border-bottom:1px solid rgba(15,23,42,.1)}
+.vc-liste li.vc-rien{cursor:default;color:#5A6172;font-style:italic}
+.vc-liste li.vc-rien:hover{background:transparent}
+.vc-liste mark{background:transparent;color:inherit;font-weight:700;}
+
 .tx{max-width:880px;margin:0 auto;padding:28px 18px 80px;line-height:1.6}
 .tx .marque{display:block;width:132px;margin:0 auto 8px}
 .tx h1{font-size:28px;text-align:center;margin:18px 0 6px}

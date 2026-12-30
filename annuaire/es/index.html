@@ -3693,6 +3693,33 @@ body.fiche-sans-banniere #hero{display:none!important}
 .gm-dans-bloc .carte-osm-lien{display:block;margin-top:8px;font-size:12.5px;font-weight:700;color:var(--action);text-align:right}
 @media(max-width:900px){.gm-dans-bloc{padding:0 16px 16px}.gm-dans-bloc .gm-carte{height:240px}}
 
+/* Champ Ville qu'on peut taper (Hillel, 30/12/2026) : on tape « Raa », il
+   propose Raanana ; la fleche ouvre toujours la liste complete, avec le
+   nombre de programmes. Le <select id=f-ville>, cache, reste la seule valeur
+   lue par le reste de la page. */
+.vc{position:relative;width:100%}
+.champ .vc-saisie{padding-right:44px;font-size:16px;text-overflow:ellipsis}
+html[dir=rtl] .champ .vc-saisie{padding-right:13px;padding-left:44px}
+.vc-fleche{position:absolute;top:0;bottom:0;right:0;width:44px;border:0;background:transparent;
+ cursor:pointer;color:inherit;padding:0;background-repeat:no-repeat;background-position:center;
+ background-size:18px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230F172A' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+ transition:transform .16s}
+html[dir=rtl] .vc-fleche{right:auto;left:0}
+.vc.ouvert .vc-fleche{transform:rotate(180deg)}
+.vc-liste{position:absolute;z-index:60;top:calc(100% + 6px);left:0;right:0;min-width:240px;margin:0;padding:4px 0;
+ list-style:none;background:#fff;color:#0F172A;border:1px solid rgba(15,23,42,.14);border-top:2px solid var(--ch-or,#C9A227);
+ box-shadow:0 18px 40px -18px rgba(15,23,42,.45);max-height:320px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.vc-liste[hidden]{display:none}
+.vc-liste li{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px;padding:10px 16px;
+ font-size:16px;line-height:1.25;cursor:pointer;border-inline-start:3px solid transparent}
+.vc-liste li small{font-size:12.5px;color:#5A6172;white-space:nowrap}
+.vc-liste li.actif,.vc-liste li:hover{background:#F2ECE1}
+.vc-liste li[aria-selected=true]{border-inline-start-color:var(--ch-or,#C9A227);font-weight:600}
+.vc-liste li.vc-toutes{border-bottom:1px solid rgba(15,23,42,.1)}
+.vc-liste li.vc-rien{cursor:default;color:#5A6172;font-style:italic}
+.vc-liste li.vc-rien:hover{background:transparent}
+.vc-liste mark{background:transparent;color:inherit;font-weight:700;}
+
 /* ============================== Eli =====================================
    L'assistant du site (docs/chatbot-site.md). Uniquement les jetons de la
    peau (--carte, --fond, --encre, --trait, --action...), chacun avec un
@@ -5158,6 +5185,16 @@ body.charte.ch-partenaire .ch-mention{font-size:13.5px;color:var(--gris);margin:
   body.charte.ch-partenaire .ch-entete.solide .ch-logo,body.charte.ch-partenaire .ch-entete.solide .ch-logo img{height:46px!important}
   body.charte.ch-partenaire .ch-pied .pied-marque img{height:64px!important}
 }
+/* Champ Ville qu'on peut taper (30/12/2026) : meme allure que les autres
+   menus de la recherche (serif 22 px, sans cadre), fleche nette. */
+body.charte .ha-champs .vc-saisie{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+  font-family:var(--ch-serif)!important;font-size:22px!important;color:var(--ch-encre)!important;padding:2px 40px 2px 0!important;min-height:40px!important;outline:0}
+html[dir=rtl] body.charte .ha-champs .vc-saisie{padding:2px 0 2px 40px!important}
+body.charte .ha-champs .vc-saisie::placeholder{color:var(--ch-encre);opacity:1}
+body.charte .ha-champs .vc-saisie:focus::placeholder{color:var(--gris);opacity:.8}
+body.charte .ha-champs .vc-saisie:focus{box-shadow:inset 0 -2px 0 var(--ch-or)!important}
+body.charte .vc-liste{background:#fff;border-radius:0}
+body.charte .vc-liste li{font-family:inherit}
 </style>
 <script>/* La banniere de nuit, de 22 h 30 a 6 h a l'heure du visiteur ; claire le
 reste du temps (Hillel, 24/09/2026). ?nuit=1 / ?jour=1 pour la voir a toute heure. */
@@ -12985,6 +13022,263 @@ var ouvrirCadre = (function () {
     // « Voir les programmes » de la recherche : la liste complete, filtree.
     if (e.target.closest('.ha-go')) { LISTE_COMPLETE = true; liste(); }
   });
+})();
+
+/* ---------------- le champ Ville qu'on peut taper (Hillel, 30/12/2026)
+
+   On tape « Raa » : Raanana est propose. Sans accents ni majuscules, et les
+   graphies francaises courantes passent (Ra'anana, Tel-Aviv, Jérusalem,
+   Natanya, Petach Tikva…). La fleche, ou le champ vide, montre toujours la
+   liste COMPLETE des villes avec leur nombre de programmes. Le <select
+   id=f-ville>, cache, reste la seule valeur que lit le reste de la page :
+   on le met a jour et on previent par ses evenements habituels ; et quand le
+   reste de la page change la ville (logo, carres « Par ville », page d'une
+   ville), le texte du champ suit. */
+(function() {
+  const sel = document.getElementById('f-ville');
+  const boite = document.getElementById('vc');
+  const champ = document.getElementById('f-ville-saisie');
+  const liste = document.getElementById('vc-liste');
+  const fleche = boite && boite.querySelector('.vc-fleche');
+  if (!sel || !boite || !champ || !liste) return;
+
+  const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '')
+    .toLowerCase().replace(/[’'`´ʼ]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  const phon = s => norm(s).replace(/ /g, '')
+    .replace(/ch|kh/g, 'h').replace(/ph/g, 'f').replace(/ck/g, 'k').replace(/q/g, 'k')
+    .replace(/w/g, 'v').replace(/tz|z/g, 'ts').replace(/y/g, 'i').replace(/(.)\1+/g, '$1');
+  const squelette = s => phon(s).replace(/[aeiou]/g, '');
+
+  // Autres noms d'une meme ville, tels qu'un francophone les ecrit.
+  const AUTRES = [
+    ['Jerusalem', 'Yerushalayim', 'Yerushalaim', 'Ierusalem'],
+    ['Tel Aviv', 'Tel Aviv Yafo', 'Tel-Aviv-Jaffa', 'TLV', 'Jaffa', 'Yafo'],
+    ['Netanya', 'Natanya', 'Netania', 'Natania'],
+    ['Acre', 'Akko', 'Acco', 'Saint Jean d Acre'],
+    ['Beer Sheva', 'Beersheba', 'Beer Shev', 'Bersheva', 'Beer Chéva'],
+    ['Beer Yaakov', 'Beer Yaacov', 'Beer Jacob'],
+    ['Petah Tikva', 'Petach Tikva', 'Petah Tiqwa', 'Petah Tikvah', 'Petah Tikwa'],
+    ['Rishon LeZion', 'Rishon Letsion', 'Rishon Le Tsion', 'Rishon Lezion', 'Rishon'],
+    ['Kfar Saba', 'Kfar Sava', 'Kefar Saba'],
+    ['Raanana', 'Ranana', 'Raanana'],
+    ['Herzliya', 'Herzlia', 'Hertzliya', 'Herzeliya'],
+    ['Haifa', 'Hayfa', 'Kheifa'],
+    ['Eilat', 'Elat'],
+    ['Modiin', 'Modiin Maccabim Reut', 'Modiin Makabim Reout'],
+    ['Beit Shemesh', 'Bet Shemesh', 'Beth Shemesh'],
+    ['Bnei Brak', 'Bene Berak', 'Bney Brak'],
+    ['Ashkelon', 'Ashqelon', 'Askelon', 'Ascalon'],
+    ['Givatayim', 'Guivatayim', 'Givataim'],
+    ['Rehovot', 'Rehovoth', 'Rechovot'],
+    ['Ness Ziona', 'Nes Tsiona', 'Nes Ziona'],
+    ['Nahariya', 'Naharia', 'Nahariyya'],
+    ['Safed', 'Tsfat', 'Tzfat', 'Zefat'],
+    ['Tiberias', 'Tibériade', 'Tveria'],
+    ['Nazareth', 'Natsrat'],
+    ['Nof Hagalil', 'Nazareth Illit', 'Nof HaGalil'],
+    ['Hod Hasharon', 'Hod HaSharon'],
+    ['Ramat Hasharon', 'Ramat HaSharon'],
+    ['Maale Adumim', 'Maale Adoumim', 'Ma ale Adumim'],
+    ['Kiryat Gat', 'Kiriat Gat', 'Qiryat Gat'],
+    ['Kiryat Yam', 'Kiriat Yam'],
+    ['Kiryat Ono', 'Kiriat Ono'],
+    ['Kiryat Motzkin', 'Kiriat Motzkin'],
+    ['Kiryat Bialik', 'Kiriat Bialik'],
+    ['Kiryat Ata', 'Kiriat Ata'],
+    ['Kiryat Shmona', 'Kiriat Shmona'],
+    ['Kiryat Malakhi', 'Kiriat Malachi'],
+    ['Or Yehuda', 'Or Yeouda'],
+    ['Rosh HaAyin', 'Rosh Haayin', 'Roch Haayin'],
+    ['Yavne', 'Yavneh', 'Iavne'],
+    ['Ashdod', 'Achdod'],
+    ['Hadera', 'Khadera'],
+    ['Holon', 'Kholon'],
+    ['Afula', 'Afoula'],
+    ['Dimona', 'Dimonah'],
+    ['Sderot', 'Sdérot'],
+    ['Netivot', 'Netivoth'],
+    ['Ofakim', 'Ofaquim'],
+    ['Zichron Yaakov', 'Zikhron Yaakov', 'Zichron Yaacov'],
+    ['Caesarea', 'Césarée', 'Kesaria', 'Qesarya'],
+    ['Harish', 'Kharish'],
+    ['Lod', 'Lydda'], ['Ramla', 'Ramleh'],
+  ];
+  const groupeDe = {};
+  AUTRES.forEach(g => g.forEach(n => { groupeDe[phon(n)] = g; }));
+
+  const tous = (DONNEES.projets || []).filter(p => !p.revente)
+    .concat(DONNEES.sur_demande || []);
+  const par = {};
+  tous.forEach(p => { par[p.ville] = (par[p.ville] || 0) + 1; });
+  const n1 = n => n + ' ' + T(n > 1 ? 'programmes' : 'programme');
+
+  const villes = Array.from(sel.options).filter(o => o.value).map(o => {
+    const noms = [o.textContent, o.value];
+    [o.value, o.textContent].forEach(n => (groupeDe[phon(n)] || []).forEach(a => noms.push(a)));
+    return {v: o.value, lib: o.textContent.trim(), noms: noms,
+      ph: noms.map(phon), mots: noms.map(n => norm(n).split(' ').map(phon)),
+      sq: noms.map(squelette)};
+  });
+  const titreToutes = boite.dataset.toutes || T('Toutes les villes');
+  const libelle = v => { const x = villes.find(c => c.v === v); return x ? x.lib : ''; };
+
+  // La valeur du <select> posee par le reste de la page met le texte a jour.
+  const proto = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value');
+  Object.defineProperty(sel, 'value', {
+    configurable: true,
+    get() { return proto.get.call(this); },
+    set(x) { proto.set.call(this, x); if (document.activeElement !== champ) champ.value = libelle(proto.get.call(this)); }
+  });
+  champ.value = libelle(sel.value);
+
+  // 0 debut du nom, 1 debut d'un mot, 2 a l'interieur, 3 meme squelette
+  // (Natanya → Netanya). Rien sinon.
+  function rang(c, q) {
+    const pq = phon(q), sq = squelette(q);
+    if (!pq) return 0;
+    let r = 9;
+    c.ph.forEach((p, i) => {
+      if (p.indexOf(pq) === 0) r = Math.min(r, 0);
+      else if (c.mots[i].some(m => m.indexOf(pq) === 0)) r = Math.min(r, 1);
+      else if (pq.length >= 2 && p.indexOf(pq) > 0) r = Math.min(r, 2);
+      else if (pq.length >= 3 && sq.length >= 2 && c.sq[i].indexOf(sq) === 0) r = Math.min(r, 3);
+    });
+    return r;
+  }
+
+  let actifs = [];
+  let idx = -1;
+  function ligne(c, q) {
+    let lib = esc(c.lib);
+    if (q) {  // met en gras le debut tape quand il se lit tel quel
+      const nl = norm(c.lib), nq = norm(q);
+      const k = nl.indexOf(nq);
+      if (nq && k >= 0 && nl.length === c.lib.length)
+        lib = esc(c.lib.slice(0, k)) + '<mark>' + esc(c.lib.slice(k, k + nq.length)) + '</mark>' + esc(c.lib.slice(k + nq.length));
+    }
+    return '<li role="option" id="vc-o-' + actifs.length + '" data-v="' + esc(c.v) + '" aria-selected="'
+      + (sel.value === c.v) + '"><span>' + lib + '</span>'
+      + (par[c.v] ? '<small>' + n1(par[c.v]) + '</small>' : '') + '</li>';
+  }
+  function dessiner(q) {
+    q = (q || '').trim();
+    actifs = [];
+    let h = '';
+    let trouves;
+    if (!q) {
+      trouves = villes.slice();
+      h += '<li role="option" class="vc-toutes" id="vc-o-0" data-v="" aria-selected="' + (!sel.value) + '"><span>'
+        + esc(titreToutes) + '</span><small>' + n1(tous.length) + '</small></li>';
+      actifs.push('');
+    } else {
+      trouves = villes.map(c => [rang(c, q), c]).filter(x => x[0] < 9)
+        .sort((a, b) => a[0] - b[0] || a[1].lib.localeCompare(b[1].lib)).map(x => x[1]);
+    }
+    trouves.forEach(c => { h += ligne(c, q); actifs.push(c.v); });
+    if (q && !trouves.length)
+      h = '<li class="vc-rien" aria-disabled="true">' + esc(boite.dataset.vide || '') + '</li>';
+    liste.innerHTML = h;
+    idx = q && trouves.length ? 0 : actifs.indexOf(sel.value);
+    marquer();
+  }
+  function marquer() {
+    liste.querySelectorAll('li[role=option]').forEach((li, i) => li.classList.toggle('actif', i === idx));
+    const a = liste.querySelector('li.actif');
+    champ.setAttribute('aria-activedescendant', a ? a.id : '');
+    if (a) {
+      const t = a.offsetTop, b = t + a.offsetHeight;
+      if (t < liste.scrollTop) liste.scrollTop = t;
+      else if (b > liste.scrollTop + liste.clientHeight) liste.scrollTop = b - liste.clientHeight;
+    }
+  }
+  // La liste ne passe jamais sous le clavier du telephone.
+  function hauteur() {
+    const vv = window.visualViewport;
+    const haut = vv ? vv.height + vv.offsetTop : window.innerHeight;
+    const r = champ.getBoundingClientRect();
+    liste.style.maxHeight = Math.max(150, Math.min(340, haut - r.bottom - 16)) + 'px';
+  }
+  function ouvrir(q) {
+    dessiner(q);
+    liste.hidden = false;
+    boite.classList.add('ouvert');
+    champ.setAttribute('aria-expanded', 'true');
+    hauteur();
+  }
+  function fermer() {
+    liste.hidden = true;
+    boite.classList.remove('ouvert');
+    champ.setAttribute('aria-expanded', 'false');
+  }
+  function choisir(v) {
+    const avant = sel.value;
+    proto.set.call(sel, v);
+    champ.value = libelle(v);
+    fermer();
+    champ.blur();
+    if (avant !== v) {
+      sel.dispatchEvent(new Event('input', {bubbles: true}));
+      sel.dispatchEvent(new Event('change', {bubbles: true}));
+    }
+  }
+
+  const etroit = () => window.matchMedia && matchMedia('(max-width:720px)').matches;
+  champ.addEventListener('focus', () => {
+    ouvrir('');
+    try { champ.select(); } catch (e) {}
+    // Sur telephone : le champ remonte en haut de l'ecran, la liste a la
+    // place de se derouler au-dessus du clavier.
+    if (etroit()) setTimeout(() => {
+      const r = champ.getBoundingClientRect();
+      if (r.top > 140 || r.top < 60) window.scrollBy({top: r.top - 90, behavior: 'smooth'});
+      setTimeout(hauteur, 350);
+    }, 60);
+  });
+  champ.addEventListener('input', () => ouvrir(champ.value));
+  champ.addEventListener('keydown', e => {
+    const n = actifs.length;
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      if (liste.hidden) { ouvrir(champ.value); return; }
+      if (n) { idx = (idx + 1) % n; marquer(); }
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (n) { idx = (idx - 1 + n) % n; marquer(); }
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      if (!liste.hidden && idx >= 0 && idx < n) choisir(actifs[idx]);
+      else if (!champ.value.trim()) choisir('');
+    } else if (e.key === 'Escape') {
+      fermer();
+      champ.value = libelle(sel.value);
+    } else if (e.key === 'Tab') {
+      quitter();
+    }
+  });
+  if (fleche) fleche.addEventListener('click', e => {
+    e.preventDefault();
+    if (!liste.hidden) { fermer(); return; }
+    // La liste complete, sans ouvrir le clavier.
+    ouvrir('');
+  });
+  // `mousedown` + preventDefault : le champ garde le focus pendant le choix.
+  liste.addEventListener('mousedown', e => e.preventDefault());
+  liste.addEventListener('click', e => {
+    const li = e.target.closest('li[role=option]');
+    if (li) choisir(li.dataset.v || '');
+  });
+  // On quitte le champ sans choisir : vide = toutes les villes, sinon on
+  // remet la ville en cours.
+  function quitter() {
+    if (liste.hidden && document.activeElement !== champ) return;
+    if (!champ.value.trim()) { if (sel.value) choisir(''); else fermer(); }
+    else { champ.value = libelle(sel.value); fermer(); }
+  }
+  document.addEventListener('pointerdown', e => { if (!boite.contains(e.target)) quitter(); }, true);
+  champ.addEventListener('blur', () => setTimeout(() => {
+    if (document.activeElement !== champ && !liste.hidden && !boite.matches(':hover')) quitter();
+  }, 150));
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', () => { if (!liste.hidden) hauteur(); });
 })();
 </script>
 <script>/* =====================================================================
